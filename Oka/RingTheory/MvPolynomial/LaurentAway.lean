@@ -3,10 +3,17 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.RingTheory.MvPolynomial.CechProjective
-import Mathlib.Algebra.MonoidAlgebra.MapDomain
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.RingTheory.MvPolynomial.CechProjective
+public import Mathlib.Algebra.MonoidAlgebra.MapDomain
+public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import TauCeti.Algebra.MvPolynomial.Laurent.Polynomial
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Localisations of a polynomial ring at monomials as Laurent polynomials
@@ -21,7 +28,7 @@ particular the degree-zero part `S_(X_I) = HomogeneousLocalization.Away 𝒜 X_I
 
 ## Main definitions
 
-- `MvPolynomial.toLaurent : MvPolynomial ι R →ₐ[R] AddMonoidAlgebra R (ι →₀ ℤ)`.
+- `MvPolynomial.toLaurent : MvPolynomial ι R →ₐ[R] AddMonoidAlgebra R (ι →₀ ℤ)` (from Tau Ceti).
 - `MvPolynomial.awayToLaurent I : Localization.Away X_I →+* AddMonoidAlgebra R (ι →₀ ℤ)`.
 - `MvPolynomial.awayCoeff I : Localization.Away X_I →+ ((ι →₀ ℤ) →₀ R)`: the Laurent
   coefficients.
@@ -39,6 +46,8 @@ particular the degree-zero part `S_(X_I) = HomogeneousLocalization.Away 𝒜 X_I
 - `MvPolynomial.homAwayCoeff_mem_laurentPart`, `MvPolynomial.exists_homAwayCoeff_eq`:
   `HomogeneousLocalization.Away 𝒜 X_I ≅ laurentPart R I 0`.
 -/
+
+@[expose] public section
 
 open AddMonoidAlgebra
 
@@ -76,37 +85,32 @@ lemma degree_expInt (e : ι →₀ ℕ) : (expInt e).degree = e.degree := by
 
 /-! ### Polynomials as Laurent polynomials -/
 
-variable (ι R) in
-/-- The inclusion of polynomials into Laurent polynomials. -/
-noncomputable def toLaurent : MvPolynomial ι R →ₐ[R] AddMonoidAlgebra R (ι →₀ ℤ) :=
-  mapDomainAlgHom R R expInt
+-- `MvPolynomial.toLaurent`, `toLaurent_apply`, `toLaurent_injective` and `toLaurent_monomial` come
+-- from Tau Ceti (`TauCeti.Algebra.MvPolynomial.Laurent.Polynomial`), whose `toLaurent` is
+-- `mapDomainAlgHom R R expInt` with `expInt` unfolded (bump-tc-20261112). The two lemmas below
+-- restate Tau Ceti's in terms of `expInt`.
 
-lemma toLaurent_apply (p : MvPolynomial ι R) : toLaurent ι R p = mapDomain expInt p := by
-  simp [toLaurent]
+lemma toLaurent_apply_expInt (p : MvPolynomial ι R) :
+    toLaurent p = mapDomain expInt p :=
+  toLaurent_apply p
 
 lemma coeff_toLaurent_expInt (p : MvPolynomial ι R) (e : ι →₀ ℕ) :
-    (toLaurent ι R p).coeff (expInt e) = p.coeff e := by
-  rw [toLaurent_apply, coeff_mapDomain, Finsupp.mapDomain_apply expInt_injective]
-  rfl
+    (toLaurent (K := ι) (R := R) p).coeff (expInt e) = p.coeff e := by
+  rw [toLaurent_apply_expInt, coeff_mapDomain, Finsupp.mapDomain_apply_of_injective expInt_injective]
 
 lemma coeff_toLaurent_eq_zero (p : MvPolynomial ι R) {a : ι →₀ ℤ} (ha : ¬ ∀ j, 0 ≤ a j) :
-    (toLaurent ι R p).coeff a = 0 := by
-  rw [toLaurent_apply, coeff_mapDomain]
+    (toLaurent (K := ι) (R := R) p).coeff a = 0 := by
+  rw [toLaurent_apply_expInt, coeff_mapDomain]
   exact Finsupp.mapDomain_notin_range _ _ (mem_range_expInt.not.mpr ha)
 
-lemma toLaurent_injective : Function.Injective (toLaurent ι R) := by
-  intro p q h
-  rw [toLaurent_apply, toLaurent_apply] at h
-  exact mapDomain_injective expInt_injective h
-
-lemma toLaurent_monomial (e : ι →₀ ℕ) (r : R) :
-    toLaurent ι R (monomial e r) = single (expInt e) r := by
-  rw [toLaurent_apply, ← single_eq_monomial, mapDomain_single]
+lemma toLaurent_monomial_expInt (e : ι →₀ ℕ) (r : R) :
+    toLaurent (monomial e r) = single (expInt e) r :=
+  toLaurent_monomial e r
 
 lemma exists_toLaurent_eq (F : AddMonoidAlgebra R (ι →₀ ℤ))
-    (hF : ∀ a, F.coeff a ≠ 0 → ∀ j, 0 ≤ a j) : ∃ p, toLaurent ι R p = F := by
+    (hF : ∀ a, F.coeff a ≠ 0 → ∀ j, 0 ≤ a j) : ∃ p, toLaurent (K := ι) (R := R) p = F := by
   refine ⟨comapDomain expInt expInt_injective F, ?_⟩
-  rw [toLaurent_apply, mapDomain_comapDomain]
+  rw [toLaurent_apply_expInt, mapDomain_comapDomain]
   intro a ha
   exact mem_range_expInt.mpr (hF a (Finsupp.mem_support_iff.mp ha))
 
@@ -122,12 +126,12 @@ lemma degree_oneI (I : Finset ι) : (oneI I).degree = I.card := by
   simp [oneI, map_sum]
 
 lemma toLaurent_prod_X (I : Finset ι) :
-    toLaurent ι R (∏ j ∈ I, X j) = single (oneI I) 1 := by
+    toLaurent (K := ι) (R := R) (∏ j ∈ I, X j) = single (oneI I) 1 := by
   classical
   induction I using Finset.induction_on with
   | empty => rw [Finset.prod_empty, map_one, oneI, Finset.sum_empty]; rfl
   | insert j I hj ih =>
-    rw [Finset.prod_insert hj, map_mul, ih, X, toLaurent_monomial, single_mul_single, mul_one]
+    rw [Finset.prod_insert hj, map_mul, ih, X, toLaurent_monomial_expInt, single_mul_single, mul_one]
     simp only [oneI]
     rw [Finset.sum_insert hj]
     congr 1
@@ -136,7 +140,7 @@ lemma toLaurent_prod_X (I : Finset ι) :
     split_ifs <;> simp
 
 lemma toLaurent_prod_X_mul_inv (I : Finset ι) :
-    toLaurent ι R (∏ j ∈ I, X j) * single (-oneI I) 1 = 1 := by
+    toLaurent (K := ι) (R := R) (∏ j ∈ I, X j) * single (-oneI I) 1 = 1 := by
   rw [toLaurent_prod_X, single_mul_single, add_neg_cancel, mul_one]
   rfl
 
@@ -147,23 +151,23 @@ variable (R) in
 Laurent polynomials. -/
 noncomputable def awayToLaurent (I : Finset ι) :
     Localization.Away (∏ j ∈ I, X j : MvPolynomial ι R) →+* AddMonoidAlgebra R (ι →₀ ℤ) :=
-  Localization.awayLift (toLaurent ι R).toRingHom _
+  Localization.awayLift (toLaurent (K := ι) (R := R)).toRingHom _
     (isUnit_iff_exists_inv.mpr ⟨_, toLaurent_prod_X_mul_inv I⟩)
 
 lemma awayToLaurent_mk (I : Finset ι) (p : MvPolynomial ι R) (m : ℕ) :
     awayToLaurent R I (Localization.mk p ⟨(∏ j ∈ I, X j) ^ m, m, rfl⟩) =
-      toLaurent ι R p * single (-(m • oneI I)) 1 := by
+      toLaurent (K := ι) (R := R) p * single (-(m • oneI I)) 1 := by
   rw [awayToLaurent, Localization.awayLift_mk _ _ _ _ (toLaurent_prod_X_mul_inv I)]
   simp [single_pow]
 
 @[simp]
 lemma awayToLaurent_algebraMap (I : Finset ι) (p : MvPolynomial ι R) :
-    awayToLaurent R I (algebraMap _ _ p) = toLaurent ι R p := by
+    awayToLaurent R I (algebraMap _ _ p) = toLaurent (K := ι) (R := R) p := by
   simp [awayToLaurent]
 
 lemma coeff_awayToLaurent_mk (I : Finset ι) (p : MvPolynomial ι R) (m : ℕ) (a : ι →₀ ℤ) :
     (awayToLaurent R I (Localization.mk p ⟨(∏ j ∈ I, X j) ^ m, m, rfl⟩)).coeff a =
-      (toLaurent ι R p).coeff (a + m • oneI I) := by
+      (toLaurent (K := ι) (R := R) p).coeff (a + m • oneI I) := by
   rw [awayToLaurent_mk, coeff_mul_single_apply, mul_one, neg_neg]
 
 lemma awayToLaurent_injective (I : Finset ι) : Function.Injective (awayToLaurent R I) := by
@@ -172,11 +176,11 @@ lemma awayToLaurent_injective (I : Finset ι) : Function.Injective (awayToLauren
   induction y using Localization.induction_on with | H y => ?_
   obtain ⟨p, ⟨_, m, rfl⟩⟩ := y
   rw [awayToLaurent_mk] at hy
-  have hp : toLaurent ι R p = 0 := by
+  have hp : toLaurent (K := ι) (R := R) p = 0 := by
     have := congrArg (· * single (m • oneI I) 1) hy
     simp only [mul_assoc, single_mul_single, neg_add_cancel, mul_one, zero_mul] at this
     rwa [← AddMonoidAlgebra.one_def, mul_one] at this
-  rw [← map_zero (toLaurent ι R)] at hp
+  rw [← map_zero (toLaurent (K := ι) (R := R))] at hp
   rw [toLaurent_injective hp, Localization.mk_zero]
 
 /-- `awayToLaurent` is compatible with every map `S[1 / X_I] → S[1 / X_J]` under `S`, e.g. the
@@ -230,7 +234,7 @@ lemma negSupp_subset_of_awayCoeff (I : Finset ι)
 `F · X_I ^ m` a polynomial. -/
 lemma exists_toLaurent_eq_mul (I : Finset ι) (F : AddMonoidAlgebra R (ι →₀ ℤ))
     (hF : ∀ a, F.coeff a ≠ 0 → negSupp a ⊆ I) :
-    ∃ (m : ℕ) (p : MvPolynomial ι R), toLaurent ι R p = F * single (m • oneI I) 1 := by
+    ∃ (m : ℕ) (p : MvPolynomial ι R), toLaurent (K := ι) (R := R) p = F * single (m • oneI I) 1 := by
   classical
   obtain ⟨m, hm⟩ : ∃ m : ℕ, m = ∑ a ∈ F.coeff.support, ∑ j ∈ I, (a j).natAbs := ⟨_, rfl⟩
   refine ⟨m, exists_toLaurent_eq _ fun a ha j ↦ ?_⟩
@@ -373,7 +377,7 @@ lemma algebraMap_mem_awayDegree (I : Finset ι) {n : ℕ} {p : MvPolynomial ι R
 /-- A Laurent coefficient family of degree `n` without negative exponents is the coefficient
 family of a homogeneous polynomial of degree `n`. -/
 lemma exists_toLaurent_coeff_eq {n : ℕ} (F : (ι →₀ ℤ) →₀ R) (hF : F ∈ laurentPart R ∅ n) :
-    ∃ p : MvPolynomial ι R, p.IsHomogeneous n ∧ (toLaurent ι R p).coeff = F := by
+    ∃ p : MvPolynomial ι R, p.IsHomogeneous n ∧ (toLaurent (K := ι) (R := R) p).coeff = F := by
   have hF' (a : ι →₀ ℤ) (ha : F a ≠ 0) : ∀ j, 0 ≤ a j := fun j ↦
     not_lt.mp fun hj ↦ by simpa using (mem_laurentPart.mp hF a ha).1 (mem_negSupp.mpr hj)
   obtain ⟨p, hp⟩ := exists_toLaurent_eq (ofCoeff F) hF'

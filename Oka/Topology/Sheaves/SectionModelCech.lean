@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analysis.LocallyConvex.Schwartz
-import Oka.Topology.Sheaves.Cohomology.CechDegreeOne
-import Oka.Topology.Sheaves.SectionModel
+module
+
+public import Oka.Analysis.LocallyConvex.Schwartz
+public import Oka.Topology.Sheaves.Cohomology.CechDegreeOne
+public import Oka.Topology.Sheaves.SectionModel
 
 /-!
 # Finiteness of Čech cohomology in degree one from a Fréchet section model
@@ -25,6 +27,8 @@ compact operator, so by Schwartz's theorem the cokernel `Z¹(V) / B¹(V)` is fin
 Consequently every `ℂ`-linear quotient of the cocycles of `V` vanishing on coboundaries (such as
 `H¹(X, F)`) is finite dimensional.
 -/
+
+@[expose] public section
 
 universe u v
 

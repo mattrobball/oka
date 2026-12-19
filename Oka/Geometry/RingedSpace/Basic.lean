@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.Basic
+module
+
+public import Mathlib.Geometry.RingedSpace.Basic
 
 /-!
 # A section is a unit on any open subset of its basic open
@@ -25,6 +27,8 @@ restriction maps and the direct one are the same morphism by `Subsingleton.elim`
 - `AlgebraicGeometry.RingedSpace.isUnit_res_of_le_basicOpen`: **a section is a unit on every open
   subset of its basic open.**
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
 

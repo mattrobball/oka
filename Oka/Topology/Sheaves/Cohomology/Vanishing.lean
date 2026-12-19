@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.Basic
+module
+
+public import Oka.Topology.Sheaves.Cohomology.Basic
 
 /-!
 # Elementary criteria for the vanishing of sheaf cohomology
@@ -18,6 +20,8 @@ cohomology group `Hⁿ(X, -)` propagates:
   `Hⁿ⁺¹(S.X₁) = 0` then `Hⁿ(S.X₃) = 0` (`TopCat.Sheaf.subsingleton_H_X₃_of_shortExact`), which is
   the dimension-shifting step.
 -/
+
+@[expose] public section
 
 universe u
 

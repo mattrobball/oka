@@ -3,12 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveGAGAHom
-import Oka.Analytification.GAGA.ProjectiveSpaceAnHyperplaneCover
-import Oka.Analytification.GAGA.CartanSerre
-import Oka.Analytification.GAGA.ClosedImmersionCoherent
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.PullbackCoherent
-import Oka.AlgebraicGeometry.Modules.Coherent
+module
+
+public import Oka.Analytification.GAGA.ProjectiveGAGAHom
+public import Oka.Analytification.GAGA.ProjectiveSpaceAnHyperplaneCover
+public import Oka.Analytification.GAGA.CartanSerre
+public import Oka.Analytification.GAGA.ClosedImmersionCoherent
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.PullbackCoherent
+public import Oka.AlgebraicGeometry.Modules.Coherent
 
 /-!
 # GAGA-3 for projective schemes, and Serre's GAGA theorem
@@ -28,6 +30,8 @@ and
 the last isomorphism being the counit of `(i^an)^* ⊣ (i^an)_*`, an isomorphism because `i^an` is a
 closed embedding with surjective stalk maps.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

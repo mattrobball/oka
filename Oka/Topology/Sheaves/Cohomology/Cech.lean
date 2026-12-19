@@ -3,11 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory
-import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
-import Oka.Topology.Sheaves.Cohomology.Basic
+module
+
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory
+public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+public import Oka.Topology.Sheaves.Cohomology.Basic
 
 /-!
 # The Čech complex of an abelian presheaf
@@ -39,6 +41,8 @@ in `P` (`TopCat.Presheaf.cechComplexFunctor`). The Čech cohomology is
   `TopCat.Presheaf.cechComplex_shortExact_of_sheaf` is the version for a short exact sequence
   of sheaves, where only surjectivity on the `U_σ` has to be checked.
 -/
+
+@[expose] public section
 
 universe w u
 

@@ -3,11 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.AlgebraicGeometry.Noetherian
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
-import Oka.RingTheory.Localization.Module
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
+public import Oka.RingTheory.Localization.Module
 
 /-!
 # The structure sheaf of a locally noetherian scheme is coherent
@@ -108,6 +111,8 @@ general commutative algebra extracted on the way is in the mirror tree already, 
   module of finite type is coherent, of which the theorem here is the case `ℱ = 𝒪_X`.
 -/
 
+@[expose] public section
+
 open CategoryTheory Limits TopologicalSpace Opposite SheafOfModules
 
 universe u
@@ -127,7 +132,7 @@ nothing else; it is stated because the rest of the file mixes the two spellings 
 lemma algebraMap_basicOpen_eq_res {U : X.Opens} (f : Γ(X, U)) (r : Γ(X, U)) :
     algebraMap Γ(X, U) Γ(X, X.basicOpen f) r =
       X.toLocallyRingedSpace.res (X.basicOpen_le f) r := by
-  rw [RingHom.algebraMap_toAlgebra]; rfl
+  rw [RingHom.algebraMap_toAlgebra]
 
 /-- **A locally noetherian scheme has locally finitely generated relations.**
 

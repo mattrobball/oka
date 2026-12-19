@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Localization.AtPrime.Basic
+module
+
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 /-!
 # Localising at a maximal ideal does not change the quotients by its powers
@@ -46,6 +48,8 @@ a submonoid of units is the ring itself — turns the first into the hypothesis 
   as an algebra isomorphism over any base ring `A` under `R`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IsLocalization
@@ -76,9 +80,8 @@ theorem quotientPowAtPrimeEquivSelf_mk (x : R) :
 `R ⧸ p ^ k ≃ R_p ⧸ (p R_p) ^ k`, as an algebra isomorphism over any base ring under `R`. -/
 def quotientPowAtPrimeEquiv :
     (R ⧸ p ^ k) ≃ₐ[A]
-      (Localization.AtPrime p ⧸ Ideal.map (algebraMap R (Localization.AtPrime p)) (p ^ k)) where
-  __ := (quotientPowAtPrimeEquivSelf p k).toRingEquiv
-  commutes' a := by
+      (Localization.AtPrime p ⧸ Ideal.map (algebraMap R (Localization.AtPrime p)) (p ^ k)) :=
+  AlgEquiv.ofCommutes (quotientPowAtPrimeEquivSelf p k).toRingEquiv fun a => by
     change quotientPowAtPrimeEquivSelf p k (Ideal.Quotient.mk _ (algebraMap A R a)) = _
     rw [quotientPowAtPrimeEquivSelf_mk, ← IsScalarTower.algebraMap_apply]
     rfl

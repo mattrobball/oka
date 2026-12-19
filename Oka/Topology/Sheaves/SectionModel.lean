@@ -3,13 +3,19 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
-import Oka.Analysis.Normed.Operator.Compact.Pi
-import Oka.Topology.Algebra.Module.OpenMapping
-import Oka.Topology.Sheaves.Cohomology.Basic
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+public import Oka.Analysis.Normed.Operator.Compact.Pi
+public import Oka.Topology.Algebra.Module.OpenMapping
+public import Oka.Topology.Sheaves.Cohomology.Basic
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Fréchet models of the sections of a sheaf
@@ -34,6 +40,8 @@ mapping theorem), and its consequence, **compactness of restriction**
 `Q q' ≤ Q q` with compact restriction `E q → E q'`, then `F(W) → F(W')` is a compact operator
 whenever `W'` has compact closure inside `W`.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -349,8 +357,10 @@ theorem isCompactOperator_subRes
     M.resL (qf k.1) (qf' k.1) (hqf k.1) ⁻¹' K k}
   have hN : N ∈ 𝓝 (0 : M.sub W) := by
     refine (Filter.eventually_all.2 fun k ↦ ?_)
-    exact ((continuous_apply _).comp continuous_subtype_val).continuousAt.preimage_mem_nhds
-      (by simpa using hKn k)
+    have hcont : Continuous (fun x : M.sub W ↦
+        (x : ∀ q : M.Idx W, E q.1) ⟨qf k.1, hqW k.1⟩) :=
+      (continuous_apply _).comp continuous_subtype_val
+    exact hcont.continuousAt.preimage_mem_nhds (by simpa using hKn k)
   -- the compact set
   let J : M.Idx W' → Type u := fun q ↦ {p : t × 𝒬 // M.Q p.2 ≤ M.Q q.1 ⊓ M.Q (qf' p.1.1)}
   have hJv : ∀ q (p : J q), M.Q p.1.2 ≤ M.Q q.1 := fun q p ↦ p.2.trans inf_le_left

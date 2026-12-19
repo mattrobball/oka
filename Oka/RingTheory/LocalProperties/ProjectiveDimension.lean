@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Localization.BaseChange
-import Oka.RingTheory.Polynomial.ProjectiveDimension
+module
+
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Oka.RingTheory.Polynomial.ProjectiveDimension
 
 /-!
 # Global dimension of localisations
@@ -22,6 +24,8 @@ In particular every module over a localisation of `k[X₁, …, Xₙ]` (e.g. the
 * `ModuleCat.HasGlobalDimensionLE.of_isLocalization`
 * `ModuleCat.hasGlobalDimensionLE_of_isLocalization_mvPolynomial`
 -/
+
+@[expose] public section
 
 universe u
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.CutOutCompose
-import Oka.AnalyticSpace.Local
-import Oka.Geometry.RingedSpace.ZeroLocus
+module
+
+public import Oka.AnalyticSpace.CutOutCompose
+public import Oka.AnalyticSpace.Local
+public import Oka.Geometry.RingedSpace.ZeroLocus
 
 /-!
 # The zero locus of finitely many global sections of a complex analytic space
@@ -199,6 +201,8 @@ below.
   `ComplexAnalytic.AnalyticSpace.zeroLocusSubspaceι` are each a statement about the zero locus
   that this file does not make.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

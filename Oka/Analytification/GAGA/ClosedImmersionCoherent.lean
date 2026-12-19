@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ClosedImmersionPushforward
-import Oka.AnalyticSpace.ZeroLocusModules
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentPushforwardClosedEmbedding
+module
+
+public import Oka.Analytification.GAGA.ClosedImmersionPushforward
+public import Oka.AnalyticSpace.ZeroLocusModules
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentPushforwardClosedEmbedding
 
 /-!
 # Pushforward of coherent analytic sheaves along analytified closed immersions
@@ -23,6 +25,8 @@ at every point of `π⁻¹ U` the germs of the `π^♯ h_j` generate the ideal o
 (`ComplexAnalytic.IsCutOutBy.pushforwardStalkIdeal_le`, transported along the open embedding
 `(X|_U)^an ⟶ X^an`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 

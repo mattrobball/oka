@@ -3,10 +3,12 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.SchemeAffine
-import Oka.Analytification.RepresentableOpen
-import Oka.Analytification.PresentationFlatness
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.FaithfullyFlatStalkMap
+module
+
+public import Oka.Analytification.SchemeAffine
+public import Oka.Analytification.RepresentableOpen
+public import Oka.Analytification.PresentationFlatness
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.FaithfullyFlatStalkMap
 
 /-!
 # The comparison morphism `X^an ⟶ X` has faithfully flat stalk maps
@@ -29,6 +31,8 @@ isomorphisms and open immersions.
 - `ComplexAnalytic.faithfullyFlat_stalkMap_analytificationπ`: the comparison morphism
   `X^an ⟶ X` has faithfully flat stalk maps.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 

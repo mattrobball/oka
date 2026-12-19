@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.RingTheory.MvPolynomial.LaurentAway
+module
+
+public import Oka.RingTheory.MvPolynomial.LaurentAway
 
 /-!
 # The Čech cohomology of `O(k)` on projective space
@@ -27,6 +29,8 @@ We prove:
 Both are obtained from the Laurent model (`exact_of_laurentPart`) via the embeddings
 `homAwayCoeff` and `awayCoeff`.
 -/
+
+@[expose] public section
 
 open SimplexCochain HomogeneousLocalization
 
@@ -92,7 +96,7 @@ lemma homCechCoeff_homCechAug (r : R) :
       algebraMap (MvPolynomial ι R) (Localization.Away (∏ j ∈ im i, X j)) (C r) := by
     simp only [fromZeroRingHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, val_mk]
     exact Localization.mk_one_eq_algebraMap _
-  rw [this, awayToLaurent_algebraMap, ← monomial_zero', toLaurent_monomial, map_zero]
+  rw [this, awayToLaurent_algebraMap, ← monomial_zero', toLaurent_monomial_expInt, map_zero]
   rfl
 
 omit [DecidableEq ι] in
@@ -202,7 +206,7 @@ lemma exists_degCechCoeff_eq (k : ℤ) (p : ℕ) (x : Cochain ι ((ι →₀ ℤ
   exact ⟨fun i ↦ ⟨y i, (awayCoeff_mem_laurentPart_iff _).mp (hy i ▸ hx i)⟩, funext hy⟩
 
 lemma degCechCoeff_degCechAug (n : ℕ) (q : homogeneousSubmodule ι R n) :
-    degCechCoeff n 0 (degCechAug ι R n q) = aug (toLaurent ι R q.1).coeff := by
+    degCechCoeff n 0 (degCechAug ι R n q) = aug (toLaurent (K := ι) (R := R) q.1).coeff := by
   ext i : 1
   simp [degCechCoeff, degCechAug, awayCoeff_apply]
 
@@ -218,7 +222,7 @@ theorem degCech_exact [Fintype ι] (k : ℤ) (p : ℕ)
 theorem degCechAug_injective [Nonempty ι] (n : ℕ) : Function.Injective (degCechAug ι R n) :=
   aug_injective_of_laurentPart (degCechCoeff n) (degCechAug ι R n)
     ((AddMonoidAlgebra.coeffAddEquiv (R := R) (M := ι →₀ ℤ)).toAddMonoidHom.comp
-      ((toLaurent ι R).toAddMonoidHom.comp (homogeneousSubmodule ι R n).subtype.toAddMonoidHom))
+      ((toLaurent (K := ι) (R := R)).toAddMonoidHom.comp (homogeneousSubmodule ι R n).subtype.toAddMonoidHom))
     (fun _ _ h ↦ Subtype.ext (toLaurent_injective (AddMonoidAlgebra.coeff_injective h)))
     (degCechCoeff_degCechAug n)
 
@@ -230,7 +234,7 @@ theorem degCech_aug_exact [Finite ι] [Nonempty ι] (n : ℕ) :
   aug_exact_of_laurentPart (degCechD ι R n) (degCechCoeff n) (degCechCoeff_injective n)
     (degCechCoeff_degCechD n) (degCechCoeff_mem n) (degCechAug ι R n)
     ((AddMonoidAlgebra.coeffAddEquiv (R := R) (M := ι →₀ ℤ)).toAddMonoidHom.comp
-      ((toLaurent ι R).toAddMonoidHom.comp (homogeneousSubmodule ι R n).subtype.toAddMonoidHom))
+      ((toLaurent (K := ι) (R := R)).toAddMonoidHom.comp (homogeneousSubmodule ι R n).subtype.toAddMonoidHom))
     (degCechCoeff_degCechAug n)
     (fun F hF ↦ by
       obtain ⟨q, hq, rfl⟩ := exists_toLaurent_coeff_eq F hF

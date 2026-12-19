@@ -3,10 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.HoledRect
-import Oka.Analytification.GAGA.ProjectiveSpaceAn
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.OpenImmersionCohomology
-import Oka.Topology.Sheaves.Cohomology.Dimension
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.HoledRect
+public import Oka.Analytification.GAGA.ProjectiveSpaceAn
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.OpenImmersionCohomology
+public import Oka.Topology.Sheaves.Cohomology.Dimension
 
 /-!
 # Acyclicity of `𝒪` on the chart intersections of `ℙⁿ_an`
@@ -30,6 +33,8 @@ the cohomology of the structure sheaf is transported
 * `ComplexAnalytic.projectiveSpaceAn.subsingleton_H_structureSheafAb`: under `hD`,
   `Hᵠ(ℙⁿ_an, 𝒪) = 0` for `q ≥ n + 1`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -72,7 +77,7 @@ def opensUI (I : Finset (Fin (n + 1))) :
 @[simp]
 lemma coe_opensUI (I : Finset (Fin (n + 1))) :
     (opensUI.{u} I : Set (projectiveSpaceAn.{u} n)) =
-      π n ⁻¹' (ProjectiveSpace.UI n (ULift.{u} ℂ) I : Set ℙ(n; ULift.{u} ℂ)) :=
+      π n ⁻¹' (ProjectiveSpace.UI n (ULift.{u} ℂ) I : Set ℙₒ(n; ULift.{u} ℂ)) :=
   rfl
 
 /-- The image of the chart `i` of `ℙⁿ_an`, an open. -/

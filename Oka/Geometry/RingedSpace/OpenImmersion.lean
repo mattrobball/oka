@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.OpenImmersion
-import Oka.Geometry.RingedSpace.LocallyRingedSpace
+module
+
+public import Mathlib.Geometry.RingedSpace.OpenImmersion
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace
 
 /-!
 # Two open immersions with the same image have isomorphic sources
@@ -70,6 +72,8 @@ of a complex analytic space is compared with a chart of the ambient space
   `Mathlib/Geometry/RingedSpace/`, which is a `git grep` of that directory at the pinned revision
   and not a claim about Mathlib as a whole.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits
 

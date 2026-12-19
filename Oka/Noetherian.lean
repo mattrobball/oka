@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.ChangeOfCoordinates
-import Oka.OkaLemma
-import Oka.RingTheory.Finiteness.Ideal
+module
+
+public import Oka.ChangeOfCoordinates
+public import Oka.OkaLemma
+public import Oka.RingTheory.Finiteness.Ideal
 
 /-!
 # The Rückert basis theorem
@@ -41,6 +43,8 @@ Noetherian `R`-module; consequently the image of `I` in it is finitely generated
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 - [Hans Grauert and Reinhold Remmert, *Theory of Stein spaces*][grauert-remmert1979], Chapter II
 -/
+
+@[expose] public section
 
 open Polynomial
 

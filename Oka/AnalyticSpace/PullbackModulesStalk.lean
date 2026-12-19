@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.PullbackExact
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.PullbackExact
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
 
 /-!
 # The stalk of the pullback of `𝒪`-modules along a morphism of locally ringed spaces
@@ -63,6 +65,8 @@ Flatness is what turns the formula into *exactness* of the pullback, and that is
 consumes `ComplexAnalytic.faithfullyFlat_stalkMap_analytificationToSpec`, and that is GAGA's
 local half.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits
 

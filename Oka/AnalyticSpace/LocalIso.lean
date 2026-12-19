@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Topology.IsLocalHomeomorph
-import Oka.AnalyticSpace.Finite
+module
+
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Oka.AnalyticSpace.Finite
 
 /-!
 # Local isomorphisms of complex analytic spaces, and finite étale morphisms
@@ -171,6 +173,8 @@ the rung.
 
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984]
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

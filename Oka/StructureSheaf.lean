@@ -3,10 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.Ring.Limits
-import Mathlib.Analysis.Analytic.Within
-import Mathlib.Topology.Sheaves.LocalPredicate
-import Oka.OkaRing
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.Ring.Limits
+public import Mathlib.Analysis.Analytic.Within
+public import Mathlib.Topology.Sheaves.LocalPredicate
+public import Oka.OkaRing
 
 /-!
 # The structure sheaf of `ℂ^ι`
@@ -22,6 +25,8 @@ sheaf of rings `okaSheaf ι` on the site of opens of `ℂ^ι`.
 - `OkaRing.congr`: the isomorphism of rings of holomorphic functions induced by a `ℂ`-linear
   change of coordinates `ℂ^ι ≃ ℂ^κ`.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
 
@@ -140,7 +145,7 @@ This is `OkaRing.continuousOn_toGlobalFun` read through `OkaRing.evalHom`, and i
 in which the value map of a complex analytic space is shown to be continuous. -/
 lemma OkaRing.continuous_evalHom {U : Opens (ι → ℂ)} (f : OkaRing U) :
     Continuous fun x : U ↦ OkaRing.evalHom x.2 f := by
-  refine (continuousOn_iff_continuous_restrict.1 f.continuousOn_toGlobalFun).congr fun x ↦ ?_
+  refine (continuousOn_iff_continuous_domRestrict.1 f.continuousOn_toGlobalFun).congr fun x ↦ ?_
   exact f.toGlobalFun_apply x.2
 
 /-- Holomorphic functions restrict to holomorphic functions. -/
@@ -200,7 +205,7 @@ noncomputable def OkaRing.congr (U : Opens (ι → ℂ)) :
     exact congrArg (g.toFun _) (Subtype.ext (φ.apply_symm_apply (z : κ → ℂ)))
   map_mul' f g := rfl
   map_add' f g := rfl
-  commutes' c := rfl
+  map_smul' c f := rfl
 
 /-- Changing coordinates commutes with restriction. -/
 lemma OkaRing.congr_restrict {U V : Opens (ι → ℂ)} (h : V ≤ U) (f : OkaRing U) :
@@ -252,7 +257,7 @@ variable (U : Opens (ι → ℂ)) (v : ι → ℂ)
 
 /-- The translate of an open set `U` of `ℂ^ι` by `-v`, i.e. the preimage of `U` under the
 translation `y ↦ y + v`. Its points are the `y` with `y + v ∈ U`. -/
-def shift : Opens (ι → ℂ) :=
+noncomputable def shift : Opens (ι → ℂ) :=
   ⟨(fun y ↦ y + v) ⁻¹' U, U.isOpen.preimage (continuous_id.add continuous_const)⟩
 
 @[simp]
@@ -303,7 +308,7 @@ noncomputable def OkaRing.shift : OkaRing U ≃ₐ[ℂ] OkaRing (U.shift v) wher
     exact congrArg (g.toFun _) (Subtype.ext (by simp))
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 variable {U v}
 

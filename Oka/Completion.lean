@@ -3,13 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.AdicCompletion.LocalRing
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Oka.MaximalIdeal
-import Oka.Noetherian
-import Oka.RingTheory.AdicCompletion.Algebra
-import Oka.Weierstrass
+module
+
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.AdicCompletion.LocalRing
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Oka.MaximalIdeal
+public import Oka.Noetherian
+public import Oka.RingTheory.AdicCompletion.Algebra
+public import Oka.Weierstrass
 
 /-!
 # The completion of the germ ring is the formal power series ring
@@ -103,6 +105,8 @@ should either carry the command that reproduces it or not be there.
 
 - [Hans Grauert and Reinhold Remmert, *Analytische Stellenalgebren*][grauert-remmert1971], §I
 -/
+
+@[expose] public section
 
 open IsLocalRing MvPowerSeries
 

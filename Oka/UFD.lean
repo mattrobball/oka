@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Oka.Noetherian
+module
+
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Oka.Noetherian
 
 /-!
 # The germ ring is a unique factorisation domain
@@ -50,6 +52,8 @@ makes `f` a unit times the germ of a Weierstrass polynomial `w ∈ R[X]`. The tw
 - [Hans Grauert and Reinhold Remmert, *Analytische Stellenalgebren*][grauert-remmert1971], §I
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
+
+@[expose] public section
 
 open Polynomial
 

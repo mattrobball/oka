@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.GAGA.ClosedImmersion
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbedding
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ClosedImmersion
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbedding
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Analytification commutes with pushforward along closed immersions
@@ -28,6 +34,8 @@ with surjective stalk maps, so (by
   `U ∋ π x` from `ComplexAnalytic.isCutOutBy_analytification_map`: `Z^an ∩ π⁻¹ U` is cut out by
   the pullbacks of generators of the ideal of `Z ∩ U`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 

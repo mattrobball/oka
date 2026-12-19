@@ -3,17 +3,20 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-import Oka.RingTheory.MvPolynomial.HomogeneousLocalization
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import Oka.RingTheory.MvPolynomial.HomogeneousLocalization
 
 /-!
 # Projective space
 
-`ℙ(n; R) = Proj R[X₀, …, Xₙ]` for the grading by total degree (`MvPolynomial.gradedAlgebra`,
+`ℙₒ(n; R) = Proj R[X₀, …, Xₙ]` for the grading by total degree (`MvPolynomial.gradedAlgebra`,
 made a scoped instance in `AlgebraicGeometry.ProjectiveSpace`). It is proper over `Spec R`, and it
 is covered by the `n + 1` standard charts
 
-  `chart i : 𝔸ⁿ_R = Spec R[Y₀, …, Yₙ₋₁] ⟶ ℙ(n; R)`,
+  `chart i : 𝔸ⁿ_R = Spec R[Y₀, …, Yₙ₋₁] ⟶ ℙₒ(n; R)`,
 
 open immersions with image `U i = D₊(Xᵢ)`, where `Yⱼ` is the fraction `X_{i.succAbove j} / Xᵢ`
 (`MvPolynomial.awayXEquiv`). For a finite set `I` of indices, `UI I = D₊(∏_{j ∈ I} Xⱼ)` is
@@ -22,10 +25,10 @@ open immersions with image `U i = D₊(Xᵢ)`, where `Yⱼ` is the fraction `X_{
 
 ## Main definitions
 
-- `AlgebraicGeometry.ProjectiveSpace n R`, notation `ℙ(n; R)`.
-- `ProjectiveSpace.toSpec : ℙ(n; R) ⟶ Spec R`, which is proper.
-- `ProjectiveSpace.chart i : Spec R[Y₀, …, Yₙ₋₁] ⟶ ℙ(n; R)`, an open immersion.
-- `ProjectiveSpace.U i : ℙ(n; R).Opens`, the affine open `D₊(Xᵢ)`, with `⨆ i, U i = ⊤`.
+- `AlgebraicGeometry.ProjectiveSpace n R`, notation `ℙₒ(n; R)`.
+- `ProjectiveSpace.toSpec : ℙₒ(n; R) ⟶ Spec R`, which is proper.
+- `ProjectiveSpace.chart i : Spec R[Y₀, …, Yₙ₋₁] ⟶ ℙₒ(n; R)`, an open immersion.
+- `ProjectiveSpace.U i : ℙₒ(n; R).Opens`, the affine open `D₊(Xᵢ)`, with `⨆ i, U i = ⊤`.
 - `ProjectiveSpace.affineOpenCover`: the standard affine open cover indexed by `Fin (n + 1)`.
 - `ProjectiveSpace.UI I`: the intersection `⨅_{j ∈ I} U j` (`UI_eq_iInf`).
 - `ProjectiveSpace.UIIsoSpec i I hi : UI I ≅ Spec R[Y][1 / dehomogenize i (∏_{j ∈ I} Xⱼ)]`.
@@ -50,6 +53,8 @@ available; option 2 is the cheapest route to the Čech computation of `H^q(ℙ�
 Čech complex on the standard cover is, in chart-free form, `⊕_{|I| = q+1} (A_{∏_{I} Xⱼ})_k`.
 -/
 
+@[expose] public section
+
 open CategoryTheory MvPolynomial HomogeneousLocalization
 
 universe u
@@ -69,7 +74,7 @@ variable (n : ℕ) (R : Type u) [CommRing R]
 /-- **Projective `n`-space** over `R`: `Proj R[X₀, …, Xₙ]` for the grading by total degree. -/
 noncomputable abbrev ProjectiveSpace : Scheme.{u} := Proj (homogeneousSubmodule (Fin (n + 1)) R)
 
-@[inherit_doc] scoped[AlgebraicGeometry] notation "ℙ(" n "; " R ")" => ProjectiveSpace n R
+@[inherit_doc] scoped[AlgebraicGeometry] notation "ℙₒ(" n "; " R ")" => ProjectiveSpace n R
 
 namespace ProjectiveSpace
 
@@ -87,8 +92,8 @@ instance : Algebra.FiniteType (𝒜 0) (MvPolynomial (Fin (n + 1)) R) :=
   by classical exact
     ⟨⟨Finset.univ.image X, by simpa using adjoin_range_X_gradeZero_eq_top R (Fin (n + 1))⟩⟩
 
-/-- The structure morphism `ℙ(n; R) ⟶ Spec R`. -/
-noncomputable def toSpec : ℙ(n; R) ⟶ Spec (.of R) :=
+/-- The structure morphism `ℙₒ(n; R) ⟶ Spec R`. -/
+noncomputable def toSpec : ℙₒ(n; R) ⟶ Spec (.of R) :=
   Proj.toSpecZero 𝒜 ≫ Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 0)))
 
 instance : IsIso (Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 0)))) :=
@@ -100,9 +105,9 @@ instance : IsProper (toSpec n R) := by
 
 variable {n R}
 
-/-- The **standard chart** `𝔸ⁿ_R ⟶ ℙ(n; R)` with image `D₊(Xᵢ)`, where the coordinate `Yⱼ` is
+/-- The **standard chart** `𝔸ⁿ_R ⟶ ℙₒ(n; R)` with image `D₊(Xᵢ)`, where the coordinate `Yⱼ` is
 `X_{i.succAbove j} / Xᵢ`. -/
-noncomputable def chart (i : Fin (n + 1)) : Spec (.of (MvPolynomial (Fin n) R)) ⟶ ℙ(n; R) :=
+noncomputable def chart (i : Fin (n + 1)) : Spec (.of (MvPolynomial (Fin n) R)) ⟶ ℙₒ(n; R) :=
   Spec.map (CommRingCat.ofHom (awayXEquiv R i).symm.toRingHom) ≫
     Proj.awayι 𝒜 (X i) (X_mem_homogeneousSubmodule_one i) Nat.one_pos
 
@@ -127,8 +132,8 @@ lemma chart_toSpec (i : Fin (n + 1)) :
   rfl
 
 variable (n R) in
-/-- The standard affine open `D₊(Xᵢ) ⊆ ℙ(n; R)`. -/
-noncomputable def U (i : Fin (n + 1)) : ℙ(n; R).Opens :=
+/-- The standard affine open `D₊(Xᵢ) ⊆ ℙₒ(n; R)`. -/
+noncomputable def U (i : Fin (n + 1)) : ℙₒ(n; R).Opens :=
   Proj.basicOpen 𝒜 (X i)
 
 lemma opensRange_chart (i : Fin (n + 1)) : (chart (R := R) i).opensRange = U n R i := by
@@ -144,8 +149,8 @@ lemma iSup_U : ⨆ i, U n R i = ⊤ :=
     (adjoin_range_X_gradeZero_eq_top R _)
 
 variable (n R) in
-/-- The **standard affine open cover** of `ℙ(n; R)` by the `n + 1` charts `𝔸ⁿ_R`. -/
-noncomputable def affineOpenCover : ℙ(n; R).AffineOpenCover where
+/-- The **standard affine open cover** of `ℙₒ(n; R)` by the `n + 1` charts `𝔸ⁿ_R`. -/
+noncomputable def affineOpenCover : ℙₒ(n; R).AffineOpenCover where
   I₀ := Fin (n + 1)
   X _ := .of (MvPolynomial (Fin n) R)
   f := chart
@@ -160,7 +165,7 @@ lemma affineOpenCover_f (i : Fin (n + 1)) : (affineOpenCover n R).f i = chart i 
 
 /-- The chart `i` meets `U j` in the basic open of the coordinate `Xⱼ / Xᵢ`. -/
 lemma chart_preimage_U (i j : Fin (n + 1)) :
-    chart i ⁻¹ᵁ U n R j = PrimeSpectrum.basicOpen (dehomogenize R i (X j)) := by
+    chart i ⁻¹ᵁ U n R j = PrimeSpectrum.basicOpen (TauCeti.dehomogenize (R := R) i (X j)) := by
   rw [chart, Scheme.Hom.comp_preimage, U,
     Proj.awayι_preimage_basicOpen _ _ _ (X_mem_homogeneousSubmodule_one j) Nat.one_pos,
     SpecMap_preimage_basicOpen]
@@ -172,7 +177,7 @@ section intersections
 
 variable (n R) in
 /-- The intersection `⨅_{j ∈ I} U j = D₊(∏_{j ∈ I} Xⱼ)` of standard opens. -/
-noncomputable abbrev UI (I : Finset (Fin (n + 1))) : ℙ(n; R).Opens :=
+noncomputable abbrev UI (I : Finset (Fin (n + 1))) : ℙₒ(n; R).Opens :=
   Proj.basicOpen 𝒜 (∏ j ∈ I, X j)
 
 lemma UI_eq_iInf (I : Finset (Fin (n + 1))) : UI n R I = ⨅ j ∈ I, U n R j := by
@@ -198,23 +203,32 @@ lemma isAffineOpen_UI {I : Finset (Fin (n + 1))} {i : Fin (n + 1)} (hi : i ∈ I
     IsAffineOpen (UI n R I) :=
   Proj.isAffineOpen_basicOpen _ _ (prod_X_mem_homogeneousSubmodule I) (card_pos_of_mem hi)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The intersection `UI I` in the chart `i ∈ I`**: it is the spectrum of the chart ring
 `R[Y₀, …, Yₙ₋₁]` localised away from `dehomogenize i (∏_{j ∈ I} Xⱼ) = ∏_{j ∈ I, j ≠ i} Y_j`. -/
 noncomputable def UIIsoSpec (i : Fin (n + 1)) (I : Finset (Fin (n + 1))) (hi : i ∈ I) :
     (UI n R I).toScheme ≅
-      Spec (.of (Localization.Away (dehomogenize R i (∏ j ∈ I, X j)))) :=
+      Spec (.of (Localization.Away (TauCeti.dehomogenize (R := R) i (∏ j ∈ I, X j)))) :=
   Proj.basicOpenIsoSpec 𝒜 _ (prod_X_mem_homogeneousSubmodule I) (card_pos_of_mem hi) ≪≫
     { hom := Spec.map (CommRingCat.ofHom (awayProdXEquiv R i I hi).toRingHom)
       inv := Spec.map (CommRingCat.ofHom (awayProdXEquiv R i I hi).symm.toRingHom)
       hom_inv_id := by
-        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← RingEquiv.toRingHom_trans,
-          RingEquiv.symm_trans_self, RingEquiv.toRingHom_refl, CommRingCat.ofHom_id, Spec.map_id]
+        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+        have h : (awayProdXEquiv R i I hi).toRingHom.comp
+            (awayProdXEquiv R i I hi).symm.toRingHom = RingHom.id _ := by
+          ext x
+          simp
+        rw [h, CommRingCat.ofHom_id, Spec.map_id]
       inv_hom_id := by
-        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← RingEquiv.toRingHom_trans,
-          RingEquiv.self_trans_symm, RingEquiv.toRingHom_refl, CommRingCat.ofHom_id, Spec.map_id] }
+        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+        have h : (awayProdXEquiv R i I hi).symm.toRingHom.comp
+            (awayProdXEquiv R i I hi).toRingHom = RingHom.id _ := by
+          ext x
+          simp
+        rw [h, CommRingCat.ofHom_id, Spec.map_id] }
 
-/-- `UIIsoSpec` is compatible with the chart: the inclusion `UI I ⊆ ℙ(n; R)` is
-`Spec R[Y][1/f] ⟶ Spec R[Y] ⟶ ℙ(n; R)`. -/
+/-- `UIIsoSpec` is compatible with the chart: the inclusion `UI I ⊆ ℙₒ(n; R)` is
+`Spec R[Y][1/f] ⟶ Spec R[Y] ⟶ ℙₒ(n; R)`. -/
 @[reassoc]
 lemma UIIsoSpec_inv_ι (i : Fin (n + 1)) (I : Finset (Fin (n + 1))) (hi : i ∈ I) :
     (UIIsoSpec i I hi).inv ≫ (UI n R I).ι =

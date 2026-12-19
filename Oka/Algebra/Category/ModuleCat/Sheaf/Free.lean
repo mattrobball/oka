@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
+public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 
 /-!
 # Free sheaves of modules: coordinates, projections, and sections over a terminal object
@@ -121,13 +123,6 @@ lemma val_app_sum {ι : Type*} (s : Finset ι) (φ : ι → (M ⟶ N)) (Z : Cᵒ
   induction s using Finset.induction with
   | empty => simp only [Finset.sum_empty]; rfl
   | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih]; rfl
-
-omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
-/-- The morphism `unit R ⟶ M` corresponding to a section `s` multiplies by `s`: it sends a section
-`r` of the sheaf of rings to `r • s`. -/
-lemma unitHomEquiv_symm_val_app (s : M.sections) (Z : Cᵒᵖ) (r : R.obj.obj Z) :
-    (M.unitHomEquiv.symm s).val.app Z r = r • PresheafOfModules.sections.eval s Z :=
-  rfl
 
 variable (R) in
 /-- The `i`-th projection of a free sheaf of modules onto the unit. -/
@@ -261,7 +256,7 @@ lemma val_app_eq_sum (φ : free (R := R) I ⟶ M) (b : (free (R := R) I).val.obj
   rw [map_sum]
   refine Finset.sum_congr rfl (fun i _ ↦ ?_)
   change (ιFree i ≫ φ).val.app Z (freeEval Z b i) = _
-  rw [← unitHomEquiv_symm_freeHomEquiv_apply φ i, unitHomEquiv_symm_val_app]
+  rw [← unitHomEquiv_symm_freeHomEquiv_apply φ i, TauCeti.SheafOfModules.unitHomEquiv_symm_val_app]
 
 end Evaluation
 

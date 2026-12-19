@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.OpenImmersion
-import Oka.ComplexSpace
-import Oka.Geometry.RingedSpace.LocallyRingedSpace
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Geometry.RingedSpace.OpenImmersion
+public import Oka.ComplexSpace
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Complex analytic spaces
@@ -114,6 +120,8 @@ constants.
 - [Hans Grauert and Reinhold Remmert, *Theory of Stein spaces*][grauert-remmert1979]
 -/
 
+@[expose] public section
+
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 
 universe u
@@ -179,7 +187,7 @@ theorem IsCutOutBy.comp_iso {X' : LocallyRingedSpace.{u}} {i : X ⟶ Y} {k : ℕ
       ext a
       simp only [RingHom.mem_ker, hcomp x a]
       exact ⟨fun h ↦ (hstalk x).injective (h.trans (map_zero _).symm),
-        fun h ↦ by rw [h, map_zero]⟩
+        fun h ↦ (congrArg (e.hom.stalkMap x).hom h).trans (map_zero _)⟩
     rw [hker]
     exact hf.ker_stalkMap _
 

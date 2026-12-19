@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.Restrict
-import Oka.Data.Fin.Tuple.Basic
+module
+
+public import Oka.AnalyticSpace.Restrict
+public import Oka.Data.Fin.Tuple.Basic
 
 /-!
 # Cancelling a cut-out datum: cutting out inside a subspace rather than inside the ambient space
@@ -85,6 +87,8 @@ first.
 - `ComplexAnalytic.IsCutOutBy.of_comp_of_range_eq`: the same statement at the hypothesis a caller
   holds, `Set.range f = Set.range f₁ ∪ Set.range f₂`.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # Missing `Fin.init` and `Fin.append` lemmas
@@ -14,6 +16,8 @@ project's Mathlib-bound lemmas into this mirror tree.
 The header names the two `Fin` operations this file has lemmas about rather than counting the
 lemmas, so that appending one does not falsify it.
 -/
+
+@[expose] public section
 
 namespace Fin
 

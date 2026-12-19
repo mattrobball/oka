@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.OpenImmersion
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
-import Oka.Topology.Sheaves.Cohomology.OpenEmbedding
+module
+
+public import Mathlib.Geometry.RingedSpace.OpenImmersion
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
+public import Oka.Topology.Sheaves.Cohomology.OpenEmbedding
 
 /-!
 # Cohomology of the structure sheaf along open immersions
@@ -16,6 +18,8 @@ For an open immersion `f : Y ⟶ X` of locally ringed spaces the restriction of 
 cohomology of `𝒪_X` on the image `f(V)` of an open `V` of `Y` is the cohomology of `𝒪_Y` on `V`
 (`AlgebraicGeometry.LocallyRingedSpace.structureSheafAbImageAddEquiv`).
 -/
+
+@[expose] public section
 
 universe u
 

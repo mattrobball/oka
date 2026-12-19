@@ -3,9 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.FreeResolutionAcyclic
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkNakayama
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkSurjective
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.FreeResolutionAcyclic
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkNakayama
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkSurjective
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Local generators and bases of sheaves of modules given by sections
@@ -22,6 +28,8 @@ Both properties are local on `V` and invariant under invertible changes of the f
 morphism `𝒪^κ ⟶ M|_V` given by `u` (`ComplexAnalytic.freeHomOfSections`) is an epimorphism if `u`
 generates locally, and an isomorphism if moreover `u` is linearly independent.
 -/
+
+@[expose] public section
 
 universe u
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.RingTheory.Flat.Stability
-import Mathlib.RingTheory.TensorProduct.Quotient
+module
+
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.Stability
+public import Mathlib.RingTheory.TensorProduct.Quotient
 
 /-!
 # Flatness is stable under quotienting by an ideal of the base
@@ -31,6 +33,8 @@ proof one would rather not see in the statement.
 - `Module.Flat.quotIdealMap`: flatness of `A ⧸ I → B ⧸ I B`.
 - `Module.FaithfullyFlat.quotIdealMap`: the same for faithful flatness.
 -/
+
+@[expose] public section
 
 open TensorProduct
 

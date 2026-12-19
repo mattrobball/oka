@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CartanTheoremA
+module
+
+public import Oka.Analytification.GAGA.CartanTheoremA
 
 /-!
 # Cartan's Theorem B for closed boxes
@@ -27,6 +29,8 @@ fixed finite matrix.
 - `ComplexAnalytic.exists_subsingleton_H_closedBox_complexAffineSpace`: the version for coherent
   sheaves on an open subset of `ℂⁿ`.
 -/
+
+@[expose] public section
 
 universe u
 

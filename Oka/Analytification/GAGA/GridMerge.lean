@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CousinShrink
+module
+
+public import Oka.Analytification.GAGA.CousinShrink
 
 /-!
 # Merging along grids of holed rectangles
@@ -34,6 +36,8 @@ so that its strip avoids the edges of the hole.
 - `Complex.HoledRect.interval_merge`: the one-dimensional merging step.
 - `Complex.HoledRect.mem_of_merge`: the merging theorem.
 -/
+
+@[expose] public section
 
 open Set Metric
 

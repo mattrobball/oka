@@ -3,10 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Topology.Sheaves.LocallySurjective
-import Oka.AlgebraicGeometry.Modules.Tilde
-import Oka.AlgebraicGeometry.Modules.CocycleTwist
-import Oka.Algebra.Category.ModuleCat.Sheaf.LocallySurjective
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Topology.Sheaves.LocallySurjective
+public import Oka.AlgebraicGeometry.Modules.Tilde
+public import Oka.AlgebraicGeometry.Modules.CocycleTwist
+public import Oka.Algebra.Category.ModuleCat.Sheaf.LocallySurjective
 
 /-!
 # Sections of quasi-coherent sheaves over basic opens of affine opens
@@ -34,6 +37,8 @@ We also prove:
   extension property above on these affine opens.
 - `Scheme.Modules.freeMk`: the morphism `free I ⟶ M` given by a family of global sections.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry.Scheme.Modules
 
@@ -159,6 +164,7 @@ theorem exists_pow_smul_eq_zero (f : Γ(X, U)) (t : Γ(F, U))
   simp only
   rw [mres_smul, h0, mres_zero]
 
+set_option backward.isDefEq.respectTransparency false in
 include hU in
 /-- For a quasi-coherent `F` of finite type and an affine open `U`, every point of `U` has a
 basic open neighbourhood `D(g) ⊆ U` with `Γ(F, D(g))` a finite `Γ(X, D(g))`-module. -/
@@ -170,7 +176,7 @@ theorem exists_module_finite_basicOpen [F.IsFiniteType] (x : X) (hx : x ∈ U) :
   obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (hcov.ge (Set.mem_univ x))
   obtain ⟨g, hg, hxg⟩ := hU.exists_basicOpen_le (V := σ.X i) ⟨x, hi⟩ hx
   haveI := hσ.isFiniteType i
-  let τ := SheafOfModules.GeneratingSections.restrict.{u} (homOfLE hg) (σ.generators i)
+  let τ := SheafOfModules.GeneratingSections.restrict.{u} (σ.generators i) (homOfLE hg)
   haveI : Finite τ.I := SheafOfModules.GeneratingSections.IsFiniteType.finite
   exact ⟨g, hxg, Scheme.Modules.module_finite_sections_of_isAffineOpen F (hU.basicOpen g) τ⟩
 

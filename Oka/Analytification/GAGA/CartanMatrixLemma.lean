@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Matrix.Normed
-import Oka.Analytification.GAGA.CartanApprox
-import Oka.Analytification.GAGA.CousinShrink
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Oka.Analytification.GAGA.CartanApprox
+public import Oka.Analytification.GAGA.CousinShrink
 
 /-!
 # Cartan's matrix lemma
@@ -34,6 +36,8 @@ on `ℂ × P` (`Complex.exists_approx_isUnit`) with the splitting of `F G⁻¹`,
 - `Complex.exists_mul_split_closedBox_of_isOpen`: the version for given open neighbourhoods of
   the two boxes, i.e. merging of trivialisations over adjacent boxes.
 -/
+
+@[expose] public section
 
 open Set
 open scoped Ring

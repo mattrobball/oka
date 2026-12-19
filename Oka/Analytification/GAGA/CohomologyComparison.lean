@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.SheafAnalytification
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
+module
+
+public import Oka.Analytification.GAGA.SheafAnalytification
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
 
 /-!
 # The GAGA comparison map on cohomology
@@ -23,6 +25,8 @@ connecting homomorphisms of every short exact sequence of sheaves of modules on 
 (`ComplexAnalytic.gagaMap_δ`). In degree zero it is the map on global sections
 `F(X) → F^an(X^an)` given by the unit `F ⟶ π_* F^an` (`ComplexAnalytic.equiv₀_gagaMap`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry TopologicalSpace Opposite
 

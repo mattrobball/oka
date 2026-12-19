@@ -3,13 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AnalyticSpace.ChartSections
-import Oka.Analysis.Normed.Operator.Compact.Pi
-import Oka.Analytification.GAGA.ClosureTheorem
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyModule
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.FreeResolutionAcyclic
-import Oka.Topology.Algebra.Module.QuotientLocallyConvex
-import Oka.Weierstrass
+module
+
+public import Oka.AnalyticSpace.ChartSections
+public import Oka.Analysis.Normed.Operator.Compact.Pi
+public import Oka.Analytification.GAGA.ClosureTheorem
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyModule
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.FreeResolutionAcyclic
+public import Oka.Topology.Algebra.Module.QuotientLocallyConvex
+public import Oka.Weierstrass
 
 /-!
 # Fréchet models for the sections of a coherent sheaf over chart boxes
@@ -30,6 +32,8 @@ chart images is continuous (`ComplexAnalytic.chartRestrictCLM`); for the same ch
 `V'` of compact closure in `V`, restriction is a compact operator (Montel,
 `ComplexAnalytic.GeneratorData.isCompactOperator_modelRes`).
 -/
+
+@[expose] public section
 
 universe u
 

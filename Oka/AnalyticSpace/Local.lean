@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.OpenSubspace
+module
+
+public import Oka.AnalyticSpace.OpenSubspace
 
 /-!
 # Being a complex analytic space is a local condition
@@ -73,6 +75,8 @@ halves together.
   construction. It is not here because it needs
   `AlgebraicGeometry.LocallyRingedSpace.OpenCover`, which this file does not import.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

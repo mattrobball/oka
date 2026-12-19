@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka
+module
+
+public import Oka
 
 /-!
 # Declaration dump with declaring modules
@@ -32,6 +34,8 @@ This file is deliberately **not** part of the library, for the same reason
 `scripts/DumpEnvNames.lean` is not: it is run with `lake env lean` against the oleans the build
 has already produced, and is not reachable from `Oka.lean`.
 -/
+
+@[expose] public section
 
 open Lean Elab Command in
 run_cmd do

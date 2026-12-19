@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.Local
-import Oka.Geometry.RingedSpace.PresheafedSpace.Gluing
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.Local
+public import Oka.Geometry.RingedSpace.PresheafedSpace.Gluing
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Gluing a complex analytic space out of an open cover by abstract spaces
@@ -150,6 +156,8 @@ carry the three together, bundle then.
   analytic space, which is the ingredient that was missing; what is still absent is anything that
   produces the pieces from a morphism of presentations covering-wise. Nothing needs it yet.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

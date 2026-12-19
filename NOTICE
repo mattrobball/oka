@@ -1,0 +1,91 @@
+oka-slim-port
+A slim projective-GAGA port of lana-agents/oka.
+
+This product includes software developed by the oka project:
+  https://github.com/lana-agents/oka
+  upstream commit 7f2a6241f6db0693605838b5513b5fbafec14783 (Oct 18 2026)
+  Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten,
+  and the LANA Project (as stated in each file's header).
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Statement of changes (Apache License 2.0, section 4(b)):
+  - Removed all modules outside the import closure of projective GAGA
+    (Oka/Analytification/GAGA without GAGA/Proper/* and ProjectiveLineCoherent*,
+    plus Oka/Analytification/Scheme and Oka/AnalyticSpace/Coherent).
+    Removed the heights and pi1 dependencies.
+  - Reused TauCeti graded localization and irrelevant-ideal results in
+    Hyperplane and LinearSubst, replacing the corresponding oka declarations.
+  - Reused TauCeti’s slice biproduct isomorphism and generating-section
+    biproduct, restriction, finite-type instance and local-generator binding.
+  - Repaired translated opens and stalk functor proofs for the new toolchain.
+  - Repaired Ext, simplex cochain and Laurent projection elaboration.
+  - Repaired naturality of restricted zeroth cohomology.
+  - Updated polynomial coefficient access for the pinned Mathlib API.
+  - Repaired the projective chart equivalence proof for the pinned API.
+  - Removed the inherited CI workflow during the port.
+  - Repaired the slice restriction adjoint instance for the new elaborator.
+  - Repaired locally ringed space module pullback elaboration and raised the
+    cohomology module instance heartbeat limit to 400000.
+  - Repaired Cech, algebraic module sheaf, stalk skyscraper, coherent-sheaf
+    locally ringed-space, quotient presheaf and projective-point elaboration;
+    imported the presheaf epimorphism API; adapted Laurent coefficient access
+    cohomology and Mayer-Vietoris naturality, cocycle pullback/pushforward and section-model
+    continuity inference.
+  - Reused TauCeti stalk naturality and polynomial dehomogenization.
+  - Reused TauCeti's finite tilde-presentation instance, affine presentation
+    theorem, unit quasicoherence instance and unit-section evaluation lemma.
+  - Reused TauCeti's multivariable Taylor translation and evaluation lemmas,
+    and its general dehomogenization formula for the coordinate cases.
+  - Repaired sheaf pullback, Gamma-Spec, local presentation, twist and
+    restriction elaboration, and updated product-order inequalities.
+  - Repaired coherent and quasicoherent sheaf and Cousin-splitting elaboration.
+  - Repaired Weierstrass elaboration and polynomial coefficient access.
+  - Repaired pullback exactness, coherent sheaves, projective chart evaluation,
+    Laurent series, stalk equivalence and cohomology elaboration, and updated
+    finite-support and product-inequality API uses.
+  - Repaired affine vanishing, gluing, polynomial germs and twist cohomology.
+  - Repaired coherent-module and cocycle pullback proofs, closed-embedding
+    exactness, Cartan approximation and parameterized Runge elaboration.
+  - Repaired the degree-one Cech cohomology elaboration.
+  - Repaired Mayer-Vietoris naturality elaboration.
+  - Repaired theorem A, coherent pushforward, stalks, base change, analytic
+    local models, affine analytification, gluing and analytic Cech proofs;
+    marked the exhaustion opens noncomputable.
+  - Repaired closed-embedding module and Cartan bundle elaboration.
+  - Repaired open subspaces, flatness at a point, local cocycle twists,
+    Serre vanishing and closed-embedding module elaboration.
+  - Repaired free-resolution acyclicity and raised one definitional equality
+    to a declaration-local 400000 heartbeat limit.
+  - Repaired cohomology base-change elaboration.
+  - Repaired support, analytic evaluation, Hausdorffness and gluing, and
+    the stalk Nakayama arguments for the pinned elaborator.
+  - Repaired coherent pushforward along closed embeddings.
+  - Repaired analytic chart sections, holomorphic maps, nonvanishing,
+    analytification presentations and Cartan gluing elaboration.
+  - Updated continuity proof to the renamed domain-restriction API.
+  - Repaired analytic morphism, presentation stalk and representable gluing
+    elaboration.
+  - Repaired presentation flatness and holomorphic maps on opens.
+  - Repaired representable affine analytification elaboration.
+  - Repaired scheme analytification naturality elaboration.
+  - Repaired affine and closed-immersion analytification, coherent sheaf
+    analytification and projective-space morphism elaboration.
+  - Repaired analytification stalk-section and linear comparison elaboration.
+  - Repaired closed-immersion pushforward, analytic projective-space
+    functions and Theorem B elaboration.
+  - Repaired twist-transition, box Theorem B and projective vanishing proofs.
+  - Repaired Cartan Theorem A and analytic twist Cech elaboration.
+  - Repaired the projective twist GAGA comparison elaboration.
+  - Repaired coherent projective GAGA and analytic twist-module elaboration.
+  - Repaired analytic projective Theorem A elaboration.
+  - Namespaced distinct finite-presentation binding, section scalar-tower and
+    affine-section results to coexist with TauCeti; adapted LocalOkaRing to the
+    pinned Mathlib APIs and repaired maximal-ideal, analytic-space and
+    presheaf pullback-stalk elaboration.
+  - Retargeted the build to Lean v4.36.0-rc1 and Mathlib
+    2cabef97b63d3275776b8b060d802de6a6fa1055.
+  - Each file we modify keeps its upstream copyright and author header and
+    carries the line "Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the
+    Hodge-atoms port". The exact changes are in this repository's git history
+    after upstream commit 7f2a624.
+  - Reused TauCeti finite-presentation global sections for finite presentations.

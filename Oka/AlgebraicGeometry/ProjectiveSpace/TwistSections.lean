@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.Twist
-import Oka.RingTheory.MvPolynomial.LaurentAway
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Twist
+public import Oka.RingTheory.MvPolynomial.LaurentAway
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Sections of the twisting sheaves over the standard opens and global sections
@@ -31,6 +37,8 @@ For `n ≥ 1`, the global sections of `O(d)` are the homogeneous polynomials of 
 - `ProjectiveSpace.globalSections_eq_zero`: `Γ(O(k), ⊤) = 0` for `k < 0`, `n ≥ 1`.
 -/
 
+@[expose] public section
+
 open CategoryTheory MvPolynomial HomogeneousLocalization TopologicalSpace
 open AlgebraicGeometry.Scheme.Modules
 open scoped AlgebraicGeometry.ProjectiveSpace
@@ -46,17 +54,17 @@ local notation "𝒜" => homogeneousSubmodule (Fin (n + 1)) R
 section Units
 
 /-- `Xⱼ / Xᵢ` as a unit over any `W ≤ Uᵢ ∩ Uⱼ`. -/
-noncomputable def xDivUnit (i j : Fin (n + 1)) (W : ℙ(n; R).Opens) (hW : W ≤ U n R i ⊓ U n R j) :
-    Γ(ℙ(n; R), W)ˣ where
+noncomputable def xDivUnit (i j : Fin (n + 1)) (W : ℙₒ(n; R).Opens) (hW : W ≤ U n R i ⊓ U n R j) :
+    Γ(ℙₒ(n; R), W)ˣ where
   val := xDiv i j |ₒ W
   inv := xDiv j i |ₒ W
   val_inv := by rw [xDiv_mul_xDiv i j i W hW, xDiv_self, ores_one]
   inv_val := by rw [xDiv_mul_xDiv j i j W (by order), xDiv_self, ores_one]
 
-lemma cocycle_zpow_g_res (k : ℤ) (i j : Fin (n + 1)) (W : ℙ(n; R).Opens)
+lemma cocycle_zpow_g_res (k : ℤ) (i j : Fin (n + 1)) (W : ℙₒ(n; R).Opens)
     (hW : W ≤ U n R i ⊓ U n R j) :
     ((cocycle n R ^ k).g i j |ₒ W) =
-      ((xDivUnit i j W hW ^ k : Γ(ℙ(n; R), W)ˣ) : Γ(ℙ(n; R), W)) := by
+      ((xDivUnit i j W hW ^ k : Γ(ℙₒ(n; R), W)ˣ) : Γ(ℙₒ(n; R), W)) := by
   induction k using Int.induction_on with
   | zero => simp only [zpow_zero, Cocycle.one_g, ores_one, Units.val_one]
   | succ k ih =>
@@ -78,7 +86,7 @@ variable (I) in
 /-- The sections of `𝒪` over `UI I = D₊(X_I)` are the degree-zero part `A_(X_I)` of
 `A[1 / X_I]`, `X_I = ∏_{j ∈ I} Xⱼ`. -/
 noncomputable def sectionsUIRingEquiv (hI : I.Nonempty) :
-    Γ(ℙ(n; R), UI n R I) ≃+* Away 𝒜 (∏ j ∈ I, X j) :=
+    Γ(ℙₒ(n; R), UI n R I) ≃+* Away 𝒜 (∏ j ∈ I, X j) :=
   (Proj.basicOpenIsoAway 𝒜 _ (prod_X_mem_homogeneousSubmodule I)
     (Finset.card_pos.mpr hI)).commRingCatIsoToRingEquiv.symm
 
@@ -91,9 +99,9 @@ variable (R I) in
 noncomputable abbrev prodX : MvPolynomial (Fin (n + 1)) R := ∏ j ∈ I, X j
 
 variable (I) in
-/-- The ring map `Γ(ℙ(n; R), UI I) ≅ A_(X_I) ⊆ A[1 / X_I]`. -/
+/-- The ring map `Γ(ℙₒ(n; R), UI I) ≅ A_(X_I) ⊆ A[1 / X_I]`. -/
 noncomputable def toAway (hI : I.Nonempty) :
-    Γ(ℙ(n; R), UI n R I) →+* Localization.Away (prodX R I) :=
+    Γ(ℙₒ(n; R), UI n R I) →+* Localization.Away (prodX R I) :=
   (algebraMap (Away 𝒜 (prodX R I)) _).comp (sectionsUIRingEquiv I hI).toRingHom
 
 lemma toAway_injective (hI : I.Nonempty) : Function.Injective (toAway (R := R) I hI) :=
@@ -285,8 +293,8 @@ lemma sectionsUIAux_eq (hI : I.Nonempty) {i j : Fin (n + 1)} (hi : i ∈ I) (hj 
   change _ * toAway I hI (_ * _) = _
   rw [map_mul, ← mul_assoc]
   congr 1
-  have e : toAway I hI ((xDivUnit i j (UI n R I) h ^ k : Γ(ℙ(n; R), UI n R I)ˣ) :
-      Γ(ℙ(n; R), UI n R I)) =
+  have e : toAway I hI ((xDivUnit i j (UI n R I) h ^ k : Γ(ℙₒ(n; R), UI n R I)ˣ) :
+      Γ(ℙₒ(n; R), UI n R I)) =
       ((Units.map (toAway I hI).toMonoidHom (xDivUnit i j (UI n R I) h) ^ k :
         (Localization.Away (prodX R I))ˣ) : Localization.Away (prodX R I)) := by
     rw [← map_zpow]
@@ -321,7 +329,7 @@ lemma sectionsUI_injective (hI : I.Nonempty) :
   exact (twistSectionsEquiv _ _ _).injective ((unitSectionsEquiv _ _).injective
     (toAway_injective hI ((Units.mul_right_inj _).mp h)))
 
-lemma sectionsUI_smul (hI : I.Nonempty) (r : Γ(ℙ(n; R), UI n R I))
+lemma sectionsUI_smul (hI : I.Nonempty) (r : Γ(ℙₒ(n; R), UI n R I))
     (s : Γ(twistingSheaf n R k, UI n R I)) :
     sectionsUI I k hI (r • s) = toAway I hI r * sectionsUI I k hI s := by
   rw [sectionsUI_eq k hI (I.min'_mem hI), sectionsUI_eq k hI (I.min'_mem hI),
@@ -336,7 +344,7 @@ lemma UI_antitone : UI n R J ≤ UI n R I := by
   rw [UI_eq_iInf, UI_eq_iInf]
   exact iInf₂_mono' fun j hj ↦ ⟨j, hIJ hj, le_rfl⟩
 
-lemma toAway_res (hI : I.Nonempty) (r : Γ(ℙ(n; R), UI n R I)) :
+lemma toAway_res (hI : I.Nonempty) (r : Γ(ℙₒ(n; R), UI n R I)) :
     toAway J (hI.mono hIJ) (TopCat.Presheaf.restrictOpen r (UI n R J) (UI_antitone hIJ)) =
       awayRestr R hIJ (toAway I hI r) := by
   obtain ⟨a, rfl⟩ := (sectionsUIRingEquiv I hI).symm.surjective r
@@ -417,7 +425,7 @@ lemma sectionsUIEquiv_apply (hI : I.Nonempty) {i : Fin (n + 1)} (hi : i ∈ I)
           (twistSectionsEquiv (cocycle n R ^ k) i (UI_le_U hi) s)) :=
   sectionsUI_eq k hI hi s
 
-lemma sectionsUIEquiv_smul (hI : I.Nonempty) (r : Γ(ℙ(n; R), UI n R I))
+lemma sectionsUIEquiv_smul (hI : I.Nonempty) (r : Γ(ℙₒ(n; R), UI n R I))
     (s : Γ(twistingSheaf n R k, UI n R I)) :
     (sectionsUIEquiv I k hI (r • s) : Localization.Away (prodX R I)) =
       toAway I hI r * sectionsUIEquiv I k hI s :=
@@ -516,10 +524,10 @@ variable (R) in
 /-- The Laurent coefficients of a polynomial, as an additive map on `A_k`. -/
 noncomputable def polyCoeff (d : ℕ) : 𝒜 d →+ ((Fin (n + 1) →₀ ℤ) →₀ R) :=
   (AddMonoidAlgebra.coeffAddEquiv (R := R) (M := Fin (n + 1) →₀ ℤ)).toAddMonoidHom.comp
-    ((toLaurent (Fin (n + 1)) R).toRingHom.toAddMonoidHom.comp (𝒜 d).subtype.toAddMonoidHom)
+    ((toLaurent (K := Fin (n + 1)) (R := R)).toRingHom.toAddMonoidHom.comp (𝒜 d).subtype.toAddMonoidHom)
 
 lemma polyCoeff_apply (d : ℕ) (p : 𝒜 d) :
-    polyCoeff R d p = (toLaurent (Fin (n + 1)) R p).coeff :=
+    polyCoeff R d p = (toLaurent (K := Fin (n + 1)) (R := R) p).coeff :=
   rfl
 
 lemma polyCoeff_injective (d : ℕ) : Function.Injective (polyCoeff (n := n) R d) :=
@@ -569,7 +577,7 @@ lemma range_globalCoeff (hn : 1 ≤ n) (d : ℕ) :
     rw [hs 0, awayCoeff_apply, awayToLaurent_algebraMap]
     rfl
 
-/-- **Global sections of `O(d)`** on `ℙ(n; R)`, `n ≥ 1`: they are the homogeneous polynomials of
+/-- **Global sections of `O(d)`** on `ℙₒ(n; R)`, `n ≥ 1`: they are the homogeneous polynomials of
 degree `d`; the section attached to `p` is `p / Xᵢᵈ` on the chart `Uᵢ`
 (`globalSectionsEquiv_symm_apply`). -/
 noncomputable def globalSectionsEquiv (hn : 1 ≤ n) (d : ℕ) :

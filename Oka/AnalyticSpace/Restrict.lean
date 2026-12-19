@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.Basic
-import Oka.Topology.Sheaves.Stalks
+module
+
+public import Oka.AnalyticSpace.Basic
+public import Oka.Topology.Sheaves.Stalks
 
 /-!
 # Being cut out by global sections is local on the target
@@ -101,6 +103,8 @@ cut-out along that isomorphism.
   on `i` against a hypothesis on `V` — and is what an *open* immersion needs, whose base is never
   a closed embedding unless it is surjective.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.OpenImmersion
-import Mathlib.RingTheory.RingHom.FaithfullyFlat
+module
+
+public import Mathlib.Geometry.RingedSpace.OpenImmersion
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 
 /-!
 # Faithfully flat stalk maps of morphisms of locally ringed spaces
@@ -23,6 +25,8 @@ and can be cancelled against such morphisms on the left.
   faithfully flat stalk map at `ι x`; `faithfullyFlat_stalkMap_of_comp_eq_right` is the same on
   the other side.
 -/
+
+@[expose] public section
 
 open CategoryTheory
 

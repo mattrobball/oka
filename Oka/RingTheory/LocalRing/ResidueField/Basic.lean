@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+module
+
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 /-!
 # Coefficient fields of local rings
@@ -54,6 +56,8 @@ Krull's intersection theorem and so is **not** here; it is in `Oka/RingTheory/Fi
 See the `## Layout` section of `README.md` on why the split is by Mathlib destination rather than
 by subject.
 -/
+
+@[expose] public section
 
 namespace IsLocalRing
 

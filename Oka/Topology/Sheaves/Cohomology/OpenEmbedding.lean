@@ -3,7 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Cohomology of opens along open embeddings
@@ -20,6 +26,8 @@ Both come from dimension shifting (`CategoryTheory.extComparison_bijective`) app
 injectives preserving restriction functor and the canonical map `ℤ[U] ⟶ ℤ[f(U)]|_Y`: morphisms
 out of `ℤ[f(U)]` and out of `ℤ[U]` into `B|_Y` are both the sections `B(f(U))`.
 -/
+
+@[expose] public section
 
 universe u
 

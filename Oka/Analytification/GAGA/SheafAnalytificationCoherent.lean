@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Stability
-import Oka.AnalyticSpace.Coherent
-import Oka.AlgebraicGeometry.Modules.CoherentLocalPresentation
-import Oka.Analytification.GAGA.SheafAnalytification
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Stability
+public import Oka.AnalyticSpace.Coherent
+public import Oka.AlgebraicGeometry.Modules.CoherentLocalPresentation
+public import Oka.Analytification.GAGA.SheafAnalytification
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Coherence of analytifications of finitely presented sheaves
@@ -35,6 +41,8 @@ local one in `Oka/Analytification/GAGA/SheafAnalytificationIsCoherent.lean`, by 
 coherence for open subspaces
 (`AlgebraicGeometry.LocallyRingedSpace.isCoherent_of_isCoherent_restrictModules`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
 

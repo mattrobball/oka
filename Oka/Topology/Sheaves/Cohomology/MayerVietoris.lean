@@ -3,12 +3,18 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.FiveLemma
-import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
-import Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris
-import Mathlib.Topology.Sheaves.MayerVietoris
-import Oka.Topology.Sheaves.Cohomology.Restrict
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris
+public import Mathlib.Topology.Sheaves.MayerVietoris
+public import Oka.Topology.Sheaves.Cohomology.Restrict
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Cohomology of opens and the Mayer–Vietoris sequence
@@ -34,6 +40,8 @@ all `Ext`-groups. It is applied to the restriction `R = (-)|_U` (which preserves
 The compatibility of these identifications with the restriction maps of `H'` (which appear in the
 Mayer–Vietoris sequence) and with `TopCat.Sheaf.H.restrict` is not proved here.
 -/
+
+@[expose] public section
 
 universe w w' v v' u u'
 
@@ -125,7 +133,9 @@ noncomputable def freeYonedaHomEquiv (B : AbSheaf X) :
 lemma freeYonedaHomEquiv_comp {B B' : AbSheaf X} (x : freeYoneda U ⟶ B) (g : B ⟶ B') :
     freeYonedaHomEquiv U B' (x ≫ g) = g.hom.app (op U) (freeYonedaHomEquiv U B x) := by
   simp only [freeYonedaHomEquiv, Equiv.trans_apply]
-  erw [Adjunction.homEquiv_naturality_right, Equiv.trans_apply]
+  rw [(sheafificationAdjunction _ _).homEquiv_naturality_right x g]
+  erw [(AddCommGrpCat.adj.whiskerRight _).homEquiv_naturality_right]
+  rfl
 
 
 /-- Morphisms out of `ℤ_Y` are global sections. -/

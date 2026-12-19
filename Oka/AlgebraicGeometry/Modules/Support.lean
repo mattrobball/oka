@@ -3,11 +3,18 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-import Mathlib.AlgebraicGeometry.Noetherian
-import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
-import Oka.AlgebraicGeometry.Modules.QuasicoherentSections
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbeddingKilled
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
+public import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
+public import Oka.AlgebraicGeometry.Modules.QuasicoherentSections
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbeddingKilled
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Coherent sheaves supported on the image of a morphism
@@ -31,6 +38,8 @@ We also record `AlgebraicGeometry.Scheme.Hom.pushforwardStalkIdeal_eq_bot`: on a
 induced closed subscheme on a closed subset is reduced
 (`AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal`).
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
 
@@ -256,17 +265,5 @@ lemma Scheme.Hom.pushforwardStalkIdeal_eq_bot [IsReduced Y] {y : Y} {V : Y.Opens
     ⟨hyV, hyW⟩ s]
   change Y.presheaf.germ _ y _ s' = 0
   rw [hbot, map_zero]
-
-/-- The reduced induced closed subscheme structure on a closed subset is reduced. -/
-instance Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
-    (Z : TopologicalSpace.Closeds Y) : IsReduced (IdealSheafData.vanishingIdeal Z).subscheme := by
-  have (U : Y.affineOpens) :
-      _root_.IsReduced (Γ(Y, U) ⧸ (IdealSheafData.vanishingIdeal Z).ideal U) := by
-    rw [IdealSheafData.vanishingIdeal_ideal]
-    exact (Ideal.isRadical_iff_quotient_reduced _).mp (PrimeSpectrum.isRadical_vanishingIdeal _)
-  have (U : Y.affineOpens) :
-      IsReduced ((IdealSheafData.vanishingIdeal Z).subschemeCover.openCover.X U) :=
-    inferInstanceAs (IsReduced (Spec (.of (Γ(Y, U) ⧸ (IdealSheafData.vanishingIdeal Z).ideal U))))
-  exact IsReduced.of_openCover (X := _) (IdealSheafData.vanishingIdeal Z).subschemeCover.openCover
 
 end AlgebraicGeometry

@@ -3,11 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.Basic
-import Oka.AnalyticSpace.LocalModel
-import Oka.Geometry.RingedSpace.CutOut
-import Oka.Topology.Sheaves.Functors
-import Oka.Topology.Sheaves.Presheaf
+module
+
+public import Oka.AnalyticSpace.Basic
+public import Oka.AnalyticSpace.LocalModel
+public import Oka.Geometry.RingedSpace.CutOut
+public import Oka.Topology.Sheaves.Functors
+public import Oka.Topology.Sheaves.Presheaf
 
 /-!
 # The mapping property of a subspace cut out by global sections
@@ -99,6 +101,8 @@ all.
 
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry Topology
 open scoped AlgebraicGeometry

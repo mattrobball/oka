@@ -3,7 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.CocycleTwist
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.CocycleTwist
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pulling back sections of twisted structure sheaves
@@ -23,6 +29,8 @@ the adjoint of `φ^* L_c ≅ L_d`. Pullbacks of cocycles are closed under produc
 - `Scheme.Modules.Cocycle.IsPullback`, `Cocycle.IsPullback.zpow`.
 - `Scheme.Modules.twistUnitToPushforward`: the morphism `𝒪_X ⊗ L_c ⟶ φ_*(𝒪_Y ⊗ L_d)`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite
 

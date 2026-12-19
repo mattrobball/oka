@@ -3,9 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.CategoryTheory.Functor.Flat
-import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
-import Oka.Topology.Sheaves.Cohomology.Pullback
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.CategoryTheory.Functor.Flat
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
+public import Oka.Topology.Sheaves.Cohomology.Pullback
 
 /-!
 # Restriction of abelian sheaves to open subspaces and cohomology
@@ -26,6 +29,8 @@ with `(F|_U)(V) = F(V)` for `V ⊆ U` viewed in `X`), the restriction maps
 `TopCat.Sheaf.H.restrictTo` and the identification `TopCat.Sheaf.H.restrictOpenEquiv₀` of
 `H⁰(U, F|_U)` with `F(U)`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -151,6 +156,8 @@ instance preservesInjectiveObjects_restrictAb : (restrictAb hf).PreservesInjecti
       AddCommGrpCat.{u} (Opens.grothendieckTopology Y)
       (Opens.grothendieckTopology X)).PreservesMonomorphisms := by
     unfold Functor.sheafPullbackConstruction.sheafPullback
+    have : (presheafToSheaf (Opens.grothendieckTopology X)
+        AddCommGrpCat.{u}).PreservesMonomorphisms := inferInstance
     infer_instance
   exact Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous hf.isOpenMap.functor
@@ -195,6 +202,7 @@ noncomputable def H.restrictOpenEquiv₀ (F : AbSheaf X) :
     H ((restrictOpen U).obj F) 0 ≃+ F.obj.obj (op U) :=
   (H.equiv₀ _).trans (restrictOpenGlobalSectionsIso U F).addCommGroupIsoToAddEquiv
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The identification `H⁰(U, F|_U) ≅ F(U)` is natural in `F`. -/
 lemma H.restrictOpenEquiv₀_map {F G : AbSheaf X} (φ : F ⟶ G)
     (x : H ((restrictOpen U).obj F) 0) :

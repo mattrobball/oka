@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.Cousin
-import Oka.StructureSheaf
-import Oka.Analytic.OkaRingDifferentiable
+module
+
+public import Oka.Analytification.GAGA.Cousin
+public import Oka.StructureSheaf
+public import Oka.Analytic.OkaRingDifferentiable
 
 /-!
 # Cousin splitting for holomorphic functions on opens of `ℂ^ι`
@@ -28,6 +30,8 @@ We transport the Cauchy decomposition of `Oka.Analytification.GAGA.Cousin` to th
   off the cylinders over the sides in `S`, resp. not in `S`, with `f = f₁ + f₂` over the open
   rectangle and `f₁ + f₂ = 0` off the closed rectangle.
 -/
+
+@[expose] public section
 
 open Set TopologicalSpace
 

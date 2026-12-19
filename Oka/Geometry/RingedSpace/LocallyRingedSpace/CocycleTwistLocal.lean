@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.CocycleTwistPullbackModules
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkSurjective
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.CocycleTwistPullbackModules
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkSurjective
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Local properties of twists of sheaves of modules on locally ringed spaces
@@ -23,6 +29,8 @@ multiplication by a global section of a twisted structure sheaf,
 `LocallyRingedSpace.modTwistMulSection : N ⊗ L_c ⟶ N ⊗ L_{cd}`, `(sᵢ) ↦ (hᵢ sᵢ)`, for a family
 `hᵢ ∈ Γ(Y, Vᵢ)` with `hᵢ = dᵢⱼ hⱼ`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Modules

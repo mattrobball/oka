@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Regular
-import Oka.RenameIndex
-import Oka.RingTheory.Regular.ChangeOfRings
+module
+
+public import Oka.Regular
+public import Oka.RenameIndex
+public import Oka.RingTheory.Regular.ChangeOfRings
 
 /-!
 # Finitely generated modules over the germ ring have projective dimension `≤ n`
@@ -21,6 +23,8 @@ which is Weierstrass division), so `ModuleCat.HasFGGlobalDimensionLE.of_quotient
 ring, and the modules over it, live in an arbitrary universe; this is the indexing of
 `complexAffineSpace`.
 -/
+
+@[expose] public section
 
 universe u
 

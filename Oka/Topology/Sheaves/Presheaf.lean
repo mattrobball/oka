@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Topology.Sheaves.Presheaf
+module
+
+public import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # Comparing the two transports of a pushforward along equal maps
@@ -36,6 +38,8 @@ to be applied by `exact`, which unifies up to definitional equality, rather than
 - `TopCat.Presheaf.whiskerRight_eq_pushforwardEq_hom`
 - `TopCat.Presheaf.comp_pushforwardEq_inv_comp_whiskerRight`
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
 open scoped AlgebraicGeometry

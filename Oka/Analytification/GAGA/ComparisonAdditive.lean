@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CohomologyComparison
+module
+
+public import Oka.Analytification.GAGA.CohomologyComparison
 
 /-!
 # Additivity of the GAGA comparison map
@@ -17,6 +19,8 @@ The proof only uses naturality of `gagaMap`, additivity of `Hᵠ(X, -)` in the m
 additivity of the analytification functor: an element `x` of `Hᵠ(X, ⨁ Fᵢ)` is the sum of the
 `ιᵢ (πᵢ x)`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry
 

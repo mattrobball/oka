@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
 
 /-!
 # Cohomology of sheaves of modules as a module over global sections
@@ -28,6 +31,8 @@ follow from functoriality and additivity of `Hᵠ(Y, -)`.
 For a ring `R` with a ring map `α : R →+* Γ(Y, 𝒪_Y)` (for instance `ℂ` on a complex analytic
 space) the `R`-module structure is `Module.compHom _ α`, and all of the above is `R`-linear.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -120,6 +125,7 @@ lemma modulesSMul_naturality {N : SheafOfModules.{u} Y.ringSheaf} (φ : M ⟶ N)
 
 namespace H
 
+set_option maxHeartbeats 400000 in
 /-- **`Hᵠ(Y, M)` is a module over `Γ(Y, 𝒪_Y)`**: `r` acts by the map induced by multiplication
 by `r` on `M`. -/
 noncomputable instance module (q : ℕ) : Module (Y.presheaf.obj (op ⊤)) (H M q) where

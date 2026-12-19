@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CartanMatrixLemma
-import Oka.Analytification.GAGA.GridMerge
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.CartanMatrixLemma
+public import Oka.Analytification.GAGA.GridMerge
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Holomorphic cocycles are trivial near closed boxes
@@ -36,6 +42,8 @@ imaginary direction.
   boxes; `Complex.exists_matrix_cocycle_trivial`: the version for matrix-valued cocycles, i.e.
   holomorphic vector bundles are trivial near closed boxes.
 -/
+
+@[expose] public section
 
 open Set
 open scoped Ring Topology
@@ -230,8 +238,9 @@ theorem IsCocycleTrivialOn.union (hD : ∀ k, IsOpen (D k))
     rw [← e1, ← e2, Ring.inverse_mul (Or.inl hgx), mul_assoc,
       Ring.inverse_mul_cancel_left _ _ hgx]
   have hloc : ∀ k, DifferentiableOn ℂ (fun x ↦ (h k x)⁻¹ʳ * h' k x) (D k ∩ W₁ ∩ W₂) := fun k ↦
-    ((hd k).mono fun x hx ↦ ⟨hx.1.1, hx.1.2⟩).inverse (fun x hx ↦ hu k x ⟨hx.1.1, hx.1.2⟩)
-      |>.mul ((hd' k).mono fun x hx ↦ ⟨hx.1.1, hx.2⟩)
+    ((hd k).mono fun x (hx : x ∈ D k ∩ W₁ ∩ W₂) ↦ ⟨hx.1.1, hx.1.2⟩).inverse
+      (fun x (hx : x ∈ D k ∩ W₁ ∩ W₂) ↦ hu k x ⟨hx.1.1, hx.1.2⟩)
+      |>.mul ((hd' k).mono fun x (hx : x ∈ D k ∩ W₁ ∩ W₂) ↦ ⟨hx.1.1, hx.2⟩)
   have hGd : DifferentiableOn ℂ G (W₁ ∩ W₂) := by
     intro x hx
     have hO : IsOpen (D (kx x) ∩ W₁ ∩ W₂) := ((hD _).inter hW₁).inter hW₂
@@ -259,10 +268,12 @@ theorem IsCocycleTrivialOn.union (hD : ∀ k, IsOpen (D k))
       rw [this, ← mul_assoc, Ring.mul_inverse_cancel_right _ _ (hG₂u x hx.2)]
     · simp only [h'', if_neg hx₁]
   have hd₁ : ∀ k, DifferentiableOn ℂ (fun x ↦ h k x * G₁ x) (D k ∩ V₁) := fun k ↦
-    ((hd k).mono fun x hx ↦ ⟨hx.1, hV₁W hx.2⟩).mul (hG₁.mono fun _ hx ↦ hx.2)
+    ((hd k).mono fun x (hx : x ∈ D k ∩ V₁) ↦ ⟨hx.1, hV₁W hx.2⟩).mul
+      (hG₁.mono fun x (hx : x ∈ D k ∩ V₁) ↦ hx.2)
   have hd₂ : ∀ k, DifferentiableOn ℂ (fun x ↦ h' k x * (G₂ x)⁻¹ʳ) (D k ∩ V₂) := fun k ↦
-    ((hd' k).mono fun x hx ↦ ⟨hx.1, hV₂W hx.2⟩).mul
-      ((hG₂.mono fun _ hx ↦ hx.2).inverse fun x hx ↦ hG₂u x hx.2)
+    ((hd' k).mono fun x (hx : x ∈ D k ∩ V₂) ↦ ⟨hx.1, hV₂W hx.2⟩).mul
+      ((hG₂.mono fun x (hx : x ∈ D k ∩ V₂) ↦ hx.2).inverse
+        fun x (hx : x ∈ D k ∩ V₂) ↦ hG₂u x hx.2)
   refine ⟨h'', fun k x hx ↦ ?_, fun k x hx ↦ ?_, fun k l x hx ↦ ?_⟩
   · rcases hx.2 with hx₁ | hx₂
     · have hO : IsOpen (D k ∩ V₁) := (hD k).inter hV₁

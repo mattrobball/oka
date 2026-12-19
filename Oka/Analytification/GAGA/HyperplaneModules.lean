@@ -3,10 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.HyperplaneIdeal
-import Oka.Analytification.GAGA.ClosedImmersionPushforward
-import Oka.Analytification.GAGA.ProjectiveSpaceTwistGAGA
-import Oka.AnalyticSpace.PullbackCoherent
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.HyperplaneIdeal
+public import Oka.Analytification.GAGA.ClosedImmersionPushforward
+public import Oka.Analytification.GAGA.ProjectiveSpaceTwistGAGA
+public import Oka.AnalyticSpace.PullbackCoherent
 
 /-!
 # Sheaves on `ℙⁿ⁺¹_an` killed by the equation of a hyperplane
@@ -32,6 +35,8 @@ embedding with surjective stalk maps (`ComplexAnalytic.isClosedEmbedding_analyti
 `AlgebraicGeometry.LocallyRingedSpace.Hom.isIso_pullbackModulesAdj_unit_app_iff` only involves
 the stalks of its ideal.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 
@@ -81,7 +86,7 @@ variable {n : ℕ}
 
 /-- The comparison morphism `ℙⁿ_an ⟶ ℙⁿ` as a morphism of locally ringed spaces. -/
 abbrev πLRS (n : ℕ) :
-    (projectiveSpaceAn.{u} n).toLocallyRingedSpace ⟶ ℙ(n; ULift.{u} ℂ).toLocallyRingedSpace :=
+    (projectiveSpaceAn.{u} n).toLocallyRingedSpace ⟶ ℙₒ(n; ULift.{u} ℂ).toLocallyRingedSpace :=
   analytificationπLRS (projectiveSpace.{u} n)
 
 /-- The analytified hyperplane `ι^an : ℙⁿ_an ⟶ ℙⁿ⁺¹_an`, `{Xₙ₊₁ = 0}`, as a morphism of locally
@@ -97,7 +102,7 @@ def hyperplaneGerm (l : Fin (n + 1 + 1)) (y : projectiveSpaceAn.{u} (n + 1))
     (hy : (πLRS (n + 1)).base y ∈ ProjectiveSpace.U (n + 1) (ULift.{u} ℂ) l) :
     (projectiveSpaceAn.{u} (n + 1)).presheaf.stalk y :=
   (πLRS (n + 1)).stalkMap y
-    (ℙ(n + 1; ULift.{u} ℂ).presheaf.germ _ _ hy (ProjectiveSpace.xDiv l (Fin.last _)))
+    (ℙₒ(n + 1; ULift.{u} ℂ).presheaf.germ _ _ hy (ProjectiveSpace.xDiv l (Fin.last _)))
 
 /-- The germ of the local equation is the germ of the pulled-back section `π^♯ (Xₙ₊₁ / X_l)` over
 `π⁻¹ U_l`. -/

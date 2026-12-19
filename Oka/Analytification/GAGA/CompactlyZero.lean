@@ -3,11 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.GridMerge
-import Oka.Analytification.GAGA.RungeSeveral
-import Oka.Topology.Sheaves.Cohomology.Dimension
-import Oka.Topology.Sheaves.Cohomology.Exhaustion
-import Oka.Topology.Sheaves.Cohomology.MayerVietorisNatural
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.GridMerge
+public import Oka.Analytification.GAGA.RungeSeveral
+public import Oka.Topology.Sheaves.Cohomology.Dimension
+public import Oka.Topology.Sheaves.Cohomology.Exhaustion
+public import Oka.Topology.Sheaves.Cohomology.MayerVietorisNatural
 
 /-!
 # Theorem B on product domains, for an abstract abelian sheaf on `ℂ^ι`
@@ -46,6 +49,8 @@ restriction maps `TopCat.Sheaf.MayerVietoris.res`.
   classes of positive degree on a product of holed rectangles, or on `D`, are compactly zero.
 * `Complex.TheoremB.eq_zero_of_eq_puncturedSet`: **Theorem B**: `H'ᵠ(D, F) = 0` for `q ≥ 1`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -269,7 +274,7 @@ theorem compactlyZero_puncturedSet [Finite ι] (hC : CousinSplitting F) {P : Set
         (fun _ ↦ compactlyZeroOnProd hC q) c s₀ hs₀
 
 /-- The exhaustion `prod (Complex.exhaustion P n)` of `(ℂ^×)^P × ℂ^{ι \ P}`, as opens. -/
-def exhaustionOpens [Finite ι] [DecidableEq ι] (P : Finset ι) (n : ℕ) : Opens 𝕏 :=
+noncomputable def exhaustionOpens [Finite ι] [DecidableEq ι] (P : Finset ι) (n : ℕ) : Opens 𝕏 :=
   ⟨prod (exhaustion P n), isOpen_prod _⟩
 
 lemma monotone_exhaustionOpens [Finite ι] [DecidableEq ι] (P : Finset ι) :

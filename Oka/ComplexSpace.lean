@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.StructureSheaf
-import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
+module
+
+public import Oka.StructureSheaf
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 
 /-!
 # `ℂ^ι` as a locally ringed space
@@ -29,6 +31,8 @@ at `x`.
 - the stalks of `𝒪_{ℂ^ι}` are local rings. The instance is anonymous, so it has no name to cite;
   it is `IsLocalRing ((okaCommPresheaf ι).stalk x)`.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Limits
 

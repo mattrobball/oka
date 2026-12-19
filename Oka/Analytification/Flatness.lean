@@ -3,11 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.RingHom.FaithfullyFlat
-import Oka.Analytification.LocalRing
-import Oka.Completion
-import Oka.Polynomial.Germ
-import Oka.RingTheory.Flat.Descent
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import Oka.Analytification.LocalRing
+public import Oka.Completion
+public import Oka.Polynomial.Germ
+public import Oka.RingTheory.Flat.Descent
 
 /-!
 # The germ ring is faithfully flat over the local ring of affine space
@@ -79,6 +82,8 @@ the local input those arguments consume.
 
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
+
+@[expose] public section
 
 open MvPowerSeries IsLocalRing
 

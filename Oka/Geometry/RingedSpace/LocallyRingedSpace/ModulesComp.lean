@@ -3,7 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pseudofunctoriality of the pullback of `𝒪`-modules
@@ -17,6 +23,8 @@ composite pullbacks. This is Mathlib's `SheafOfModules.pullbackComp`, as
 The *restriction* of a sheaf of modules on `Y` to an open `U` is the pullback along the open
 immersion `Y|_U ⟶ Y` (`AlgebraicGeometry.LocallyRingedSpace.restrictModules`).
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace
 

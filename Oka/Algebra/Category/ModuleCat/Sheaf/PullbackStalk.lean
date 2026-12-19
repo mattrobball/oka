@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
-import Oka.Algebra.Category.ModuleCat.Presheaf.PullbackStalk
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
+public import Oka.Algebra.Category.ModuleCat.Presheaf.PullbackStalk
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The stalk of a pullback of sheaves of modules is the base change of the stalk
@@ -111,6 +117,8 @@ composite with `forget₂` is a sheaf, which is exactly the data
   arbitrary morphism of ringed spaces. Turning it into exactness of the pullback is where
   flatness enters, and that is a separate theorem.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits
 

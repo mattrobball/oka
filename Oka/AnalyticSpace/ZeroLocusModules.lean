@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AnalyticSpace.PullbackCoherent
-import Oka.AnalyticSpace.ZeroLocus
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbeddingKilled
+module
+
+public import Oka.AnalyticSpace.PullbackCoherent
+public import Oka.AnalyticSpace.ZeroLocus
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbeddingKilled
 
 /-!
 # Sheaves of modules killed by functions come from the zero locus
@@ -28,6 +30,8 @@ A sheaf of `𝒪_Y`-modules `A` is *killed by the `f_j`* if multiplication by ea
   global sections of an analytic space
   (`ComplexAnalytic.AnalyticSpace.isCoherent_pullbackModules_zeroLocusSubspaceι`).
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits AlgebraicGeometry
 

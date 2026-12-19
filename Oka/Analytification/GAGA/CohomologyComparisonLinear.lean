@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CohomologyComparison
-import Oka.AnalyticSpace.CohomologyModule
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.CohomologyComparison
+public import Oka.AnalyticSpace.CohomologyModule
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The GAGA comparison map is `ℂ`-linear
@@ -18,6 +24,8 @@ cohomology `Hᵠ(X, F)` of a sheaf of `𝒪_X`-modules is a `ℂ`-vector space
 `Hᵠ(X, F) → Hᵠ(X^an, F^an)` is `ℂ`-linear (`ComplexAnalytic.gagaMap_smul`,
 `ComplexAnalytic.gagaMapₗ`).
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite LocallyRingedSpace
 

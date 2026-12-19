@@ -3,14 +3,17 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Topology.Sheaves.Stalks
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import TauCeti.Topology.Sheaves.Stalks
+public import Mathlib.Topology.Sheaves.Stalks
 
 /-!
 # Two missing lemmas about stalks
 
 `TopCat.Presheaf.stalkPushforward C g F x : (g _* F).stalk (g x) ⟶ F.stalk x` is natural in `F`.
-Mathlib has the definition and its compatibility with germs, identities and composites of `g`,
-but not this naturality square, which is what one needs to move a morphism of presheaves on the
+TauCeti supplies its naturality square, used to move a morphism of presheaves on the
 source space through a stalk computation on the target space.
 
 `TopCat.Presheaf.stalkCongr F e : F.stalk x ≅ F.stalk y` for inseparable `x` and `y` likewise
@@ -28,6 +31,8 @@ lives in the `Oka/Topology/` mirror of the Mathlib directory tree for that reaso
 - `TopCat.Presheaf.isIso_stalkSpecializes_of_eq`
 -/
 
+@[expose] public section
+
 open CategoryTheory Limits TopologicalSpace Opposite
 open scoped AlgebraicGeometry
 
@@ -36,20 +41,6 @@ universe u v
 namespace TopCat.Presheaf
 
 variable {C : Type u} [Category.{v} C] [HasColimits C]
-
-/-- The map on stalks induced by a pushforward is natural in the presheaf: pushing a morphism
-`T : F ⟶ G` of presheaves on `X` forward along `g : X ⟶ Y` and then descending to the stalk at
-`x` is the same as descending first and applying `T` on stalks. -/
-lemma stalkPushforward_naturality {X Y : TopCat.{v}} (g : X ⟶ Y) {F G : X.Presheaf C}
-    (T : F ⟶ G) (x : X) :
-    (stalkFunctor C (g x)).map ((pushforward C g).map T) ≫ G.stalkPushforward C g x =
-      F.stalkPushforward C g x ≫ (stalkFunctor C x).map T := by
-  refine TopCat.Presheaf.stalk_hom_ext ((pushforward C g).obj F) fun U hU ↦ ?_
-  -- `rw` cannot see through the definition of `TopCat.Presheaf` here, hence `erw`.
-  erw [stalkFunctor_map_germ_assoc]
-  simp only [pushforward_map_app, stalkFunctor_obj, stalkPushforward_germ,
-    stalkPushforward_germ_assoc]
-  exact (stalkFunctor_map_germ (C := C) ((Opens.map g).obj U) x hU T).symm
 
 /-- **The specialization map between the stalks at two points which are in fact equal is an
 isomorphism.**

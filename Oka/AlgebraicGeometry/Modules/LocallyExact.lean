@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.CocycleTwist
-import Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
+module
+
+public import Oka.AlgebraicGeometry.Modules.CocycleTwist
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
+
+import Mathlib.Algebra.Homology.ShortComplex.Ab
 
 /-!
 # Exactness of sequences of `𝒪_X`-modules from sections over small opens
@@ -21,6 +25,8 @@ small neighbourhoods of every point. Both follow from the stalk criterion
 - `Scheme.Modules.epi_of_locally_surjective`
 - `Scheme.Modules.shortExact_of_locally_exact`
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry ZeroObject
 

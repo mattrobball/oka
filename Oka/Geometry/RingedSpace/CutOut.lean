@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Topology.Sheaves.Functors
-import Oka.Geometry.RingedSpace.ZeroLocus
+module
+
+public import Mathlib.Topology.Sheaves.Functors
+public import Oka.Geometry.RingedSpace.ZeroLocus
 
 /-!
 # The structure sheaf of a subspace cut out by global sections
@@ -111,6 +113,8 @@ wording at `:44`, wrapped after *is*. **The claim is unchanged and only its warr
 
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry Topology
 open scoped AlgebraicGeometry

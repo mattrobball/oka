@@ -3,15 +3,21 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.Field.ULift
-import Oka.Algebra.Category.ModuleCat.ProjectiveDimension
-import Oka.AlgebraicGeometry.Modules.CoherentLocalPresentation
-import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
-import Oka.AlgebraicGeometry.Modules.TildeExact
-import Oka.Analytification.GAGA.CohomologyComparison
-import Oka.Analytification.GAGA.TheoremB
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyRestrict
-import Oka.Topology.Sheaves.Cohomology.Vanishing
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Field.ULift
+public import Oka.Algebra.Category.ModuleCat.ProjectiveDimension
+public import Oka.AlgebraicGeometry.Modules.CoherentLocalPresentation
+public import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
+public import Oka.AlgebraicGeometry.Modules.TildeExact
+public import Oka.Analytification.GAGA.CohomologyComparison
+public import Oka.Analytification.GAGA.TheoremB
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyRestrict
+public import Oka.Topology.Sheaves.Cohomology.Vanishing
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Vanishing of `Hᵠ(ℙⁿ_an, F^an)` for `q > n`
@@ -45,6 +51,8 @@ coordinate ring `R` is a localisation of a polynomial ring over a field
 The versions `..._of_structureSheafAb` take the acyclicity of `𝒪` on the chart intersections as
 a hypothesis.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -269,7 +277,7 @@ theorem subsingleton_H_restrictOpen_opensUI_analytificationModules_of_structureS
       ((analytificationModules (projectiveSpace.{u} n)).obj F).toAb) q) := by
   obtain ⟨i, hi⟩ := hI
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hq.ne'
-  let f := MvPolynomial.dehomogenize (ULift.{u} ℂ) i (∏ j ∈ I, MvPolynomial.X j)
+  let f := TauCeti.dehomogenize (R := ULift.{u} ℂ) i (∏ j ∈ I, MvPolynomial.X j)
   letI : Algebra (MvPolynomial (Fin n) (ULift.{u} ℂ)) (CommRingCat.of (Localization.Away f)) :=
     inferInstanceAs (Algebra _ (Localization.Away f))
   haveI : IsLocalization (Submonoid.powers f) (CommRingCat.of (Localization.Away f)) :=

@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Algebra.MvPolynomial.PDeriv
-import Oka.MaximalIdeal
-import Oka.Polynomial
-import Oka.Weierstrass
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Algebra.MvPolynomial.PDeriv
+public import Oka.MaximalIdeal
+public import Oka.Polynomial
+public import Oka.Weierstrass
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Germs of polynomial functions
@@ -62,6 +68,8 @@ coefficient replaced by `MvPolynomial.pderiv`.
   spelled with `LocalOkaRing.ofMvPolynomial`.
 -/
 
+@[expose] public section
+
 open TopologicalSpace
 
 variable {ι : Type*} [Fintype ι]
@@ -104,18 +112,18 @@ lemma isUnit_ofMvPolynomial_iff (y : ι → ℂ) (p : MvPolynomial ι ℂ) :
 
 The germ at `y` is by definition the Taylor series at the origin of the translate of the
 function (`OkaRing.germ`), and translating the *function* attached to `p` is reading the shifted
-*polynomial* `p(x + y)` as a function — which is `MvPolynomial.eval_taylorAlgHom`. So no analysis
+*polynomial* `p(x + y)` as a function — which is `MvPolynomial.eval_taylor`. So no analysis
 is involved: the two ingredients are `OkaRing.germ_shift`, which moves the base point, and
 `OkaRing.germ_restrict`, which crosses from `(⊤ : Opens (ι → ℂ)).shift y` back to `⊤`. -/
 lemma ofMvPolynomial_taylorAlgHom (y : ι → ℂ) (p : MvPolynomial ι ℂ) :
-    ofMvPolynomial (0 : ι → ℂ) (MvPolynomial.taylorAlgHom y p) = ofMvPolynomial y p := by
+    ofMvPolynomial (0 : ι → ℂ) (MvPolynomial.taylor y p) = ofMvPolynomial y p := by
   have h0 : (0 : ι → ℂ) ∈ (⊤ : Opens (ι → ℂ)).shift y := by simp
   have hshift : OkaRing.shift (⊤ : Opens (ι → ℂ)) y (OkaRing.ofMvPolynomial ⊤ p) =
-      OkaRing.ofMvPolynomial ((⊤ : Opens (ι → ℂ)).shift y) (MvPolynomial.taylorAlgHom y p) :=
-    Subtype.ext (funext fun w ↦ (MvPolynomial.eval_taylorAlgHom y (w : ι → ℂ) p).symm)
-  calc ofMvPolynomial (0 : ι → ℂ) (MvPolynomial.taylorAlgHom y p)
+      OkaRing.ofMvPolynomial ((⊤ : Opens (ι → ℂ)).shift y) (MvPolynomial.taylor y p) :=
+    Subtype.ext (funext fun w ↦ (MvPolynomial.eval_taylor y (w : ι → ℂ) p).symm)
+  calc ofMvPolynomial (0 : ι → ℂ) (MvPolynomial.taylor y p)
       = OkaRing.germ h0
-          (OkaRing.restrict le_top (OkaRing.ofMvPolynomial ⊤ (MvPolynomial.taylorAlgHom y p))) :=
+          (OkaRing.restrict le_top (OkaRing.ofMvPolynomial ⊤ (MvPolynomial.taylor y p))) :=
         (OkaRing.germ_restrict le_top h0 _).symm
     _ = OkaRing.germ h0 (OkaRing.shift ⊤ y (OkaRing.ofMvPolynomial ⊤ p)) := by
         rw [OkaRing.restrict_ofMvPolynomial, hshift]

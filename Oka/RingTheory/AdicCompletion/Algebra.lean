@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.AdicCompletion.Algebra
-import Mathlib.RingTheory.AdicCompletion.RingHom
+module
+
+public import Mathlib.RingTheory.AdicCompletion.Algebra
+public import Mathlib.RingTheory.AdicCompletion.RingHom
 
 /-!
 # The projections of an adic completion are compatible with each other
@@ -44,6 +46,8 @@ where the target is `MvPowerSeries ι ℂ` and the completeness is Mathlib's).
   computing it and `AdicCompletion.compat_of_symm` supplying the compatibility hypothesis from
   the inverse family.
 -/
+
+@[expose] public section
 
 noncomputable section
 

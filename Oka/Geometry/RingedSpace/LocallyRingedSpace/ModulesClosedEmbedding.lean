@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.PullbackModulesStalk
-import Oka.Topology.Sheaves.Cohomology.ClosedEmbedding
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.PullbackModulesStalk
+public import Oka.Topology.Sheaves.Cohomology.ClosedEmbedding
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pullback and pushforward of modules along closed embeddings of locally ringed spaces
@@ -26,6 +32,8 @@ The ideal `f.pushforwardStalkIdeal y ⊆ 𝒪_{Y,y}` (the kernel of `𝒪_{Y,y} 
 stalk at `y` of the pushforward of any sheaf of `𝒪_X`-modules
 (`AlgebraicGeometry.LocallyRingedSpace.Hom.smul_eq_zero_of_mem_pushforwardStalkIdeal`).
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits Topology
 
@@ -55,7 +63,7 @@ lemma surjective_extendRestrictScalarsAdj_unit_app_of_surjective
   | add t₁ t₂ h₁ h₂ =>
     obtain ⟨a, ha⟩ := h₁
     obtain ⟨b, hb⟩ := h₂
-    exact ⟨a + b, by rw [map_add, ha, hb]; exact rfl⟩
+    exact ⟨a + b, by rw [map_add, ha, hb]⟩
 
 /-- For a surjective ring map `f : R → S` and an `R`-module `M` killed by `ker f`, the map
 `M → S ⊗_R M`, `m ↦ 1 ⊗ m` is bijective. -/
@@ -72,7 +80,7 @@ lemma bijective_extendRestrictScalarsAdj_unit_app_of_surjective
     LinearMap.mk₂ R (fun s m ↦ g s • m)
       (fun s₁ s₂ m ↦ by
         rw [← add_smul]
-        exact key _ _ (by rw [map_add, hg, hg, hg]; rfl) m)
+        exact key _ _ (by rw [map_add, hg, hg, hg]) m)
       (fun r s m ↦ by
         rw [smul_smul]
         exact key _ _ (by rw [map_mul, hg, hg]; rfl) m)
@@ -110,7 +118,7 @@ lemma subsingleton_extendScalars {R S : Type u} [CommRing R] [CommRing S] (f : R
   intro t
   induction t using TensorProduct.induction_on with
   | zero => rfl
-  | tmul s m => rw [Subsingleton.elim m 0, TensorProduct.tmul_zero]; rfl
+  | tmul s m => rw [Subsingleton.elim m 0, TensorProduct.tmul_zero]
   | add t₁ t₂ h₁ h₂ => rw [h₁, h₂]; exact add_zero (0 : (extendScalars f).obj M)
 
 end ModuleCat

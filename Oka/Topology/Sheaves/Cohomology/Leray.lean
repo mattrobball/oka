@@ -3,10 +3,16 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Topology.Sheaves.Flasque
-import Mathlib.Topology.Sheaves.LocallySurjective
-import Oka.Topology.Sheaves.Cohomology.CechInjective
-import Oka.Topology.Sheaves.Cohomology.Restrict
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Topology.Sheaves.Flasque
+public import Mathlib.Topology.Sheaves.LocallySurjective
+public import Oka.Topology.Sheaves.Cohomology.CechInjective
+public import Oka.Topology.Sheaves.Cohomology.Restrict
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Leray's theorem and Cartan's criterion
@@ -36,6 +42,8 @@ Along the way: `TopCat.Sheaf.surjective_of_H_one`, `TopCat.Sheaf.H_one_eq_zero_o
 `restrictOpen` versions relate sections and cohomology in a short exact sequence whose middle
 term is injective.
 -/
+
+@[expose] public section
 
 universe u
 

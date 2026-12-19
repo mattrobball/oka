@@ -3,9 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytic.Laurent.Several
-import Oka.AlgebraicTopology.SimplexCochain
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytic.Laurent.Several
+public import Oka.AlgebraicTopology.SimplexCochain
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 /-!
 # The analytic Čech complex of `𝒪(d)` on `ℙⁿ`
@@ -53,6 +56,8 @@ homotopy.
 - `CechProjectiveAn.holD_exact_zero`, `CechProjectiveAn.holD_zero_eq_zero_iff`: for `d = 0` the
   complex is exact in positive degrees and `H⁰ = ℂ` (constants).
 -/
+
+@[expose] public section
 
 open Complex Set Laurent SimplexCochain
 open scoped ENNReal
@@ -213,7 +218,7 @@ lemma SummableAt.of_le {a b : Coeff n} {w w' : Fin (n + 1) → ℂ} (h : Summabl
   by_cases hk : a k = 0
   · simp only [hk, norm_zero, zero_mul]
     exact mul_nonneg (norm_nonneg _) (Finset.prod_nonneg fun i _ ↦ zpow_nonneg (norm_nonneg _) _)
-  · exact mul_le_mul (hab k hk).1 (Finset.prod_le_prod
+  · exact mul_le_mul (hab k hk).1 (Finset.prod_le_prod₀
       (fun i _ ↦ zpow_nonneg (norm_nonneg _) _) fun i _ ↦ (hab k hk).2 i)
       (Finset.prod_nonneg fun i _ ↦ zpow_nonneg (norm_nonneg _) _) (norm_nonneg _)
 

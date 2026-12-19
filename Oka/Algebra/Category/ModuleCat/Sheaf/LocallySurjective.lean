@@ -25,7 +25,7 @@ which is not a category of the form `Sheaf J A`.
 The bridge is `Oka/Algebra/Category/ModuleCat/Sheaf/Colimits.lean`: `SheafOfModules.toSheaf R`
 preserves epimorphisms, so an epimorphism of sheaves of modules becomes an epimorphism of
 sheaves of abelian groups, where
-`CategoryTheory.Sheaf.isLocallySurjective_of_epi_addCommGrp` applies.
+`CategoryTheory.Sheaf.okaIsLocallySurjective_of_epi_addCommGrp` applies.
 
 **The import block is not in alphabetical order and must not be sorted.**
 `Oka.Algebra.Category.Grp.Sheaf.LocallySurjective` is last deliberately: with it first,
@@ -82,7 +82,7 @@ theorem isLocallySurjective_toSheaf_map_iff_epi (f : M ⟶ N) :
     Sheaf.IsLocallySurjective ((toSheaf R).map f) ↔ Epi f := by
   refine ⟨fun _ ↦ (toSheaf R).epi_of_epi_map ?_, fun _ ↦ ?_⟩
   · exact Sheaf.epi_of_isLocallySurjective _
-  · exact Sheaf.isLocallySurjective_of_epi_addCommGrp ((toSheaf R).map f)
+  · exact Sheaf.okaIsLocallySurjective_of_epi_addCommGrp ((toSheaf R).map f)
 
 /-- The underlying morphism of sheaves of abelian groups of an epimorphism of sheaves of
 modules is locally surjective. -/

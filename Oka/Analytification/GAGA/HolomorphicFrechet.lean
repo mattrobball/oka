@@ -3,12 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CousinCoordinate
-import Oka.Analytification.GAGA.Montel
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.ContinuousMap.LocallyConvex
-import Mathlib.Topology.Metrizable.Uniformity
+module
+
+public import Oka.Analytification.GAGA.CousinCoordinate
+public import Oka.Analytification.GAGA.Montel
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.ContinuousMap.LocallyConvex
+public import Mathlib.Topology.Metrizable.Uniformity
 
 /-!
 # The Fréchet space of holomorphic functions
@@ -40,6 +42,8 @@ Weierstrass' theorem: the image of `OkaRing U` in `C(U, ℂ)` is closed.
 - `OkaRing.isCompactOperator_restrictCLM`: for `V` with compact closure inside `U`, restriction
   `𝒪(U) → 𝒪(V)` is a compact operator.
 -/
+
+@[expose] public section
 
 open Filter Set Topology TopologicalSpace
 open scoped UniformConvergence

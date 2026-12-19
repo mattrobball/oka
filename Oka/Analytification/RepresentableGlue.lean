@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.RepresentableOpen
-import Oka.Geometry.RingedSpace.PresheafedSpace.GluingMkCore
-import Oka.AnalyticSpace.Glue
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.RepresentableOpen
+public import Oka.Geometry.RingedSpace.PresheafedSpace.GluingMkCore
+public import Oka.AnalyticSpace.Glue
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Analytifications glue
@@ -34,6 +40,8 @@ preimages of the `U i`, and the local lifts glue; two lifts agree since `P⁻¹(
 - `ComplexAnalytic.rightAdjointObjIsDefined_of_iSup_eq_top`: having an analytification is local on
   the target.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 

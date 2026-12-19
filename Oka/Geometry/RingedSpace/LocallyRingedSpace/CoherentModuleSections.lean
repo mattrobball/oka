@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentModule
-import Oka.Algebra.Category.ModuleCat.Sheaf.LocallySurjective
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentModule
+public import Oka.Algebra.Category.ModuleCat.Sheaf.LocallySurjective
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Local generators and local relations of coherent sheaves of modules
@@ -22,6 +28,8 @@ an epimorphism `free I ⟶ M.over W`, hence locally surjective on sections, and 
 between sections `f₁, …, f_m` over `V` are the sections of the kernel of the corresponding
 morphism `free (Fin m) ⟶ M.over V`, which is of finite type when `M` is coherent.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite SheafOfModules AlgebraicGeometry
 

@@ -3,18 +3,21 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.MvPowerSeries.Rename
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 -- `Mathlib.RingTheory.Polynomial.DegreeLT` is not used in this file, but it supplies the
 -- `R[X]_d` notation that `Oka/OkaLemma.lean` relies on transitively; without it the
 -- statements there fail to parse.
-import Mathlib.RingTheory.Polynomial.DegreeLT
-import Mathlib.RingTheory.PowerSeries.Order
-import Oka.StructureSheaf
+public import Mathlib.RingTheory.Polynomial.DegreeLT
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Oka.StructureSheaf
 
 /-!
 # The local ring of convergent power series
@@ -59,6 +62,8 @@ total degree, giving `MvPowerSeries.LocallyConvergent.analyticAt`; in the other,
 standard basis of `ι → ℂ`, giving `MvPowerSeries.exists_represents`. Restricting to complex
 lines and using the one variable identity theorem yields `MvPowerSeries.Represents.unique`.
 -/
+
+@[expose] public section
 
 open Filter Topology TopologicalSpace
 
@@ -175,7 +180,8 @@ lemma SummableAt.mul {P Q : MvPowerSeries ι ℂ} {x : ι → ℂ} (hP : P.Summa
     (hQ : Q.SummableAt x) : (P * Q).SummableAt x := by
   classical
   have hF : Summable fun p : (ι →₀ ℕ) × (ι →₀ ℕ) ↦ ‖P.term x p.1‖ * ‖Q.term x p.2‖ :=
-    Summable.mul_of_nonneg hP hQ (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_nonneg _)
+    Summable.mul_of_nonneg (f := fun d ↦ ‖P.term x d‖) (g := fun d ↦ ‖Q.term x d‖) hP hQ
+      (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_nonneg _)
   have hkey : Summable fun d : ι →₀ ℕ ↦
       ∑ p ∈ Finset.HasAntidiagonal.antidiagonal d, ‖P.term x p.1‖ * ‖Q.term x p.2‖ := by
     refine Summable.congr (((antidiagonalSigmaEquiv ι).summable_iff.mpr hF).sigma) fun d ↦ ?_
@@ -304,7 +310,7 @@ omit [Fintype ι] in
 lemma norm_evalMonomial_le (h : ∀ i, ‖x i‖ ≤ ‖y i‖) (d : ι →₀ ℕ) :
     ‖evalMonomial d x‖ ≤ ‖evalMonomial d y‖ := by
   simp only [evalMonomial, Finsupp.prod, norm_prod, norm_pow]
-  exact Finset.prod_le_prod (fun i _ ↦ by positivity)
+  exact Finset.prod_le_prod₀ (fun i _ ↦ by positivity)
     fun i _ ↦ pow_le_pow_left₀ (norm_nonneg _) (h i) _
 
 omit [Fintype ι] in
@@ -418,7 +424,7 @@ lemma norm_monomialCMM_le (d : ι →₀ ℕ) (n : ℕ) : ‖monomialCMM d n‖ 
     rw [one_mul, ContinuousMultilinearMap.compContinuousLinearMap_apply,
       ContinuousMultilinearMap.mkPiAlgebra_apply, norm_prod]
     simp only [ContinuousLinearMap.proj_apply]
-    exact Finset.prod_le_prod (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_le_pi_norm _ _
+    exact Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_le_pi_norm _ _
   · simp
 
 variable (P) in
@@ -565,7 +571,7 @@ lemma norm_fpsCoeff_le (p : FormalMultilinearSeries ℂ (ι → ℂ) ℂ) (n : �
   refine Finset.sum_le_sum fun s _ ↦ ?_
   refine ((p n).le_opNorm _).trans ?_
   refine mul_le_of_le_one_right (norm_nonneg _) ?_
-  exact Finset.prod_le_one (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_basisVec_le _
+  exact Finset.prod_le_one₀ (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_basisVec_le _
 
 lemma sum_card_fibers (n : ℕ) :
     ∑ d ∈ degFinset ι n, ((tupleFinset n d).card : ℝ) = (Fintype.card ι : ℝ) ^ n := by
@@ -578,7 +584,7 @@ lemma norm_evalMonomial_le_pow {ρ : ℝ} {y : ι → ℂ} (hy : ‖y‖ ≤ ρ)
     (hd : d ∈ degFinset ι n) : ‖evalMonomial d y‖ ≤ ρ ^ n := by
   have h1 : ∀ i, ‖y i‖ ≤ ρ := fun i ↦ (norm_le_pi_norm y i).trans hy
   rw [norm_evalMonomial, ← mem_degFinset.mp hd, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun i _ ↦ by positivity)
+  exact Finset.prod_le_prod₀ (fun i _ ↦ by positivity)
     fun i _ ↦ pow_le_pow_left₀ (norm_nonneg _) (h1 i) _
 
 /-- Absolute convergence can be checked after regrouping by total degree. -/
@@ -802,7 +808,7 @@ theorem eq_zero_of_represents_zero [Finite ι] {R : MvPowerSeries ι ℂ} (hR : 
     refine MvPolynomial.funext fun y ↦ ?_
     rw [map_zero, map_sum]
     simpa [MvPolynomial.eval_monomial, evalMonomial] using hall (∑ i, d i) y
-  have h3 := congrArg (MvPolynomial.coeff d) hΦ
+  have h3 := congrArg (fun p : MvPolynomial ι ℂ ↦ p.coeff d) hΦ
   rw [MvPolynomial.coeff_sum] at h3
   simp only [MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at h3
   rw [Finset.sum_ite_eq' (degFinset ι (∑ i, d i)) d (fun e ↦ coeff e R)] at h3
@@ -1104,10 +1110,10 @@ private lemma coeff_eval₂AlgHom_rename (Q : (MvPowerSeries τ R)[X]) (e : τ �
     · rw [if_pos (hle.mpr h), hsub, hcoeff, mul_one]
       rcases eq_or_ne k' k with rfl | hk
       · simp
-      · rw [if_neg (by omega : ¬ k - k' = 0), if_neg hk, map_zero]
+      · rw [if_neg (by omega : ¬ k - k' = 0), Finsupp.single_apply, if_neg hk, map_zero]
     · have hlt : ¬ Finsupp.single i k' ≤ Finsupp.mapDomain f e + Finsupp.single i k := fun hc ↦
         absurd (hle.mp hc) (by omega)
-      rw [if_neg hlt, if_neg (by omega : ¬ k' = k), map_zero]
+      rw [if_neg hlt, Finsupp.single_apply, if_neg (by omega : ¬ k' = k), map_zero]
 
 include hf hi in
 /-- Auxiliary lemma for `MvPowerSeries.fromPolynomial_injective` and

@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RingTheory.Localization.Integer
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RingTheory.Localization.Integer
 
 /-!
 # Relations between elements of a ring localise
@@ -49,6 +51,8 @@ number says `(Mathlib files only)`.
 - `IsLocalization.exists_fun_eq_sum_of_sum_mul_eq_zero`: a relation over the localisation is a
   combination of the images of generating relations over the base.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.OverSpec
-import Oka.Analytification.UniversalProperty
-import Oka.Analytification.Functor
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.OverSpec
+public import Oka.Analytification.UniversalProperty
+public import Oka.Analytification.Functor
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The analytification of an affine scheme of finite type over `ℂ`
@@ -24,6 +30,8 @@ the sense of `ComplexAnalytic.IsAnalytification`: by the Γ-Spec adjunction, a m
 - `ComplexAnalytic.rightAdjointObjIsDefined_specOver`: `Spec R` has an analytification for every
   `ℂ`-algebra `R` of finite type, by choosing a presentation of `R`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
 

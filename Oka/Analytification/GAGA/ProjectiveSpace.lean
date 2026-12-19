@@ -3,18 +3,23 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.Basic
-import Oka.Analytification.SchemeAffine
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Basic
+public import Oka.Analytification.SchemeAffine
 
 /-!
 # Projective space over `ℂ` as a scheme locally of finite type
 
-`ComplexAnalytic.projectiveSpace n` is `ℙ(n; ℂ) = Proj ℂ[X₀, …, Xₙ]` (with `ℂ` lifted to
+`ComplexAnalytic.projectiveSpace n` is `ℙₒ(n; ℂ) = Proj ℂ[X₀, …, Xₙ]` (with `ℂ` lifted to
 universe `u`), as an object of `ComplexAnalytic.SchemeLFTℂ.{u}`; its structure morphism is proper
 (`ComplexAnalytic.isProper_projectiveSpace_hom`). The standard charts are morphisms
 `ComplexAnalytic.projectiveSpaceChart i : affineSpace n ⟶ projectiveSpace n` over `ℂ` from affine
 space `affineSpace n = Spec ℂ[Y₀, …, Yₙ₋₁]`.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -39,7 +44,7 @@ noncomputable def projectiveSpace (n : ℕ) : SchemeLFTℂ.{u} :=
 
 @[simp]
 lemma projectiveSpace_obj_left (n : ℕ) :
-    (projectiveSpace.{u} n).obj.left = ℙ(n; ULift.{u} ℂ) :=
+    (projectiveSpace.{u} n).obj.left = ℙₒ(n; ULift.{u} ℂ) :=
   rfl
 
 @[simp]

@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveGAGA3
-import Oka.Analytification.GAGA.SheafAnalytificationIsCoherent
+module
+
+public import Oka.Analytification.GAGA.ProjectiveGAGA3
+public import Oka.Analytification.GAGA.SheafAnalytificationIsCoherent
 
 /-!
 # GAGA as an equivalence of categories
@@ -18,6 +20,8 @@ For `X` projective, this functor is an equivalence of categories
 (`ComplexAnalytic.isEquivalence_coherentAnalytification`): it is fully faithful by GAGA-2
 (`ComplexAnalytic.gaga₂`) and essentially surjective by GAGA-3 (`ComplexAnalytic.gaga₃`).
 -/
+
+@[expose] public section
 
 open CategoryTheory
 

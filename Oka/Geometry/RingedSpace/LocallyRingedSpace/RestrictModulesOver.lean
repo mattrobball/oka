@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
-import Oka.Topology.Sheaves.Module
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
+public import Oka.Topology.Sheaves.Module
 
 /-!
 # Restriction of `𝒪`-modules to an open subspace versus restriction to a slice
@@ -27,6 +29,8 @@ The open `V` is typed `Opens ↑↑Y.toPresheafedSpace`, the spelling of the sit
 `AlgebraicGeometry.LocallyRingedSpace.ringSheaf`; with the spelling `Opens ↑Y.toTopCat` the
 instances needed by `SheafOfModules.overPushforwardOverAdj` are not found.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Limits
 

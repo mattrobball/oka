@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
-import Oka.Analytification.RepresentableAffine
-import Oka.Analytification.RepresentableGlue
-import Oka.Geometry.RingedSpace.OpenImmersion
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import Oka.Analytification.RepresentableAffine
+public import Oka.Analytification.RepresentableGlue
+public import Oka.Geometry.RingedSpace.OpenImmersion
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The analytification functor on schemes locally of finite type over `ℂ`
@@ -48,6 +54,8 @@ the analytification takes values in `AnalyticSpace.{u}`.
 - `ComplexAnalytic.analytificationRepresentableBy`: `X^an` represents `schemePoints.obj X`.
 - `ComplexAnalytic.analytificationCompYonedaIso`: `analytification ⋙ yoneda ≅ schemePoints`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 

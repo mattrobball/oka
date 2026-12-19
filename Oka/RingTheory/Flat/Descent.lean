@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+module
+
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 /-!
 # Flatness descends along a faithfully flat extension of the middle ring
@@ -32,6 +34,8 @@ injectivity along `B → C`. The square that makes this work is Mathlib's
 - `Module.Flat.of_faithfullyFlat_tower`: **flatness of `C` over `A` descends to `B`**, along a
   faithfully flat `B → C`.
 -/
+
+@[expose] public section
 
 open TensorProduct LinearMap
 

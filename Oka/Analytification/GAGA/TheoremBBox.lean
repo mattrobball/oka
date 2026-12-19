@@ -3,7 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.TheoremB
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.TheoremB
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Theorem B for the structure sheaf on open boxes
@@ -37,6 +43,8 @@ entire functions on smaller boxes (rectangle Runge, one coordinate at a time).
   `Complex.TheoremB.subsingleton_H_restrictOpen_structureSheafAb_openBox`: **Theorem B** on
   open boxes.
 -/
+
+@[expose] public section
 
 universe u
 

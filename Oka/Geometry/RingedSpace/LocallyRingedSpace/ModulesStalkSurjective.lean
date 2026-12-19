@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocallyFree
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocallyFree
 
 /-!
 # Surjectivity of morphisms of sheaves of modules on stalks
@@ -18,6 +20,8 @@ For a morphism `f : A ⟶ M` of sheaves of modules on a locally ringed space `Y`
   and `f` is surjective on the stalk at `y`, then `f` is surjective on the stalks at all points
   of a neighbourhood of `y`.
 -/
+
+@[expose] public section
 
 universe u
 

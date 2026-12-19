@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Complex.Liouville
-import Oka.Analytic.Laurent.L1
-import Oka.Analytic.RiemannExtension
+module
+
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Complex.Liouville
+public import Oka.Analytic.Laurent.L1
+public import Oka.Analytic.RiemannExtension
 
 /-!
 # Holomorphic families of Laurent series
@@ -38,6 +40,8 @@ both circles, the Laurent series sums to `h (z, w)` on `σ⁻¹ ≤ ‖w‖ ≤ 
   `Laurent.L1.eq_zero_of_toL1_eq_zero`: Laurent series of functions holomorphic on a disc.
 - `Laurent.L1.circleCoeff_evalNat`: the Taylor coefficients of the part of nonnegative degree.
 -/
+
+@[expose] public section
 
 open Set Filter Metric Complex
 open scoped Real Topology ENNReal

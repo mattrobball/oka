@@ -3,11 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.HolomorphicFrechetOps
-import Oka.Analytic.Laurent.Several
-import Oka.MaximalIdeal
-import Oka.Noetherian
-import Mathlib.RingTheory.Filtration
+module
+
+public import Oka.Analytification.GAGA.HolomorphicFrechetOps
+public import Oka.Analytic.Laurent.Several
+public import Oka.MaximalIdeal
+public import Oka.Noetherian
+public import Mathlib.RingTheory.Filtration
 
 /-!
 # Cartan's closure theorem
@@ -40,6 +42,8 @@ The proof avoids Weierstrass division with bounds:
   the germs of the columns of `A` is closed; it contains the closure of the range of
   `Matrix.toOkaCLM A` (`OkaRing.closure_range_toOkaCLM_subset`).
 -/
+
+@[expose] public section
 
 open Filter Set Topology TopologicalSpace Metric
 open scoped Matrix

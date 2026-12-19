@@ -3,11 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import Oka.AlgebraicGeometry.ProjectiveSpace.Points
-import Oka.AnalyticSpace.Hausdorff
-import Oka.Analytification.GAGA.AffineSpace
-import Oka.Analytification.GAGA.OpenImmersion
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Points
+public import Oka.AnalyticSpace.Hausdorff
+public import Oka.Analytification.GAGA.AffineSpace
+public import Oka.Analytification.GAGA.OpenImmersion
 
 /-!
 # The analytic projective space `ℙⁿ_an`
@@ -29,6 +32,8 @@ points of `ℙⁿ_an` are the lines in `ℂⁿ⁺¹`
 Topologically, `ℙⁿ_an` is compact (every point lies in the image of the closed unit polydisc of
 the chart of a coordinate of maximal modulus), Hausdorff and connected.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 
@@ -63,7 +68,7 @@ instance isOpenImmersion_chart (i : Fin (n + 1)) :
     (analytification.map (projectiveSpaceChart.{u} i)).toLRSHom
 
 /-- The comparison morphism `ℙⁿ_an ⟶ ℙⁿ` on points. -/
-abbrev π (n : ℕ) : projectiveSpaceAn.{u} n → ℙ(n; ULift.{u} ℂ) :=
+abbrev π (n : ℕ) : projectiveSpaceAn.{u} n → ℙₒ(n; ULift.{u} ℂ) :=
   (analytificationπ (projectiveSpace.{u} n)).left.base
 
 /-- The charts are open embeddings. -/
@@ -78,7 +83,7 @@ theorem chart_injective (i : Fin (n + 1)) :
 /-- **The image of the analytic chart `i` is the preimage of `U i = D₊(Xᵢ)`.** -/
 theorem range_chart (i : Fin (n + 1)) :
     Set.range (projectiveSpaceAnChart.{u} i).toLRSHom.base =
-      π n ⁻¹' (ProjectiveSpace.U n (ULift.{u} ℂ) i : Set ℙ(n; ULift.{u} ℂ)) := by
+      π n ⁻¹' (ProjectiveSpace.U n (ULift.{u} ℂ) i : Set ℙₒ(n; ULift.{u} ℂ)) := by
   have hs := (AnalyticSpace.bijective_base_of_isIso
     (analytificationAffineSpaceIso.{u} n).inv).2.range_eq
   change Set.range ((analytification.map (projectiveSpaceChart.{u} i)).toLRSHom.base ∘
@@ -127,7 +132,7 @@ theorem π_chart (i : Fin (n + 1)) (z : AnalyticSpace.complexAffineSpace.{u} n) 
 /-- The images of the charts cover `ℙⁿ_an`. -/
 theorem exists_mem_range_chart (x : projectiveSpaceAn.{u} n) :
     ∃ i, x ∈ Set.range (projectiveSpaceAnChart.{u} i).toLRSHom.base := by
-  have hx : π n x ∈ (⊤ : (ℙ(n; ULift.{u} ℂ)).Opens) := trivial
+  have hx : π n x ∈ (⊤ : (ℙₒ(n; ULift.{u} ℂ)).Opens) := trivial
   rw [← ProjectiveSpace.iSup_U, TopologicalSpace.Opens.mem_iSup] at hx
   obtain ⟨i, hi⟩ := hx
   exact ⟨i, by rw [range_chart]; exact hi⟩
@@ -289,7 +294,7 @@ lemma projectivizationEquiv_mk (v : Fin (n + 1) → ℂ) (hv : v ≠ 0) :
 /-- **The preimage of the intersection `UI I = ⋂_{j ∈ I} U j`** is the intersection of the images
 of the charts `j ∈ I`. -/
 theorem preimage_UI (I : Finset (Fin (n + 1))) :
-    π n ⁻¹' (ProjectiveSpace.UI n (ULift.{u} ℂ) I : Set ℙ(n; ULift.{u} ℂ)) =
+    π n ⁻¹' (ProjectiveSpace.UI n (ULift.{u} ℂ) I : Set ℙₒ(n; ULift.{u} ℂ)) =
       ⋂ j ∈ I, Set.range (projectiveSpaceAnChart.{u} j).toLRSHom.base := by
   rw [ProjectiveSpace.UI_eq_iInf]
   ext x
@@ -305,7 +310,7 @@ theorem preimage_UI (I : Finset (Fin (n + 1))) :
 /-- **The preimage of `UI I` in the chart `i ∈ I`**: it is the image under the chart `i` of the
 locus where the homogeneous coordinates `j ∈ I` do not vanish. -/
 theorem preimage_UI_eq_image {I : Finset (Fin (n + 1))} {i : Fin (n + 1)} (hi : i ∈ I) :
-    π n ⁻¹' (ProjectiveSpace.UI n (ULift.{u} ℂ) I : Set ℙ(n; ULift.{u} ℂ)) =
+    π n ⁻¹' (ProjectiveSpace.UI n (ULift.{u} ℂ) I : Set ℙₒ(n; ULift.{u} ℂ)) =
       (projectiveSpaceAnChart.{u} i).toLRSHom.base '' {z | ∀ j ∈ I, homogCoord i z j ≠ 0} := by
   rw [preimage_UI]
   ext x

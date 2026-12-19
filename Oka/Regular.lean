@@ -3,13 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
-import Mathlib.RingTheory.KrullDimension.Field
-import Mathlib.RingTheory.KrullDimension.Regular
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Oka.MaximalIdeal
-import Oka.Noetherian
-import Oka.UFD
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.KrullDimension.Regular
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Oka.MaximalIdeal
+public import Oka.Noetherian
+public import Oka.UFD
 
 /-!
 # The germ ring is a regular local ring of dimension `n`
@@ -87,6 +90,8 @@ so is a field.
 
 - [Hans Grauert and Reinhold Remmert, *Analytische Stellenalgebren*][grauert-remmert1971], §I
 -/
+
+@[expose] public section
 
 open IsLocalRing Polynomial
 

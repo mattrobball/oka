@@ -3,16 +3,22 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.Field.ULift
-import Oka.Analytification.GAGA.FiveLemma
-import Oka.Analytification.GAGA.ClosedImmersionCohomology
-import Oka.Analytification.GAGA.ClosedImmersionPushforward
-import Oka.Analytification.GAGA.ProjectiveSpaceGlobalSections
-import Oka.Analytification.GAGA.TwistCechAn
-import Oka.Analytification.GAGA.TwistTransition
-import Oka.AlgebraicGeometry.ProjectiveSpace.GermChart
-import Oka.AlgebraicGeometry.ProjectiveSpace.HyperplaneSequence
-import Oka.AlgebraicGeometry.ProjectiveSpace.Vanishing
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Field.ULift
+public import Oka.Analytification.GAGA.FiveLemma
+public import Oka.Analytification.GAGA.ClosedImmersionCohomology
+public import Oka.Analytification.GAGA.ClosedImmersionPushforward
+public import Oka.Analytification.GAGA.ProjectiveSpaceGlobalSections
+public import Oka.Analytification.GAGA.TwistCechAn
+public import Oka.Analytification.GAGA.TwistTransition
+public import Oka.AlgebraicGeometry.ProjectiveSpace.GermChart
+public import Oka.AlgebraicGeometry.ProjectiveSpace.HyperplaneSequence
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Vanishing
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # GAGA for the twisting sheaves `O(k)` on `ℙⁿ`
@@ -44,6 +50,8 @@ The proof is Serre's:
   GAGA for all `O(k)` on `ℙⁿ⁺¹`.
 - `ComplexAnalytic.bijective_gagaMap_twistingSheaf`: GAGA for `O(k)` on `ℙⁿ`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry TopologicalSpace Opposite
 
@@ -90,7 +98,7 @@ theorem bijective_analytificationπLRS_c_app_top_projectiveSpace (n : ℕ) :
     RingHom.congr_fun (comapAlgMap_analytificationπ_schemeConst X) (ULift.up c)
   refine ⟨(injective_iff_map_eq_zero _).2 fun s hs ↦ ?_, fun t ↦ ?_⟩
   · set y := projectiveSpaceAn.basePoint.{u} n
-    have hgerm : ℙ(n; ULift.{u} ℂ).presheaf.germ ⊤ (π.base y) trivial s = 0 := by
+    have hgerm : ℙₒ(n; ULift.{u} ℂ).presheaf.germ ⊤ (π.base y) trivial s = 0 := by
       refine (faithfullyFlat_stalkMap_analytificationπ X y).injective
         (((LocallyRingedSpace.stalkMap_germ_apply π ⊤ y trivial s).trans ?_).trans
           (map_zero _).symm)
@@ -103,14 +111,14 @@ theorem bijective_analytificationπLRS_c_app_top_projectiveSpace (n : ℕ) :
     have hres (i : Fin (n + 1)) :
         TopCat.Presheaf.restrictOpen s (ProjectiveSpace.UI n (ULift.{u} ℂ) {i}) le_top = 0 := by
       refine ProjectiveSpace.germ_UI_injective (Finset.singleton_nonempty i) _ (hmem i) ?_
-      refine (ℙ(n; ULift.{u} ℂ).presheaf.germ_res_apply (homOfLE le_top) _ (hmem i) s).trans ?_
+      refine (ℙₒ(n; ULift.{u} ℂ).presheaf.germ_res_apply (homOfLE le_top) _ (hmem i) s).trans ?_
       exact hgerm.trans (map_zero _).symm
-    refine TopCat.Presheaf.section_ext ℙ(n; ULift.{u} ℂ).sheaf ⊤ s 0 fun z hz ↦ ?_
-    change ℙ(n; ULift.{u} ℂ).presheaf.germ ⊤ z hz s = ℙ(n; ULift.{u} ℂ).presheaf.germ ⊤ z hz 0
+    refine TopCat.Presheaf.section_ext ℙₒ(n; ULift.{u} ℂ).sheaf ⊤ s 0 fun z hz ↦ ?_
+    change ℙₒ(n; ULift.{u} ℂ).presheaf.germ ⊤ z hz s = ℙₒ(n; ULift.{u} ℂ).presheaf.germ ⊤ z hz 0
     obtain ⟨i, hi⟩ := Opens.mem_iSup.1
       ((ProjectiveSpace.iSup_UI_singleton (n := n) (R := ULift.{u} ℂ)).ge (Set.mem_univ z))
-    rw [← TopCat.Presheaf.germ_res_apply ℙ(n; ULift.{u} ℂ).presheaf (homOfLE le_top) z hi,
-      ← TopCat.Presheaf.germ_res_apply ℙ(n; ULift.{u} ℂ).presheaf (homOfLE le_top) z hi]
+    rw [← TopCat.Presheaf.germ_res_apply ℙₒ(n; ULift.{u} ℂ).presheaf (homOfLE le_top) z hi,
+      ← TopCat.Presheaf.germ_res_apply ℙₒ(n; ULift.{u} ℂ).presheaf (homOfLE le_top) z hi]
     exact congrArg _ ((hres i).trans (map_zero _).symm)
   · obtain ⟨c, rfl⟩ := projectiveSpaceAn.bijective_algebraMap.{u} (n := n).2 t
     exact ⟨_, hconst c⟩

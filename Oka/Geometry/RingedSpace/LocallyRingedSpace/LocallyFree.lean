@@ -3,13 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Module.FinitePresentation
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.LocalRing.Module
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Stability
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalk
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
-import Oka.Geometry.RingedSpace.OpenImmersion
+module
+
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.RingTheory.LocalRing.Module
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Stability
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalk
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
+public import Oka.Geometry.RingedSpace.OpenImmersion
 
 /-!
 # Sheaves of modules near a point: restriction, vanishing, local freeness
@@ -30,6 +32,8 @@ resolutions and vanishing are transported along these
 (`AlgebraicGeometry.LocallyRingedSpace.hasFreeResolutionLE_restrictModules_of_restrict`,
 `…_restrictModules_of_le`, `isZero_restrictModules_of_restrict`, `…_of_le`).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -52,7 +56,7 @@ variable (U : Opens Y) (V : Opens (Y.restrict U.isOpenEmbedding))
 
 /-- Restricting to an open `V` of the open subspace `Y|_U`, then to `U`, is restricting to the
 image of `V`: the comparison isomorphism of locally ringed spaces. -/
-def restrictRestrictIso :
+def oka_restrictRestrictIso :
     Y.restrict (imOpen U V).isOpenEmbedding ≅
       (Y.restrict U.isOpenEmbedding).restrict V.isOpenEmbedding :=
   IsOpenImmersion.isoOfRangeEq (Y.ofRestrict (imOpen U V).isOpenEmbedding)
@@ -60,23 +64,23 @@ def restrictRestrictIso :
       Y.ofRestrict U.isOpenEmbedding)
     (by rw [range_ofRestrict, range_ofRestrict_comp])
 
-/-- `restrictRestrictIso` lies over `Y`. -/
+/-- `oka_restrictRestrictIso` lies over `Y`. -/
 lemma restrictRestrictIso_hom_fac :
-    (restrictRestrictIso U V).hom ≫
+    (oka_restrictRestrictIso U V).hom ≫
         (Y.restrict U.isOpenEmbedding).ofRestrict V.isOpenEmbedding ≫
           Y.ofRestrict U.isOpenEmbedding =
       Y.ofRestrict (imOpen U V).isOpenEmbedding :=
   IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- **Restriction in two steps is restriction to the image**, up to pullback along
-`restrictRestrictIso`. -/
+`oka_restrictRestrictIso`. -/
 def restrictModulesRestrictIso (M : SheafOfModules.{u} Y.ringSheaf) :
     (Y.restrictModules (imOpen U V)).obj M ≅
-      (restrictRestrictIso U V).hom.pullbackModules.obj
+      (oka_restrictRestrictIso U V).hom.pullbackModules.obj
         (((Y.restrict U.isOpenEmbedding).restrictModules V).obj
           ((Y.restrictModules U).obj M)) :=
   Hom.pullbackModulesObjCompIso _ _ _ (restrictRestrictIso_hom_fac U V) M ≪≫
-    (restrictRestrictIso U V).hom.pullbackModules.mapIso
+    (oka_restrictRestrictIso U V).hom.pullbackModules.mapIso
       (Hom.pullbackModulesObjCompIso _ _ _ rfl M)
 
 /-- Finite free resolutions of iterated restrictions give finite free resolutions of the
@@ -85,7 +89,7 @@ lemma hasFreeResolutionLE_restrictModules_of_restrict {M : SheafOfModules.{u} Y.
     {n : ℕ} (h : (((Y.restrict U.isOpenEmbedding).restrictModules V).obj
       ((Y.restrictModules U).obj M)).HasFreeResolutionLE n) :
     ((Y.restrictModules (imOpen U V)).obj M).HasFreeResolutionLE n :=
-  ((restrictRestrictIso U V).hom.hasFreeResolutionLE_pullbackModules
+  ((oka_restrictRestrictIso U V).hom.hasFreeResolutionLE_pullbackModules
     (fun x ↦ (faithfullyFlat_stalkMap_iso_hom _ x).flat) h).of_iso
     (restrictModulesRestrictIso U V M).symm
 
@@ -94,7 +98,7 @@ lemma isZero_restrictModules_of_restrict {M : SheafOfModules.{u} Y.ringSheaf}
     (h : IsZero (((Y.restrict U.isOpenEmbedding).restrictModules V).obj
       ((Y.restrictModules U).obj M))) :
     IsZero ((Y.restrictModules (imOpen U V)).obj M) :=
-  ((restrictRestrictIso U V).hom.isZero_pullbackModules_obj h).of_iso
+  ((oka_restrictRestrictIso U V).hom.isZero_pullbackModules_obj h).of_iso
     (restrictModulesRestrictIso U V M)
 
 /-- A point of `V` lies in the image of `V`. -/

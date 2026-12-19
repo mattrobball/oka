@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Analysis.Complex.Liouville
-import Oka.AnalyticSpace.Evaluation
+module
+
+public import Mathlib.Analysis.Complex.Liouville
+public import Oka.AnalyticSpace.Evaluation
 
 /-!
 # Liouville's theorem for global sections on `ℂⁿ`
@@ -14,6 +16,8 @@ form a bounded set, it is the constant section with its value at any point
 (`ComplexAnalytic.AnalyticSpace.complexAffineSpace_eq_algebraMap_of_bounded`). This is Mathlib's
 `Differentiable.apply_eq_apply_of_bounded`, read through `ComplexAnalytic.eval_complexAffineSpace`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
 

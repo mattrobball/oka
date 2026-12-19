@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Presentation
-import Oka.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Presentation
+public import Oka.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
 
 /-!
 # Coherent sheaves on a locally ringed space are locally cokernels of finite free sheaves
@@ -22,6 +24,8 @@ to the restriction `(Y.restrictModules U).obj M`
 (`AlgebraicGeometry.LocallyRingedSpace.restrictModulesObjIso`). The scheme-theoretic analogue is
 `AlgebraicGeometry.Scheme.exists_restrictModules_isColimit_cokernelCofork`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace
 

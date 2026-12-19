@@ -3,7 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+module
+
+public import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+
+import Mathlib.Algebra.Category.Grp.Zero
 
 /-!
 # Cohomological dimension bounds from finite covers
@@ -30,6 +34,8 @@ restricted sheaves `Hᵠ(W, F|_W)` via `TopCat.Sheaf.H'AddEquiv`.
 * `TopCat.Sheaf.subsingleton_H_restrictOpen_of_subset`: the same bound for the union of a
   subfamily `(U i)_{i ∈ S}`, for `q ≥ card S`.
 -/
+
+@[expose] public section
 
 universe u
 

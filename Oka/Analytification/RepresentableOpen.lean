@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.OverSpec
-import Oka.AnalyticSpace.OpenSubspace
-import Oka.AnalyticSpace.Nonvanishing
+module
+
+public import Oka.Analytification.OverSpec
+public import Oka.AnalyticSpace.OpenSubspace
+public import Oka.AnalyticSpace.Nonvanishing
 
 /-!
 # The analytification of an open subspace
@@ -14,6 +16,8 @@ If `π : W ⟶ Y` is an analytification of `Y`, then for an open `U` of `Y` the 
 `W`, as an open subspace, is an analytification of `Y|U`, by the restriction of `π`.
 Consequently the domain of the analytification is closed under open immersions.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 

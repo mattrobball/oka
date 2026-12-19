@@ -3,15 +3,17 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.Bases
-import Oka.Topology.Algebra.Module.OpenMapping
-import Oka.Topology.Algebra.Module.Schwartz.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.RCLike.Basic
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.Bases
+public import Oka.Topology.Algebra.Module.OpenMapping
+public import Oka.Topology.Algebra.Module.Schwartz.Basic
 
 /-!
 # Schwartz's finiteness theorem for Fréchet spaces
@@ -42,6 +44,8 @@ bounded, hence bounded, lift `ℓ` along `u` with `ℓ(k) ∈ Φ + ½ U` for a f
 the series `∑ 2⁻ⁿ ℓₙ` with `ℓₙ` in the bounded set `ℓ(K)` converge by local convexity
 (`Bornology.IsVonNBounded.summable_real_smul`).
 -/
+
+@[expose] public section
 
 open Filter Topology Set Pointwise Bornology
 

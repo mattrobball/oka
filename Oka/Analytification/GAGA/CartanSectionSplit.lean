@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytic.OkaRingDifferentiable
-import Oka.Analytification.GAGA.CartanBundle
-import Mathlib.Geometry.RingedSpace.OpenImmersion
-import Oka.ComplexSpace
+module
+
+public import Oka.Analytic.OkaRingDifferentiable
+public import Oka.Analytification.GAGA.CartanBundle
+public import Mathlib.Geometry.RingedSpace.OpenImmersion
+public import Oka.ComplexSpace
 
 /-!
 # Cartan's matrix lemma for sections over an open subspace of `ℂ^ι`
@@ -22,6 +24,8 @@ splitting property `Complex.MatrixSplit` (e.g. adjacent closed boxes), an invert
 sections near `K₁ ∩ K₂` splits as `G = H₁ H₂` with `Hᵢ` invertible near `Kᵢ`
 (`ComplexAnalytic.exists_matrix_split_sections`).
 -/
+
+@[expose] public section
 
 universe u
 

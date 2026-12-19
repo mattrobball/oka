@@ -3,10 +3,12 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
-import Mathlib.CategoryTheory.Comma.Over.Basic
-import Oka.AnalyticSpace.Basic
-import Oka.AlgebraicGeometry.GammaSpecAdjunction
+module
+
+public import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
+public import Mathlib.CategoryTheory.Comma.Over.Basic
+public import Oka.AnalyticSpace.Basic
+public import Oka.AlgebraicGeometry.GammaSpecAdjunction
 
 /-!
 # Analytic spaces as locally ringed spaces over `Spec ℂ`
@@ -46,6 +48,8 @@ functor `Z ↦ (Z ⟶ Y)` is representable on analytic spaces.
   right adjoint of `toOverSpec` is defined.
 - `ComplexAnalytic.IsAnalytification.of_iso`: the condition transports along isomorphisms.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
 

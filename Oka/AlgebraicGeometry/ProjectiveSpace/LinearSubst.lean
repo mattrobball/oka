@@ -3,14 +3,18 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.Hyperplane
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Hyperplane
+public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Maps
 
 /-!
 # Automorphisms of projective space from linear substitutions
 
 An `R`-algebra automorphism `ψ` of `R[X₀, …, Xₙ]` which maps every variable to a linear form
 (`ProjectiveSpace.IsLinearSubst`) is graded, and induces (`Proj.map`) an automorphism
-`ProjectiveSpace.linearSubstIso ψ` of `ℙ(n; R)` over `Spec R`, whose inverse is induced by `ψ`
+`ProjectiveSpace.linearSubstIso ψ` of `ℙₒ(n; R)` over `Spec R`, whose inverse is induced by `ψ`
 itself: `(linearSubstIso ψ).inv = linearSubstMap ψ`. We compute:
 
 - `ProjectiveSpace.linearSubstMap_preimage_U`: if `ψ Xₖ = Xⱼ`, then the preimage of `Uₖ` under
@@ -18,6 +22,8 @@ itself: `(linearSubstIso ψ).inv = linearSubstMap ψ`. We compute:
 - `ProjectiveSpace.linearSubstMap_appLE_xDiv`: in that case the pullback of `Xₗ / Xₖ` is
   `ψ(Xₗ) / Xⱼ`.
 -/
+
+@[expose] public section
 
 open CategoryTheory MvPolynomial HomogeneousLocalization
 open scoped AlgebraicGeometry.ProjectiveSpace
@@ -31,24 +37,6 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable {n : ℕ} {R : Type u} [CommRing R]
 
 local notation "𝒜" => homogeneousSubmodule (Fin (n + 1)) R
-
-/-- A **surjective graded ring homomorphism** satisfies the condition on irrelevant ideals needed
-by `Proj.map`. -/
-lemma _root_.HomogeneousIdeal.irrelevant_le_map_of_surjective {A B σ τ : Type*} [CommRing A]
-    [SetLike σ A] [AddSubgroupClass σ A] [CommRing B] [SetLike τ B] [AddSubgroupClass τ B]
-    {𝒜' : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜'] [GradedRing ℬ] (f : 𝒜' →+*ᵍ ℬ)
-    (hf : Function.Surjective f) :
-    HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜').map f := by
-  intro b hb
-  obtain ⟨a, rfl⟩ := hf b
-  have ha : a - (DirectSum.decompose 𝒜' a 0 : A) ∈ HomogeneousIdeal.irrelevant 𝒜' := by
-    simp
-  have := Ideal.mem_map_of_mem f ha
-  rw [map_sub, GradedRingHom.map_directSumDecompose] at this
-  have hb' : ((DirectSum.decompose ℬ (f a) 0 : ℬ 0) : B) = 0 := by
-    rw [HomogeneousIdeal.mem_irrelevant_iff, GradedRing.proj_apply] at hb
-    exact hb
-  rwa [hb', sub_zero] at this
 
 /-- An `R`-algebra endomorphism of `R[X₀, …, Xₙ]` is a **linear substitution** if it maps every
 variable to a linear form. -/
@@ -83,9 +71,9 @@ lemma linearSubstMap_congr_aux
 variable (ψ : MvPolynomial (Fin (n + 1)) R ≃ₐ[R] MvPolynomial (Fin (n + 1)) R)
   (hψ : IsLinearSubst ψ.toAlgHom)
 
-/-- The morphism `ℙ(n; R) ⟶ ℙ(n; R)` induced by a linear substitution `ψ`: it pulls `Xᵢ` back to
+/-- The morphism `ℙₒ(n; R) ⟶ ℙₒ(n; R)` induced by a linear substitution `ψ`: it pulls `Xᵢ` back to
 `ψ Xᵢ`. -/
-noncomputable def linearSubstMap : ℙ(n; R) ⟶ ℙ(n; R) :=
+noncomputable def linearSubstMap : ℙₒ(n; R) ⟶ ℙₒ(n; R) :=
   Proj.map (linearSubstGradedHom ψ.toAlgHom hψ)
     (HomogeneousIdeal.irrelevant_le_map_of_surjective _ ψ.surjective)
 
@@ -100,7 +88,7 @@ lemma isLinearSubst_refl :
   X_mem_homogeneousSubmodule_one
 
 lemma linearSubstMap_refl :
-    linearSubstMap AlgEquiv.refl isLinearSubst_refl = 𝟙 ℙ(n; R) := by
+    linearSubstMap AlgEquiv.refl isLinearSubst_refl = 𝟙 ℙₒ(n; R) := by
   rw [linearSubstMap, ← Proj.map_id]
   rfl
 
@@ -140,6 +128,7 @@ end Chart
 variable (hψ' : IsLinearSubst ψ.symm.toAlgHom)
 
 include hψ' in
+set_option backward.isDefEq.respectTransparency false in
 /-- The morphism induced by a linear substitution is a morphism over `Spec R`. -/
 lemma linearSubstMap_toSpec : linearSubstMap ψ hψ ≫ toSpec n R = toSpec n R := by
   refine (affineOpenCover n R).openCover.hom_ext _ _ fun (j : Fin (n + 1)) ↦ ?_
@@ -163,9 +152,10 @@ lemma linearSubstMap_toSpec : linearSubstMap ψ hψ ≫ toSpec n R = toSpec n R 
     simp [HomogeneousLocalization.map_mk, fromZeroRingHom, awayXBase, MvPolynomial.algebraMap_eq]
   rw [h, ← toAwayX_C, ← awayXEquiv_apply, RingEquiv.symm_apply_apply]
 
-/-- The automorphism of `ℙ(n; R)` induced by a linear substitution `ψ`; its inverse is
+set_option backward.isDefEq.respectTransparency false in
+/-- The automorphism of `ℙₒ(n; R)` induced by a linear substitution `ψ`; its inverse is
 `linearSubstMap ψ`. -/
-noncomputable def linearSubstIso : ℙ(n; R) ≅ ℙ(n; R) where
+noncomputable def linearSubstIso : ℙₒ(n; R) ≅ ℙₒ(n; R) where
   hom := linearSubstMap ψ.symm hψ'
   inv := linearSubstMap ψ hψ
   hom_inv_id := by

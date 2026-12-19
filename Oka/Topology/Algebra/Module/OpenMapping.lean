@@ -3,12 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.LocallyConvex.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.Baire.Lemmas
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-import Oka.Topology.Algebra.IsUniformGroup.LiftTotallyBounded
+module
+
+public import Mathlib.Analysis.LocallyConvex.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.Baire.Lemmas
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+public import Oka.Topology.Algebra.IsUniformGroup.LiftTotallyBounded
 
 /-!
 # The open mapping theorem for complete metrizable topological vector spaces
@@ -24,6 +26,8 @@ neighbourhood of `0` is a neighbourhood of `0`
 removes the closure (`ContinuousLinearMap.image_mem_nhds_zero_of_surjective`) by a successive
 approximation along a halving sequence of neighbourhoods.
 -/
+
+@[expose] public section
 
 open Filter Topology Set Pointwise
 

@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ParametricIntervalIntegral
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ParametricIntervalIntegral
 
 /-!
 # Weierstrass' theorem and the Mittag-Leffler argument in several variables
@@ -22,6 +25,8 @@ Let `E` be a finite-dimensional complex normed space.
   functions holomorphic on `X`. Then for all `g_k` holomorphic on `U_k` there are `f_k`
   holomorphic on `U_k` with `g_k = f_k - f_{k+1}` on `U_k`; i.e. `lim¹_k 𝒪(U_k) = 0`.
 -/
+
+@[expose] public section
 
 open Complex Filter Metric Set
 open scoped Topology
@@ -77,7 +82,7 @@ theorem differentiableOn_of_tendstoLocallyUniformlyOn {ι : Type*} {l : Filter �
   have hKle : ∀ θ, ‖∏ i, (torusMap (0 : Fin m → ℂ) (fun _ ↦ ρ) θ i - y i)⁻¹‖ ≤ Cy := by
     intro θ
     rw [norm_prod]
-    refine Finset.prod_le_prod (fun i _ ↦ norm_nonneg _) fun i _ ↦ ?_
+    refine Finset.prod_le_prod₀ (fun i _ ↦ norm_nonneg _) fun i _ ↦ ?_
     rw [norm_inv]
     have h2 := norm_sub_norm_le (torusMap (0 : Fin m → ℂ) (fun _ ↦ ρ) θ i) (y i)
     rw [hnorm] at h2

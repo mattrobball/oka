@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveSpaceCoherentGAGA
-import Oka.AlgebraicGeometry.Modules.CoherentPushforward
+module
+
+public import Oka.Analytification.GAGA.ProjectiveSpaceCoherentGAGA
+public import Oka.AlgebraicGeometry.Modules.CoherentPushforward
 
 /-!
 # GAGA for coherent sheaves on projective schemes
@@ -20,6 +22,8 @@ The proof: `i_* F` is coherent on `ℙⁿ`
 `ℙⁿ` is bijective if and only if the one for `F` on `X` is
 (`ComplexAnalytic.bijective_gagaMap_pushforward_iff`).
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CauchyRectangle
-import Oka.Analytification.GAGA.ParametricIntervalIntegral
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.CauchyRectangle
+public import Oka.Analytification.GAGA.ParametricIntervalIntegral
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Cousin splitting on rectangles
@@ -116,6 +122,8 @@ is unavoidable. The split below puts it at the sheaf level.
 - (ML) `lim¹_n 𝒪(U n) = 0` for the exhaustion of `D`: `Complex.exists_mittagLeffler_exhaustion`
   (from the abstract `exists_mittagLeffler` and `Complex.exists_approx_exhaustion`).
 -/
+
+@[expose] public section
 
 open Set MeasureTheory
 open scoped Interval Real Topology

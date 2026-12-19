@@ -3,9 +3,12 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
-import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
-import Oka.Topology.Category.TopCat.Opens
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
+public import Oka.Topology.Category.TopCat.Opens
 
 /-!
 # Sheaves of modules over the structure sheaf of a locally ringed space
@@ -64,6 +67,11 @@ Split out of `Oka/AnalyticSpace/Relations.lean` for taxis #905, unchanged: no st
 name here differs from what that file held. What that file kept is the three lines about `ℂ^ι`
 that are the only analytic content it ever had.
 -/
+
+@[expose] public section
+
+-- The pullback instances require backward transparency on this toolchain.
+set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory Limits TopologicalSpace Opposite SheafOfModules AlgebraicGeometry
 

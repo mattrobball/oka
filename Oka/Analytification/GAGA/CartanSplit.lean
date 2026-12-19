@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.MittagLeffler
-import Oka.Analytification.GAGA.Runge
+module
+
+public import Oka.Analytification.GAGA.MittagLeffler
+public import Oka.Analytification.GAGA.Runge
 
 /-!
 # Cousin splitting with bounds, for vector-valued functions
@@ -25,6 +27,8 @@ for `V`-valued functions, reduced to the scalar case by choosing a basis.
 - `Complex.exists_approx_entire_of_rect_of_finiteDimensional`: Runge approximation on rectangles
   for `V`-valued functions.
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Filter
 open scoped Interval Real Topology

@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.Scheme
+module
+
+public import Oka.Analytification.Scheme
 
 /-!
 # The analytification of an affine scheme is the zero locus of a presentation
@@ -14,6 +16,8 @@ Analytifications are unique up to unique isomorphism over the space they analyti
 `Spec (ℂ[x] ⧸ (g))` to the zero locus `AnalyticSpace.analytification g` of `Oka/Analytification/`,
 compatibly with the comparison morphisms (`ComplexAnalytic.analytificationSpecIso`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
 

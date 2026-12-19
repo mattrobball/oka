@@ -3,11 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentLocalPresentation
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocallyFree
-import Oka.AnalyticSpace.Restrict
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentLocalPresentation
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocallyFree
+public import Oka.AnalyticSpace.Restrict
 
 /-!
 # Pullbacks of coherent sheaves to spaces with coherent structure sheaf
@@ -23,6 +25,8 @@ preserves cokernels and finite free sheaves, finite free sheaves on open subspac
 coherent, and cokernels of morphisms between coherent sheaves are coherent. Coherence is local
 (`AlgebraicGeometry.LocallyRingedSpace.isCoherent_of_isCoherent_restrictModules`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace AlgebraicGeometry
 

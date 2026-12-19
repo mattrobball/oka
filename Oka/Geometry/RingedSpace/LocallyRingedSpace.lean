@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
-import Oka.Topology.Sheaves.Stalks
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
+public import Oka.Topology.Sheaves.Stalks
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Missing general lemmas on locally ringed spaces
@@ -119,6 +125,8 @@ here costs their destination no new import at all.
   live over *different* points of the target until the factorisation is substituted, so a
   consumer that tries to assemble it in place meets a transport that is not there.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
 

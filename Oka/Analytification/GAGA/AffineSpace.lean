@@ -3,7 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveSpace
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ProjectiveSpace
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The analytification of affine space is `ℂⁿ`
@@ -18,6 +24,8 @@ and the analytification functor sends `affineSpace n` to `ℂⁿ`
 On points, `complexAffineSpaceπ n` sends `z` to the maximal ideal of polynomials vanishing at `z`
 (`ComplexAnalytic.complexAffineSpaceπ_base_asIdeal`); in particular it is injective.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AnalyticSpace.CohomologyModule
-import Oka.AnalyticSpace.LocalFreeResolution
-import Oka.Analytification.GAGA.RationalBox
-import Oka.Topology.Sheaves.SectionModelCech
+module
+
+public import Oka.AnalyticSpace.CohomologyModule
+public import Oka.AnalyticSpace.LocalFreeResolution
+public import Oka.Analytification.GAGA.RationalBox
+public import Oka.Topology.Sheaves.SectionModelCech
 
 /-!
 # Cartan–Serre finiteness in degree one on `ℙⁿ_an`
@@ -30,6 +32,8 @@ finite-dimensional `ℂ`-vector space
    cocycles (`TopCat.Sheaf.cechToH`), compatibly with refinement.
 3. *Schwartz.* `TopCat.Sheaf.SectionModel.finiteDimensional_of_cech`.
 -/
+
+@[expose] public section
 
 universe u
 

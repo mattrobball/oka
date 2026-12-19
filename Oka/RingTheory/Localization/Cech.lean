@@ -3,13 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.Module.LocalizedModule.Away
-import Mathlib.RingTheory.LocalProperties.Exactness
-import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
-import Mathlib.Tactic.LinearCombination
-import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
-import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+module
+
+public import Mathlib.Algebra.Module.LocalizedModule.Away
+public import Mathlib.RingTheory.LocalProperties.Exactness
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 /-!
 # Exactness of the Čech complex of a module for a unit-ideal family
@@ -46,6 +48,8 @@ complex of `fun i ↦ f j * f i` (`isLocalizedModule_cechMap`), which is contrac
   `LocalizedModule.cechAugEquivKer`: `M ≅ ker (cechD M f 0)`.
 - `LocalizedModule.cechComplex_exactAt`: `cechComplex M f` is exact in positive degrees.
 -/
+
+@[expose] public section
 
 open CategoryTheory Submonoid Simplicial
 

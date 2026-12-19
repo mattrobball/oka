@@ -3,8 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.ComplexSpace
-import Oka.Weierstrass
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.ComplexSpace
+public import Oka.Weierstrass
 
 /-!
 # The stalks of the structure sheaf of `ℂ^ι`
@@ -33,6 +36,8 @@ Taylor expansion at `y`, and `okaStalkEquiv` says that this determines the same 
   `map_okaStalkEquiv_maximalIdeal` and `isLocalRing_okaStalk`.
 -/
 
+@[expose] public section
+
 open CategoryTheory TopologicalSpace Opposite Limits
 
 universe u
@@ -55,6 +60,7 @@ noncomputable def okaStalkHom (y : ι → ℂ) :
     (okaCommPresheaf ι).stalk y ⟶ CommRingCat.of (LocalOkaRing ι) :=
   colimit.desc _ (okaStalkCocone y)
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma okaStalkHom_germ {y : ι → ℂ} {U : Opens (ι → ℂ)} (hy : y ∈ U) (f : OkaRing U) :
     okaStalkHom y ((okaCommPresheaf ι).germ U y hy f) = OkaRing.germ hy f := by

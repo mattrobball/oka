@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.MittagLeffler
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.UniformSpace.CompactConvergence
+module
+
+public import Oka.Analytification.GAGA.MittagLeffler
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.CompactConvergence
 
 /-!
 # Montel's theorem in several variables
@@ -32,6 +34,8 @@ applies. Limits are holomorphic by Weierstrass' theorem
   uniformly bounded sequence of holomorphic functions on `U` has a subsequence converging locally
   uniformly on `U` to a holomorphic function.
 -/
+
+@[expose] public section
 
 open Metric Set Filter Topology
 

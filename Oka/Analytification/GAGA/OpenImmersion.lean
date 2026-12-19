@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.SchemeAffine
+module
+
+public import Oka.Analytification.SchemeAffine
 
 /-!
 # The analytification of an open immersion
@@ -14,6 +16,8 @@ For an open immersion `f : X ⟶ Y` of schemes locally of finite type over `ℂ`
 (`ComplexAnalytic.analytificationOpenImmersionIso`). In particular `f^an` is an open embedding
 on points with range `π⁻¹(f(X))`, and an open immersion of locally ringed spaces.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 

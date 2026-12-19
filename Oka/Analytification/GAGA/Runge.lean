@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.Cousin
+module
+
+public import Oka.Analytification.GAGA.Cousin
 
 /-!
 # Runge approximation on rectangles, with holomorphic parameters
@@ -23,6 +25,8 @@ polynomials in `z`.
 - `Complex.exists_approx_entire_of_rect`: **Runge approximation on a rectangle** with holomorphic
   parameters.
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Filter
 open scoped Interval Real Topology
@@ -95,7 +99,7 @@ theorem exists_approx_cauchyEdge {V : Set ℂ} {P : Set E} (hP : IsOpen P) {f : 
       · exact hf.comp ((differentiableOn_const _).prodMk differentiableOn_snd)
           fun p hp ↦ ⟨hγV t ht, hp.2⟩
     · refine ContinuousOn.mul ?_ ?_
-      · refine continuousOn_finsetSum _ fun m _ ↦ ContinuousOn.div (by fun_prop) (by fun_prop)
+      · refine continuousOn_finsetSum _ fun m _ ↦ ContinuousOn.div₀ (by fun_prop) (by fun_prop)
           fun q hq ↦ pow_ne_zero _ (sub_ne_zero.2 (hγc q.2 hq.2))
       · exact hf.continuousOn.comp (by fun_prop) fun q hq ↦ ⟨hγV q.2 hq.2, hq.1.2⟩
   · intro z hz w hw
@@ -110,7 +114,7 @@ theorem exists_approx_cauchyEdge {V : Set ℂ} {P : Set E} (hP : IsOpen P) {f : 
         ((by fun_prop : Continuous fun t ↦ γ t - z).continuousOn.inv₀
           fun t ht ↦ sub_ne_zero.2 (hKγ z hz t ht)) hcf))
       (hint _ (ContinuousOn.mul (continuousOn_finsetSum _ fun m _ ↦
-        ContinuousOn.div (by fun_prop) (by fun_prop)
+        ContinuousOn.div₀ (by fun_prop) ((hγ.sub hc).pow (m + 1)).continuousOn
           fun t ht ↦ pow_ne_zero _ (sub_ne_zero.2 (hγc t ht))) hcf))
     change ‖(∫ t in t₀..t₁, (γ t - z)⁻¹ * f (γ t, w)) -
       ∫ t in t₀..t₁, (∑ m ∈ Finset.range N, (z - c t) ^ m / (γ t - c t) ^ (m + 1)) *

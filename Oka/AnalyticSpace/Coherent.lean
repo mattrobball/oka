@@ -3,10 +3,12 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
-import Oka.AnalyticSpace.Basic
-import Oka.AnalyticSpace.Relations
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
+public import Oka.AnalyticSpace.Basic
+public import Oka.AnalyticSpace.Relations
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
 
 /-!
 # Coherence of the structure sheaf of a complex analytic space
@@ -47,6 +49,8 @@ relations between the `sᵢ`.
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 - [Jean-Pierre Serre, *Faisceaux algébriques cohérents*][serre1955], §2
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits SheafOfModules AlgebraicGeometry
 open AlgebraicGeometry.LocallyRingedSpace

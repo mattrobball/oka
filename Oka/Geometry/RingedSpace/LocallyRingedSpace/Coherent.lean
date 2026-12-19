@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Criterion
-import Oka.CategoryTheory.Sites.CoversTop.Over
-import Oka.Geometry.RingedSpace.LocallyRingedSpace
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Criterion
+public import Oka.CategoryTheory.Sites.CoversTop.Over
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Coherence of the structure sheaf of a locally ringed space, from local relations
@@ -189,6 +195,8 @@ went to `Oka/Geometry/RingedSpace/LocallyRingedSpace/Modules.lean`, the section 
 about `ℂ^ι`.
 -/
 
+@[expose] public section
+
 open CategoryTheory Limits TopologicalSpace Opposite SheafOfModules AlgebraicGeometry
 
 universe u
@@ -340,7 +348,6 @@ theorem isCoherentStructureSheaf_of_hasLocalRelations (h : Y.HasLocalRelations) 
         exact Finset.sum_congr rfl (fun l _ ↦ map_smul _ _ _)
       rw [val_app_eq_sum, hrhs]
       simp only [hsec, hcc', hcc]
-      rfl
     rw [hv, h1]
     exact congrFun (freeEval_freeEvalSymm _ _) i
   have hgker : ∀ (W' : Opens Y) (hh : W' ≤ V a) (l : Fin (k a)),

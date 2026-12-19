@@ -3,17 +3,19 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.RingTheory.MvPowerSeries.Equiv
-import Mathlib.RingTheory.RingHom.Flat
-import Oka.MaximalIdeal
-import Oka.RingTheory.AdicCompletion.Algebra
-import Oka.RingTheory.Localization.AtPrime.Basic
-import Oka.RingTheory.MvPolynomial.Ideal
-import Oka.Weierstrass
+module
+
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.Localization.Submodule
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
+public import Mathlib.RingTheory.RingHom.Flat
+public import Oka.MaximalIdeal
+public import Oka.RingTheory.AdicCompletion.Algebra
+public import Oka.RingTheory.Localization.AtPrime.Basic
+public import Oka.RingTheory.MvPolynomial.Ideal
+public import Oka.Weierstrass
 
 /-!
 # The local ring of affine space at the origin, and its completion
@@ -90,6 +92,8 @@ build the algebra map `ℂ[x]_{(x)} → ℂ{x}`, which did not exist when this o
 
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
+
+@[expose] public section
 
 open MvPowerSeries IsLocalRing
 

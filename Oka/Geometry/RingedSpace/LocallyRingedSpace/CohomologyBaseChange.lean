@@ -3,9 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
-import Oka.Topology.Sheaves.Cohomology.BaseChange
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
+public import Oka.Topology.Sheaves.Cohomology.BaseChange
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The comparison map on cohomology and pushforward along closed embeddings
@@ -31,6 +37,8 @@ commute with the identifications `Hᵠ(Y, G) ≃ Hᵠ(X, f_* G)`, `Hᵠ(Y', g'^*
 (`TopCat.Sheaf.H.pushforwardClosedEmbeddingAddEquiv`) up to the base change morphism
 (`AlgebraicGeometry.LocallyRingedSpace.pushforwardClosedEmbeddingAddEquiv_cohomologyMap`).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -160,7 +168,6 @@ lemma modulesToAb_map_pushforwardModulesCommSq_app (M : SheafOfModules.{u} Y'.ri
   erw [Category.id_comp, Category.comp_id]
   refine (modulesToAb_map_conjugateEquiv_pullbackModulesCongr_hom_app h M).trans ?_
   rw [TopCat.Sheaf.pushforwardAbCommSqIso, eqToIso.hom, eqToHom_app]
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- On underlying abelian sheaves, `g⁻¹ f_* G ⟶ g^* f_* G ⟶ f'_* g'^* G` is the base change

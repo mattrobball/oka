@@ -3,6 +3,7 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
 module
 
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
@@ -11,6 +12,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 public import Oka.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Oka.CategoryTheory.Sites.Over
+public import TauCeti.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+public import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteType
 
 /-!
 # Sheaves of modules of finite type: transport, quotients, change of site, locality
@@ -42,7 +45,7 @@ is the **stability** of `SheafOfModules.IsFiniteType`. That is this file, in six
   `SheafOfModules.isFiniteType_pushforward_of_isLeftAdjoint` for a pushforward that has the extra
   adjoint.
 * **Locality.** `SheafOfModules.LocalGeneratorsData.bind` refines a cover by a cover, and
-  `SheafOfModules.IsFiniteType.of_coversTop` draws the conclusion: finite type over every member
+  `SheafOfModules.IsFiniteType.oka_of_coversTop` draws the conclusion: finite type over every member
   of a family covering the top is finite type. `SheafOfModules.IsFiniteType.over` is the single
   slice in the other direction, and `SheafOfModules.IsFiniteType.of_coversTop_of_forall` is the
   form that quantifies over the covering family rather than taking one.
@@ -81,7 +84,7 @@ under `Oka/`; that count is taxis #928 and is a separate question.
 ## Main results
 
 - `SheafOfModules.IsFiniteType.of_epi`
-- `SheafOfModules.IsFiniteType.of_coversTop`
+- `SheafOfModules.IsFiniteType.oka_of_coversTop`
 - `SheafOfModules.isFiniteType_pushforward`
 - `SheafOfModules.GeneratingSections.restrict`
 -/
@@ -132,12 +135,6 @@ lemma IsFiniteType.of_epi_over {M N : SheafOfModules.{u} R} (f : M ⟶ N)
     obtain ⟨σ, _⟩ := IsFiniteType.exists_localGeneratorsData M
     exact ⟨σ.ofEpi f, inferInstance⟩
 
-/-- Being of finite type transports along an isomorphism. -/
-lemma IsFiniteType.of_iso {M N : SheafOfModules.{u} R} (e : M ≅ N) [M.IsFiniteType] :
-    N.IsFiniteType :=
-  haveI (X : C) : Epi (e.hom.over X) := inferInstance
-  .of_epi_over e.hom
-
 /-- The same at a morphism that happens to be invertible, so that a consumer holding an
 `IsIso` instance need not build the `Iso` by hand. -/
 lemma isFiniteType_of_isIso {M N : SheafOfModules.{u} R} (f : M ⟶ N) [IsIso f]
@@ -178,37 +175,6 @@ variable {D : Type u₂} [Category.{v₂, u₂} D] {K : GrothendieckTopology D}
 variable (G : D ⥤ C) [G.IsContinuous K J] [G.IsCocontinuous K J]
   (φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{u} K J).obj R)
 
-/-- The pushforward of `SheafOfModules.LocalGeneratorsData` along a continuous
-and cocontinuous functor. This is the analogue for local generators data of
-`SheafOfModules.QuasicoherentData.pushforward`. -/
-@[simps I X]
-noncomputable def LocalGeneratorsData.pushforward (η : (pushforward φ).obj (unit R) ≅ unit S)
-    [∀ (X : D), (Over.post G).IsContinuous (K.over X) (J.over _)]
-    (h : ∀ (X : D) (Y : C) (f : G.obj X ⟶ Y),
-      PreservesColimitsOfSize.{u, u} <|
-      pushforward.{u} (R := (R.over Y)) (F := Over.post (X := X) G ⋙ Over.map f)
-        (((Over.forget X).sheafPushforwardContinuous RingCat.{u} (K.over X) K).map φ))
-    {M : SheafOfModules.{u} R} (P : M.LocalGeneratorsData) :
-    LocalGeneratorsData ((pushforward φ).obj M) where
-  I := Σ (X : D) (i : P.I), G.obj X ⟶ P.X i
-  X i := i.1
-  coversTop Y := by
-    refine K.superset_covering ?_ <| G.cover_lift K _ (P.coversTop (G.obj Y))
-    intro Z g ⟨i, ⟨v⟩⟩
-    exact ⟨⟨Z, i, v⟩, ⟨𝟙 _⟩⟩
-  generators i :=
-    letI G' := Over.post (X := i.1) G ⋙ Over.map i.2.2
-    letI ψ : S.over i.1 ⟶
-        (G'.sheafPushforwardContinuous RingCat.{u} (K.over i.1) (J.over (P.X i.2.1))).obj
-          (R.over (P.X i.2.1)) :=
-      ((Over.forget i.1).sheafPushforwardContinuous RingCat.{u} (K.over i.1) K).map φ
-    letI overS : SheafOfModules.{u} S ⥤ SheafOfModules.{u} (S.over i.1) :=
-      SheafOfModules.pushforward (𝟙 _)
-    letI e : (SheafOfModules.pushforward ψ).obj (unit (R.over (P.X i.snd.fst))) ≅
-      unit (S.over i.fst) := overS.mapIso η
-    haveI : PreservesColimitsOfSize.{u, u, _} (SheafOfModules.pushforward ψ) := h _ _ _
-    (P.generators i.2.1).map (SheafOfModules.pushforward ψ) e.symm
-
 instance (η : (pushforward φ).obj (unit R) ≅ unit S)
     [∀ (X : D), (Over.post G).IsContinuous (K.over X) (J.over _)]
     (h : ∀ (X : D) (Y : C) (f : G.obj X ⟶ Y),
@@ -217,9 +183,18 @@ instance (η : (pushforward φ).obj (unit R) ≅ unit S)
         (((Over.forget X).sheafPushforwardContinuous RingCat.{u} (K.over X) K).map φ))
     {M : SheafOfModules.{u} R} (P : M.LocalGeneratorsData) [P.IsFiniteType] :
     (P.pushforward G φ η h).IsFiniteType where
-  isFiniteType i :=
-    haveI := LocalGeneratorsData.IsFiniteType.isFiniteType (p := P) i.2.1
-    ⟨inferInstanceAs (Finite (P.generators i.2.1).I)⟩
+  isFiniteType i := by
+    have hI := LocalGeneratorsData.pushforward_I G φ η h P
+    have := LocalGeneratorsData.IsFiniteType.isFiniteType (p := P) (hI.mp i).2.1
+    have key : ∀ {Y Y' : D} (_ : Y = Y') (s : (((pushforward φ).obj M).over Y).GeneratingSections)
+        (e : (((pushforward φ).obj M).over Y).GeneratingSections =
+          (((pushforward φ).obj M).over Y').GeneratingSections),
+        s.IsFiniteType → (cast e s).IsFiniteType := by
+      rintro Y _ rfl s e hs
+      rwa [cast_eq]
+    rw [LocalGeneratorsData.pushforward_generators]
+    exact key (congrFun (LocalGeneratorsData.pushforward_X G φ η h P) i).symm _ _
+      ⟨inferInstanceAs (Finite (P.generators (hI.mp i).2.1).I)⟩
 
 /-- **Being of finite type survives a change of site.** Pushing forward along a continuous and
 cocontinuous `G` preserves finite type, given an identification `η` of the pushed-forward unit
@@ -238,28 +213,6 @@ lemma isFiniteType_pushforward (η : (pushforward φ).obj (unit R) ≅ unit S)
   obtain ⟨P, _⟩ := IsFiniteType.exists_localGeneratorsData M
   exact ⟨(P.pushforward G φ η h).shrink, inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency false in
-/-- **The sharp form of `SheafOfModules.isFiniteType_pushforward`**, and the one every consumer
-here uses. When `G` is itself a left adjoint and `φ` is an isomorphism, the colimit-preservation
-hypothesis of that lemma is not an assumption but a consequence: the sliced comparison map is
-again an isomorphism, so pushforward along it is a left adjoint and preserves every colimit. -/
-lemma isFiniteType_pushforward_of_isLeftAdjoint (η : (pushforward φ).obj (unit R) ≅ unit S)
-    [G.IsLeftAdjoint] [IsIso φ]
-    [∀ X, Functor.IsContinuous (Over.post (X := X) G) (K.over _) (J.over _)]
-    [HasPullbacks C] [HasPullbacks D]
-    {M : SheafOfModules.{u} R} [M.IsFiniteType] :
-    IsFiniteType ((pushforward φ).obj M) := by
-  apply +allowSynthFailures isFiniteType_pushforward G φ η _
-  intro X Y f
-  let G' := Over.post (X := X) G ⋙ Over.map f
-  have : G'.IsContinuous (K.over X) (J.over Y) := Functor.isContinuous_comp _ _ _ (J.over _) _
-  have : G'.IsCocontinuous (K.over X) (J.over Y) := isCocontinuous_comp _ _ _ (J.over _)
-  let a : S.over X ⟶
-      (G'.sheafPushforwardContinuous RingCat.{u} (K.over X) (J.over Y)).obj (R.over Y) :=
-    ((Over.forget X).sheafPushforwardContinuous RingCat.{u} (K.over X) K).map φ
-  have : (pushforward.{u} a).IsLeftAdjoint := isLeftAdjoint_pushforward_of_isIso a
-  infer_instance
-
 end map
 
 section bind
@@ -269,46 +222,21 @@ variable [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ X Y, HasSheafify ((J.over X).over Y) AddCommGrpCat.{u}]
   [∀ X Y, ((J.over X).over Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- Given a cover `X` and local generators data for `M` restricted to each `X i`, we may
-glue them into local generators data for `M` itself. This is the analogue for local
-generators data of `SheafOfModules.QuasicoherentData.bind`. -/
-noncomputable def LocalGeneratorsData.bind {R : Sheaf J RingCat.{u}}
-    (M : SheafOfModules.{u} R) {I : Type u}
-    (X : I → C) (hX : J.CoversTop X) (D : Π i, LocalGeneratorsData (M.over (X i))) :
-    M.LocalGeneratorsData where
-  I := (i : I) × (D i).I
-  X ij := ((D ij.1).X ij.2).left
-  coversTop := hX.over (fun i ↦ (D i).coversTop)
-  generators i :=
-    letI e := pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv ((D i.1).X i.2))
-      (S := (R.over _).over _) (R := R.over _) (𝟙 _) (𝟙 _)
-      (by ext : 2; exact R.1.map_id _) (by ext : 2; exact R.1.map_id _)
-    (((D i.1).generators i.2).map e.inverse (.refl _)).ofEpi
-      (e.fullyFaithfulFunctor.preimageIso
-      (by exact e.counitIso.app ((M.over (X i.1)).over ((D i.1).X i.2)))).hom
-
-instance {R : Sheaf J RingCat.{u}} (M : SheafOfModules.{u} R) {I : Type u}
-    (X : I → C) (hX : J.CoversTop X) (D : Π i, LocalGeneratorsData (M.over (X i)))
-    [∀ i, (D i).IsFiniteType] : (LocalGeneratorsData.bind M X hX D).IsFiniteType where
-  isFiniteType i :=
-    haveI := LocalGeneratorsData.IsFiniteType.isFiniteType (p := D i.1) i.2
-    ⟨inferInstanceAs (Finite ((D i.1).generators i.2).I)⟩
-
 /-- Being of finite type is local: if `M` restricts to a sheaf of finite type on
 a cover of the terminal object, then `M` is of finite type. -/
-lemma IsFiniteType.of_coversTop {R : Sheaf J RingCat.{u}}
+lemma IsFiniteType.oka_of_coversTop {R : Sheaf J RingCat.{u}}
     (M : SheafOfModules.{u} R) {I : Type u}
     (X : I → C) (hX : J.CoversTop X) [∀ i, IsFiniteType (M.over (X i))] :
     M.IsFiniteType := by
   have h (i : I) := IsFiniteType.exists_localGeneratorsData (M.over (X i))
   choose D hD using h
   haveI := hD
-  exact ⟨(LocalGeneratorsData.bind M X hX D).shrink, inferInstance⟩
+  exact ⟨(LocalGeneratorsData.bind X hX D).shrink, inferInstance⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **Restriction to a slice preserves finite type**, which is the direction opposite to
-`SheafOfModules.IsFiniteType.of_coversTop`: that one glues finiteness over a covering family into
-finiteness on the whole site, this one restricts finiteness to a single slice. It is
+`SheafOfModules.IsFiniteType.oka_of_coversTop`: that one glues finiteness over a covering family
+into finiteness on the whole site, this one restricts finiteness to a single slice. It is
 `SheafOfModules.isFiniteType_pushforward_of_isLeftAdjoint` at `Over.forget X`, where the
 comparison map is the identity. -/
 lemma IsFiniteType.over
@@ -316,7 +244,7 @@ lemma IsFiniteType.over
     [M.IsFiniteType] : IsFiniteType (M.over X) :=
   isFiniteType_pushforward_of_isLeftAdjoint _ _ (Iso.refl _)
 
-/-- Variant of `SheafOfModules.IsFiniteType.of_coversTop` taking the finiteness of the
+/-- Variant of `SheafOfModules.IsFiniteType.oka_of_coversTop` taking the finiteness of the
 restrictions as an explicit hypothesis. -/
 lemma IsFiniteType.of_coversTop_of_forall {R : Sheaf J RingCat.{u}}
     (M : SheafOfModules.{u} R) {I : Type u}
@@ -324,7 +252,7 @@ lemma IsFiniteType.of_coversTop_of_forall {R : Sheaf J RingCat.{u}}
     (h : ∀ i, IsFiniteType (R := R.over (X i)) (M.over (X i))) :
     M.IsFiniteType :=
   haveI := h
-  .of_coversTop M X hX
+  .oka_of_coversTop M X hX
 
 end bind
 
@@ -345,21 +273,6 @@ noncomputable def freeGeneratingSections (I : Type u) :
 instance (I : Type u) [Finite I] : (freeGeneratingSections (R := R) I).IsFiniteType :=
   ⟨inferInstanceAs (Finite I)⟩
 
-/-- Generating sections of two sheaves of modules induce generating sections of their
-binary biproduct. -/
-noncomputable def GeneratingSections.biprod {A B : SheafOfModules.{u} R}
-    (σA : A.GeneratingSections) (σB : B.GeneratingSections) :
-    (A ⊞ B).GeneratingSections where
-  I := σA.I ⊕ σB.I
-  s := (A ⊞ B).freeHomEquiv
-    ((freeSumIso σA.I σB.I).inv ≫ coprod.map σA.π σB.π ≫ (biprod.isoCoprod A B).inv)
-  epi := by
-    rw [Equiv.symm_apply_apply]
-    infer_instance
-
-instance {A B : SheafOfModules.{u} R} (σA : A.GeneratingSections) (σB : B.GeneratingSections)
-    [σA.IsFiniteType] [σB.IsFiniteType] : (σA.biprod σB).IsFiniteType :=
-  ⟨inferInstanceAs (Finite (σA.I ⊕ σB.I))⟩
 
 end biprod
 
@@ -468,40 +381,6 @@ section restrict
 variable [HasPullbacks C] [∀ (X : C), HasSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ (X : C), (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- **Generating sections restrict along a morphism of the site.**
-
-If `M` is generated over `Y` by a family of sections, it is generated over any `X` lying over
-`Y` by their restrictions. This is the operation an argument that refines a covering needs:
-`SheafOfModules.IsFiniteType` hands out generators over the members of *some* covering, and a
-caller which wants them over a covering of its own choosing has to move them.
-
-The two functors that do it are Mathlib's. `SheafOfModules.overMap` is the pushforward along
-`CategoryTheory.Over.map f`, a left adjoint when `C` has pullbacks and therefore colimit
-preserving, so `SheafOfModules.GeneratingSections.map` applies to it; and
-`SheafOfModules.overFunctorMap` says that restricting to `Over Y` and then extending to `Over X`
-is restricting to `Over X`, so `SheafOfModules.GeneratingSections.ofEpi` along its component
-lands where it should. Nothing here is specific to a topological site.
-
-**`HasPullbacks C` is the load-bearing hypothesis**: without it `SheafOfModules.overMap` is not
-known to be a left adjoint, so it is not known to preserve colimits and
-`SheafOfModules.GeneratingSections.map` does not apply.
-
-It is **not** the only hypothesis beyond the ones `SheafOfModules.IsFiniteType` carries.
-That class asks for `HasWeakSheafify` on the slice sites and this needs the stronger
-`HasSheafify`; re-declaring the definition under `IsFiniteType`'s hypotheses plus
-`HasPullbacks C` fails with `failed to synthesize HasSheafify (J.over X) AddCommGrpCat`. -/
-noncomputable def GeneratingSections.restrict {M : SheafOfModules.{u} R} {X Y : C} (f : X ⟶ Y)
-    (σ : (M.over Y).GeneratingSections) : (M.over X).GeneratingSections :=
-  (σ.map (overMap R f) (overMapUnitIso f).symm).ofEpi (((overFunctorMap R f).app M).hom)
-
-/-- **Restriction preserves finiteness of a family of generating sections**, because neither
-`SheafOfModules.GeneratingSections.map` nor `SheafOfModules.GeneratingSections.ofEpi` changes the
-index type. `unfold` is needed: `SheafOfModules.GeneratingSections.restrict` is an ordinary
-definition, so instance search does not see the two constructions it is built from. -/
-instance GeneratingSections.isFiniteType_restrict {M : SheafOfModules.{u} R} {X Y : C} (f : X ⟶ Y)
-    (σ : (M.over Y).GeneratingSections) [σ.IsFiniteType] : (σ.restrict f).IsFiniteType := by
-  unfold GeneratingSections.restrict
-  infer_instance
 
 end restrict
 

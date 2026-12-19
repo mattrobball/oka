@@ -3,18 +3,21 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Oka.Algebra.MvPolynomial.Taylor
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Oka.Algebra.MvPolynomial.Taylor
 
 /-!
 # The linear Taylor coefficients of a multivariate polynomial are its partial derivatives
 
 Material for `Mathlib/Algebra/MvPolynomial/PDeriv.lean`; see `README.md` on the mirror tree.
 
-`Oka/Algebra/MvPolynomial/Taylor.lean` shifts the variables — `MvPolynomial.taylorAlgHom z` is
+`Oka/Algebra/MvPolynomial/Taylor.lean` shifts the variables — `MvPolynomial.taylor z` is
 `p ↦ p(x + z)` — and its module docstring says the coefficients of the image are the Taylor
 coefficients of `p` at `z`. It states that for the constant term
-(`MvPolynomial.constantCoeff_taylorAlgHom`) and cannot state it for any other, because a Taylor
+(`MvPolynomial.constantCoeff_taylor`) and cannot state it for any other, because a Taylor
 coefficient beyond the constant one is a derivative and `MvPolynomial.pderiv` is not in that
 file's import closure. This file is the degree-one case, and it is a separate file for exactly
 that reason: `Mathlib.Algebra.MvPolynomial.PDeriv` costs **118 Mathlib modules** against
@@ -38,6 +41,8 @@ is used, by `LocalOkaRing.coeff_single_one_ofMvPolynomial` in `Oka/Polynomial/Ge
 is the only one that needs no hypothesis on `R` at all.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace MvPolynomial
@@ -50,7 +55,7 @@ variable {σ R : Type*} [CommSemiring R]
 Both sides are additive in `p` and agree on constants, so the content is the multiplication step,
 and there `MvPolynomial.coeff_mul_X'` splits on whether the variable being multiplied in is `i`:
 if it is, the surviving coefficient is the constant term of `p(x + z)`, which is
-`MvPolynomial.constantCoeff_taylorAlgHom`, and it matches the term
+`MvPolynomial.constantCoeff_taylor`, and it matches the term
 `MvPolynomial.pderiv_X_self` contributes on the other side; if it is not, both extra terms
 vanish. The induction is `MvPolynomial.induction_on`, so no monomial expansion appears.
 
@@ -58,19 +63,19 @@ vanish. The induction is `MvPolynomial.induction_on`, so no monomial expansion a
 `classical`; the statement needs no `DecidableEq σ` and the `unusedDecidableInType` linter is
 what says so. -/
 theorem coeff_single_one_taylorAlgHom (z : σ → R) (i : σ) (p : MvPolynomial σ R) :
-    coeff (Finsupp.single i 1) (taylorAlgHom z p) = eval z (pderiv i p) := by
+    (taylor z p).coeff (Finsupp.single i 1) = eval z (pderiv i p) := by
   classical
   induction p using MvPolynomial.induction_on with
   | C a =>
-      simp only [taylorAlgHom_C, coeff_C, pderiv_C, map_zero]
+      simp only [taylor_C, coeff_C, pderiv_C, map_zero]
       exact if_neg fun h ↦ by simpa using h.symm
   | add p q hp hq => simp [hp, hq]
   | mul_X p j hp =>
-      rw [map_mul, taylorAlgHom_X, mul_add, coeff_add, coeff_mul_X', mul_comm _ (C (z j)),
+      rw [map_mul, taylor_X, mul_add, MvPolynomial.coeff_add, coeff_mul_X', mul_comm _ (C (z j)),
         coeff_C_mul, hp, pderiv_mul, map_add, eval_mul, eval_mul, eval_X]
       by_cases h : j = i
       · subst h
-        rw [if_pos (by simp), tsub_self, ← constantCoeff_eq, constantCoeff_taylorAlgHom,
+        rw [if_pos (by simp), tsub_self, ← constantCoeff_eq, constantCoeff_taylor,
           pderiv_X_self, map_one]
         ring
       · rw [if_neg (by simpa using h), pderiv_X_of_ne h, map_zero]

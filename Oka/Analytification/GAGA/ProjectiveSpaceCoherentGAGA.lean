@@ -3,10 +3,16 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.DescendingInduction
-import Oka.Analytification.GAGA.ProjectiveSpaceTwistGAGA
-import Oka.Analytification.GAGA.ProjectiveSpaceVanishing
-import Oka.AlgebraicGeometry.ProjectiveSpace.TheoremA
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.DescendingInduction
+public import Oka.Analytification.GAGA.ProjectiveSpaceTwistGAGA
+public import Oka.Analytification.GAGA.ProjectiveSpaceVanishing
+public import Oka.AlgebraicGeometry.ProjectiveSpace.TheoremA
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # GAGA for coherent sheaves on `ℙⁿ`
@@ -20,6 +26,8 @@ for the class of coherent sheaves and `N = n`:
 * by Theorem A, `F` is a quotient `0 → K → ⊕_I O(-m) → F → 0` with `K` coherent, and the
   comparison map is bijective on `⊕_I O(-m)` by GAGA for `O(-m)` and additivity.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry
 

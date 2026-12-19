@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.HolomorphicMapOpen
-import Oka.Geometry.RingedSpace.PresheafedSpace.Gluing
+module
+
+public import Oka.AnalyticSpace.HolomorphicMapOpen
+public import Oka.Geometry.RingedSpace.PresheafedSpace.Gluing
 
 /-!
 # `Hom(Z, ℂ^m) ≃ Γ(Z, 𝒪_Z)^m` for every complex analytic space
@@ -154,6 +156,8 @@ to see why the `≤` route is the cheap one.
   same pair for the `m = 1` bijection: **both round trips**, which is what makes the choice term
   in each inverse harmless to a consumer.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

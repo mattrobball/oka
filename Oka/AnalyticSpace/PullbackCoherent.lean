@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.SheafAnalytificationCoherent
-import Oka.AnalyticSpace.OpenSubspace
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentLocalPresentation
+module
+
+public import Oka.Analytification.GAGA.SheafAnalytificationCoherent
+public import Oka.AnalyticSpace.OpenSubspace
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentLocalPresentation
 
 /-!
 # Pullbacks of coherent sheaves to complex analytic spaces are coherent
@@ -21,6 +23,8 @@ which is coherent on the analytic space `Z|_W` by Oka's theorem
 (`ComplexAnalytic.isCoherent_pullbackModules_of_isColimit`). Coherence is local
 (`AlgebraicGeometry.LocallyRingedSpace.isCoherent_of_isCoherent_restrictModules`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace AlgebraicGeometry
 

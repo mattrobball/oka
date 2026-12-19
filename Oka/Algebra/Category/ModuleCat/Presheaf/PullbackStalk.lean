@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
-import Oka.Algebra.Category.ModuleCat.Presheaf.Skyscraper
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
+public import Oka.Algebra.Category.ModuleCat.Presheaf.Skyscraper
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The stalk of a pullback of presheaves of modules is the base change of the stalk
@@ -76,6 +82,8 @@ that is a separate theorem.
 * **Exactness.** See above: this file consumes no flatness because the statement needs none.
 -/
 
+@[expose] public section
+
 open CategoryTheory TopologicalSpace Opposite Limits
 
 universe u
@@ -100,7 +108,6 @@ lemma ringStalkMap_germ (V : Opens Y) (hx : f x ∈ V) (s : S.obj (op V)) :
       ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} (f x)).map φ (S.germ V (f x) hx s)) = _
   rw [TopCat.Presheaf.stalkFunctor_map_germ_apply (C := CommRingCat.{u}) V (f x) hx φ s]
   erw [TopCat.Presheaf.stalkPushforward_germ_apply]
-  rfl
 
 /-- The morphism of presheaves of rings, at the `RingCat` spelling `pushforward` consumes. -/
 abbrev forgetRingHom :

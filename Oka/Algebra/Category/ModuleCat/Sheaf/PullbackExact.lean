@@ -3,11 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.Descent
-import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
-import Mathlib.CategoryTheory.Adjunction.Additive
-import Oka.Algebra.Category.ModuleCat.Sheaf.PullbackStalk
-import Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Descent
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Oka.Algebra.Category.ModuleCat.Sheaf.PullbackStalk
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
 
 /-!
 # Pullback of sheaves of modules along a stalkwise flat morphism is left exact
@@ -114,6 +117,8 @@ exactly one place and it is the expected one.
   all sheaves of modules.
 -/
 
+@[expose] public section
+
 open CategoryTheory Limits TopologicalSpace Opposite ZeroObject
 
 universe u
@@ -168,6 +173,7 @@ variable {X Y : TopCat.{u}} {f : X ⟶ Y} {S : Y.Presheaf CommRingCat.{u}}
   {hR : TopCat.Presheaf.IsSheaf (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
   (φ : S ⟶ (Opens.map f).op ⋙ R)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **If every stalk map is flat, the pullback of sheaves of modules preserves
 monomorphisms.** -/
 theorem preservesMonomorphisms_pullback
@@ -187,6 +193,7 @@ theorem preservesMonomorphisms_pullback
       (pullbackStalkIso (hS := hS) (hR := hR) φ x).symm
     exact h2.preserves g
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **If every stalk map is flat, the pullback of sheaves of modules is left exact.** -/
 theorem preservesFiniteLimits_pullback
     (hflat : ∀ x : X, ((PresheafOfModules.ringStalkMap f φ x).hom).Flat) :

@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.Cousin
+module
+
+public import Oka.Analytification.GAGA.Cousin
 
 /-!
 # The Cauchy integral formula on a frame
@@ -26,6 +28,8 @@ remaining points follow by continuity.
 - `Complex.frame_cauchy`: the Cauchy integral formula on a frame.
 -/
 
+@[expose] public section
+
 open Set MeasureTheory
 open scoped Interval Real Topology
 
@@ -35,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 /-- A side integral is holomorphic off its side, if the boundary of the rectangle lies in `V`. -/
 theorem RectSide.differentiableOn_cauchy_of_boundary {a b : ℂ} (hre : a.re ≤ b.re)
-    (him : a.im ≤ b.im) {V : Set ℂ} (hbd : rectBoundary a b ⊆ V) {P : Set E} (hP : IsOpen P)
+    (him : a.im ≤ b.im) {V : Set ℂ} (hbd : rectBoundarySet a b ⊆ V) {P : Set E} (hP : IsOpen P)
     {F : ℂ × E → ℂ} (hF : DifferentiableOn ℂ F (V ×ˢ P)) (s : RectSide) :
     DifferentiableOn ℂ (RectSide.cauchy F a b s) ((RectSide.set a b s)ᶜ ×ˢ P) := by
   cases s
@@ -223,12 +227,12 @@ theorem frame_cauchy (hρ : 0 < ρ) (hX₀ : X₀ < -ρ) (hX₁ : ρ < X₁) (hY
     ∑ s, RectSide.cauchy F ⟨X₀, Y₀⟩ ⟨X₁, Y₁⟩ s (z, w) -
       ∑ s, RectSide.cauchy F ⟨-ρ, -ρ⟩ ⟨ρ, ρ⟩ s (z, w) = F (z, w) := by
   set O := openFrame X₀ X₁ Y₀ Y₁ ρ
-  have hbdO : rectBoundary ⟨X₀, Y₀⟩ ⟨X₁, Y₁⟩ ⊆ V := fun u hu ↦ hV ⟨hu.1, fun h ↦ hu.2
+  have hbdO : rectBoundarySet ⟨X₀, Y₀⟩ ⟨X₁, Y₁⟩ ⊆ V := fun u hu ↦ hV ⟨hu.1, fun h ↦ hu.2
     ⟨⟨by simp; linarith [h.1.1], by simp; linarith [h.1.2]⟩,
       ⟨by simp; linarith [h.2.1], by simp; linarith [h.2.2]⟩⟩⟩
-  have hbdI : rectBoundary ⟨-ρ, -ρ⟩ ⟨ρ, ρ⟩ ⊆ V := fun u hu ↦ hV ⟨⟨⟨by linarith [hu.1.1.1],
+  have hbdI : rectBoundarySet ⟨-ρ, -ρ⟩ ⟨ρ, ρ⟩ ⊆ V := fun u hu ↦ hV ⟨⟨⟨by linarith [hu.1.1.1],
     by linarith [hu.1.1.2]⟩, ⟨by linarith [hu.1.2.1], by linarith [hu.1.2.2]⟩⟩, hu.2⟩
-  have hcontSum : ∀ a b : ℂ, a.re ≤ b.re → a.im ≤ b.im → rectBoundary a b ⊆ V →
+  have hcontSum : ∀ a b : ℂ, a.re ≤ b.re → a.im ≤ b.im → rectBoundarySet a b ⊆ V →
       (∀ s, Disjoint O (RectSide.set a b s)) →
       ContinuousOn (fun u ↦ ∑ s, RectSide.cauchy F a b s (u, w)) O := by
     intro a b h1 h2 h3 h4

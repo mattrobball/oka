@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
 module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Basic
 public import Oka.Algebra.Category.ModuleCat.Sheaf.Free
 
@@ -61,7 +63,7 @@ lemma epi_kernelLift {L : Type u} (φ : P ⟶ Q) (ψ : free L ⟶ P) (hzero : ψ
     (hsurj : ∀ (Z : Cᵒᵖ) (b : P.val.obj Z), φ.val.app Z b = 0 →
       ∃ c, ψ.val.app Z c = b) :
     Epi (kernel.lift φ ψ hzero) := by
-  refine (forget R).epi_of_epi_map (PresheafOfModules.epi_of_surjective (fun Z n ↦ ?_))
+  refine (forget R).epi_of_epi_map (PresheafOfModules.epi_of_surjective (fun {Z} n ↦ ?_))
   obtain ⟨c, hc⟩ := hsurj Z _ (val_app_apply_eq_zero_of_mem_kernel φ Z n)
   refine ⟨c, kernel_ι_val_app_injective φ Z ?_⟩
   have h : (kernel.lift φ ψ hzero ≫ kernel.ι φ).val.app Z c = ψ.val.app Z c := by

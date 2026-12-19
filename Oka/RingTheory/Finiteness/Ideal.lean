@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Finiteness.Ideal
+module
+
+public import Mathlib.RingTheory.Finiteness.Ideal
 
 /-!
 # Finite generation of an ideal transported along a ring isomorphism
@@ -32,6 +34,8 @@ below is the forward lemma applied to `e.symm`.
 - `Ideal.FG.of_map_ringEquiv`: finite generation of an ideal can be checked after transporting it
   along a ring isomorphism.
 -/
+
+@[expose] public section
 
 /-- Finite generation of an ideal can be checked after transporting it along a ring
 isomorphism. -/

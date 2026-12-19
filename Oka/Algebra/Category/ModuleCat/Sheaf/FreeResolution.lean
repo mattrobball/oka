@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
-import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 /-!
 # Finite free resolutions of sheaves of modules
@@ -23,6 +25,8 @@ inductively: either `M` is isomorphic to a finite free sheaf, or there is a shor
   finite free sheaves preserves finite free resolutions of length `≤ n`;
   `SheafOfModules.HasFreeResolutionLE.of_shortExact_map` is its inductive step.
 -/
+
+@[expose] public section
 
 universe u v₁ v₂ u₁ u₂
 

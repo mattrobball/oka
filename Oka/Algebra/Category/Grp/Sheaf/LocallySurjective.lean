@@ -81,7 +81,7 @@ not estimated.
 ## Main results
 
 - `CategoryTheory.Sheaf.isLocallySurjective_iff_epi_addCommGrp`
-- `CategoryTheory.Sheaf.isLocallySurjective_of_epi_addCommGrp`
+- `CategoryTheory.Sheaf.okaIsLocallySurjective_of_epi_addCommGrp`
 -/
 
 @[expose] public section
@@ -102,7 +102,7 @@ lemma isLocallySurjective_iff_epi_addCommGrp (f : F ⟶ G) :
 
 /-- An epimorphism of sheaves of abelian groups is locally surjective: every section of the
 target is, on a covering sieve, in the image. -/
-lemma isLocallySurjective_of_epi_addCommGrp (f : F ⟶ G) [Epi f] : IsLocallySurjective f :=
+lemma okaIsLocallySurjective_of_epi_addCommGrp (f : F ⟶ G) [Epi f] : IsLocallySurjective f :=
   (isLocallySurjective_iff_epi_addCommGrp f).2 ‹_›
 
 end CategoryTheory.Sheaf

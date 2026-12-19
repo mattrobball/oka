@@ -3,15 +3,20 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
 module
 
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 public import Mathlib.RingTheory.Localization.Finiteness
 public import Mathlib.RingTheory.LocalProperties.FinitePresentation
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Oka.AlgebraicGeometry.Modules.Sheaf
 public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Presentation
 public import Oka.Algebra.Category.ModuleCat.Sheaf.Generators
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # A module on an affine scheme and its global sections
@@ -124,7 +129,7 @@ be written, and they are in `Oka/AlgebraicGeometry/Modules/Sheaf.lean`.
 `AlgebraicGeometry.Scheme.Modules.module_finite_moduleSpecΓFunctor_obj_of_isFiniteType`: **the
 global sections of a quasicoherent sheaf of finite type on `Spec R` are a finite `R`-module.** The
 three steps are assembled by `Module.Finite.of_localizationSpan_finite'`, with
-`AlgebraicGeometry.Scheme.Modules.isScalarTower_sections` supplying the compatibility between the
+`Oka.AlgebraicGeometry.Scheme.Modules.isScalarTower_sections` supplying the compatibility between the
 `R`-action and the `Γ(Spec R, D(g))`-action on `Γ(M, D(g))` that it asks for.
 
 Coherence is used nowhere on this line, so every statement is at `SheafOfModules.IsQuasicoherent`
@@ -147,7 +152,7 @@ one that matters:
   precisely because `I` is not finitely generated. That is mathematics and is not formalised here;
   it is recorded, as `Oka/AnalyticSpace/Finite.lean` records `Spec k ⟶ Spec K`, because it is the
   reason the hypothesis below is what it is.
-* **It is not the same argument.** `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ` takes a
+* **It is not the same argument.** `AlgebraicGeometry.Scheme.Modules.finitePresentation_moduleSpecΓ_of_presentation` takes a
   *global* `SheafOfModules.Presentation` that is finite on both sides, and the proof is not a
   re-run of the finite-type one: it never takes a kernel in the sheaf category and never uses
   right-exactness of `Γ`. Mathlib's `AlgebraicGeometry.isIso_fromTildeΓ_of_presentation` already
@@ -171,16 +176,16 @@ assembled the same way, out of the same three pieces with `Module.Finite` replac
   along by `SheafOfModules.Presentation.restrict`;
 * `AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_basicOpen` is the change of site,
   through `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ_of_isAffine` and
-  `AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen`;
+  `Oka.AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen`;
 * `Module.FinitePresentation.of_localizationSpan'` assembles them, at the same choice of localised
   ring — `Γ(Spec R, D(g))` — and the same `IsLocalizedModule` instance as the finite-type
   argument.
 
 **It strictly generalises the global statement**, and not only informally:
 `SheafOfModules.Presentation.isFinitePresentation` turns a finite global presentation into the
-class, so `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ` is its specialisation. The
+class, so `AlgebraicGeometry.Scheme.Modules.finitePresentation_moduleSpecΓ_of_presentation` is its specialisation. The
 global one is kept because the local one is proved *through* it — the affine step of the change of
-site is `finitePresentation_Γ` at a restricted presentation — and because it is the form a caller
+site is `finitePresentation_moduleSpecΓ_of_presentation` at a restricted presentation — and because it is the form a caller
 holding a presentation wants.
 
 **Two things this cost that the finite-type argument did not.** Neither was in Mathlib and both
@@ -196,8 +201,8 @@ would go upstream and both say so.
 on `Spec R` with `Module.FinitePresentation R (Γ M)` has a finite global
 `SheafOfModules.Presentation`. So for quasicoherent sheaves on a `Spec` the two conditions on this
 line — a finite global presentation, and finite presentation of the module of global sections —
-are the same condition, and the coherent corollary
-`AlgebraicGeometry.Scheme.Modules.exists_isFinite_presentation_of_isCoherent` is the whole affine
+are the same condition, and the coherent corollary of
+`AlgebraicGeometry.Scheme.Modules.exists_isFinite_presentation_of_isAffine` is the whole affine
 half of the dictionary in one statement.
 
 **Quasicoherence is not removable and is not a technical hypothesis.** It is what makes
@@ -227,19 +232,19 @@ The section docstring on `### Back up` says what the proof is; the short version
   `AlgebraicGeometry.Scheme.Modules.module_finite_sections_basicOpen`: the change of site
 - `AlgebraicGeometry.Scheme.Modules.module_finite_moduleSpecΓFunctor_obj_of_isFiniteType`: the
   affine-locality argument, assembled
-- `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ`: **a sheaf on `Spec R` with a finite
+- `AlgebraicGeometry.Scheme.Modules.finitePresentation_moduleSpecΓ_of_presentation`: **a sheaf on `Spec R` with a finite
   global presentation has finitely presented global sections**, and the correction that finite
   type is not enough for it
 - `AlgebraicGeometry.Scheme.Modules.exists_finset_basicOpen_presentation`
 - `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ_of_isAffine`,
-  `AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen` and
+  `Oka.AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen` and
   `AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_basicOpen`: the change of site,
   again
 - `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ_of_isFinitePresentation`: **the global
   sections of a sheaf of finite presentation on `Spec R` are a finitely presented `R`-module**
 - `AlgebraicGeometry.Scheme.Modules.exists_isFinite_presentation`: **the converse**, for a
   quasicoherent sheaf, and with it
-  `AlgebraicGeometry.Scheme.Modules.exists_isFinite_presentation_of_isCoherent`: **a coherent
+  `AlgebraicGeometry.Scheme.Modules.exists_isFinite_presentation_of_isAffine`: **a coherent
   sheaf on `Spec R` has a finite global presentation**
 -/
 
@@ -308,7 +313,7 @@ theorem exists_finset_basicOpen_generatingSections [M.IsFiniteType] :
   refine ⟨s, (Ideal.eq_top_iff_one _).2 hs1, fun g hg ↦ ?_⟩
   obtain ⟨⟨g', i, hi⟩, rfl⟩ := hsub hg
   haveI := hσ.isFiniteType i
-  exact ⟨SheafOfModules.GeneratingSections.restrict.{u} (homOfLE hi) (σ.generators i),
+  exact ⟨SheafOfModules.GeneratingSections.restrict.{u} (σ.generators i) (homOfLE hi),
     inferInstance⟩
 
 /-- **Restriction of a section of `M` from the whole of `Spec R` to a distinguished open.**
@@ -549,7 +554,7 @@ theorem module_finite_sections_of_isAffineOpen {X : Scheme.{u}} (N : X.Modules)
 
 It is an instance because `Module.Finite.of_localizationSpan_finite'` asks for one at every member
 of the spanning family. -/
-instance isScalarTower_sections (N : (Spec R).Modules) (U : (Spec R).Opens) :
+instance _root_.Oka.AlgebraicGeometry.Scheme.Modules.isScalarTower_sections (N : (Spec R).Modules) (U : (Spec R).Opens) :
     IsScalarTower R Γ(Spec R, U) Γ(N, U) := by
   constructor
   intro a b x
@@ -682,41 +687,6 @@ noncomputable def isoTildeCokernel (P : M.Presentation) :
       simp)) ≪≫
     IsColimit.coconePointUniqueUpToIso (colimit.isColimit _) P.isColimit
 
-set_option backward.isDefEq.respectTransparency false in
-/-- **The global sections of a sheaf on `Spec R` with a finite global presentation are a finitely
-presented `R`-module.**
-
-`M` is the tilde of `cokernel (presentationRelMap M P)`
-(`AlgebraicGeometry.Scheme.Modules.isoTildeCokernel`), the counit `tilde.toTildeΓNatIso` identifies
-the global sections of a tilde with the module it came from, and that cokernel is finitely
-presented because both index types are finite
-(`AlgebraicGeometry.Scheme.Modules.finitePresentation_cokernel`).
-
-**A finite global presentation is strictly more than quasicoherent-of-finite-type, and the
-strengthening is necessary rather than convenient**: see the module docstring for the
-counterexample. It is *weaker* than `SheafOfModules.IsCoherent`, and the contrast is between the
-hypotheses. **The clause here used to say that `SheafOfModules.IsCoherent` was uninstantiated in
-this repository** — false on a `Spec` since `AlgebraicGeometry.isCoherentStructureSheaf_spec`; it is
-retired rather than renumbered, because what it was for was the contrast and the contrast is what
-changed.
-
-The `Module.FinitePresentation` instance is named at the `𝟭 (ModuleCat R)` spelling before the
-final transport, because that is the spelling `tilde.toTildeΓNatIso.app` presents and search does
-not see through the identity functor there. -/
-theorem finitePresentation_Γ (P : M.Presentation) [P.IsFinite] :
-    Module.FinitePresentation R (moduleSpecΓFunctor.obj M : Type u) := by
-  haveI : Finite P.generators.I := SheafOfModules.GeneratingSections.IsFiniteType.finite
-  haveI : Finite P.relations.I := SheafOfModules.GeneratingSections.IsFiniteType.finite
-  haveI : Module.FinitePresentation R (cokernel (presentationRelMap M P) : ModuleCat.{u} R) :=
-    finitePresentation_cokernel _
-  haveI : Module.FinitePresentation R
-      ((𝟭 (ModuleCat.{u} R)).obj (cokernel (presentationRelMap M P)) : Type u) :=
-    inferInstanceAs
-      (Module.FinitePresentation R (cokernel (presentationRelMap M P) : ModuleCat.{u} R))
-  exact Module.FinitePresentation.of_equiv
-    ((tilde.toTildeΓNatIso (R := R)).app (cokernel (presentationRelMap M P)) ≪≫
-      moduleSpecΓFunctor.mapIso (isoTildeCokernel M P)).toLinearEquiv
-
 /-! ### The local statement
 
 Everything above about finite presentation is at a **global** `SheafOfModules.Presentation`.
@@ -752,7 +722,7 @@ again a change of the ring acting on a fixed carrier. Read that docstring for wh
 The final `▸` is along an equality of opens and is harmless for the reason the finite-type
 version's is: `Module.FinitePresentation` is a `Prop`, so the transport moves a proof and no data
 and no term downstream can meet a stuck `Eq.mpr`. The same holds for the one in
-`AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen` below.
+`Oka.AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen` below.
 
 **It needs no `set_option`, and the finite-type version does.** `module_finite_Γ_of_isAffine` and
 `module_finite_sections_of_isAffineOpen` both carry
@@ -765,7 +735,7 @@ theorem finitePresentation_Γ_of_isAffine {V : Scheme.{u}} [IsAffine V] (N : V.M
   have : PreservesColimitsOfSize.{u, u} (restrictFunctor V.isoSpec.inv) := inferInstance
   haveI hΓ : Module.FinitePresentation Γ(V, ⊤)
       (moduleSpecΓFunctor.obj (N.restrict V.isoSpec.inv) : Type u) :=
-    finitePresentation_Γ _ (presentationRestrict V.isoSpec.inv P)
+    finitePresentation_moduleSpecΓ_of_presentation _ (presentationRestrict V.isoSpec.inv P)
   letI : Module Γ(V, ⊤) Γ(N.restrict V.isoSpec.inv, ⊤) :=
     inferInstanceAs (Module Γ(V, ⊤) (moduleSpecΓFunctor.obj (N.restrict V.isoSpec.inv) : Type u))
   haveI : Module.FinitePresentation Γ(V, ⊤) Γ(N.restrict V.isoSpec.inv, ⊤) := hΓ
@@ -784,7 +754,7 @@ replacements, and the crossing from the slice site `Over U` to the open subschem
 `AlgebraicGeometry.Scheme.Modules.presentationOverRestrict` in place of
 `AlgebraicGeometry.Scheme.Modules.generatingSectionsRestrict`. This is the form the argument
 consumes, because `SheafOfModules.IsFinitePresentation` hands out presentations of `N.over U`. -/
-theorem finitePresentation_sections_of_isAffineOpen {X : Scheme.{u}} (N : X.Modules)
+theorem _root_.Oka.AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen {X : Scheme.{u}} (N : X.Modules)
     {U : X.Opens} (hU : IsAffineOpen U) (P : (N.over U).Presentation) [P.IsFinite] :
     Module.FinitePresentation Γ(X, U) Γ(N, U) := by
   haveI : IsAffine (U : Scheme.{u}) := hU
@@ -802,7 +772,7 @@ theorem finitePresentation_sections_basicOpen (N : (Spec R).Modules) (g : R)
     (P : (N.over (PrimeSpectrum.basicOpen g)).Presentation) [P.IsFinite] :
     Module.FinitePresentation Γ(Spec R, PrimeSpectrum.basicOpen g)
       Γ(N, PrimeSpectrum.basicOpen g) :=
-  finitePresentation_sections_of_isAffineOpen N (IsAffineOpen.Spec_basicOpen g) P
+  Oka.AlgebraicGeometry.Scheme.Modules.finitePresentation_sections_of_isAffineOpen N (IsAffineOpen.Spec_basicOpen g) P
 
 /-- **A sheaf of finite presentation on `Spec R` has a finite presentation over each of finitely
 many distinguished opens which span the unit ideal.**
@@ -848,7 +818,7 @@ set_option backward.isDefEq.respectTransparency false in
 The three steps assembled by `Module.FinitePresentation.of_localizationSpan'`, at the same choice
 of localised ring `Γ(Spec R, D(g))` that
 `AlgebraicGeometry.Scheme.Modules.module_finite_moduleSpecΓFunctor_obj_of_isFiniteType` makes and
-with the same `AlgebraicGeometry.Scheme.Modules.isScalarTower_sections` and
+with the same `Oka.AlgebraicGeometry.Scheme.Modules.isScalarTower_sections` and
 `AlgebraicGeometry.Scheme.Modules.isLocalizedModule_away_sectionsToBasicOpen`: the assembly lemma
 has the same shape as its `Module.Finite` counterpart and consumes them unchanged, which is the
 one thing on this line that was measured in advance and came out as predicted.
@@ -856,7 +826,7 @@ one thing on this line that was measured in advance and came out as predicted.
 `SheafOfModules.IsFinitePresentation` gives quasicoherence as an instance, so the localisation
 statement applies without a separate hypothesis.
 
-**This generalises `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ`**, through
+**This generalises `AlgebraicGeometry.Scheme.Modules.finitePresentation_moduleSpecΓ_of_presentation`**, through
 `SheafOfModules.Presentation.isFinitePresentation`; that one is kept because this proof goes
 through it, at a restricted presentation on an affine.
 
@@ -912,28 +882,12 @@ extracted; a caller `obtain`s one. That is also why there is no instance here.
 
 section GlobalPresentation
 
-/-- **A finitely presented module has a finite presentation of its tilde.**
-
-`AlgebraicGeometry.presentationTilde` at the spanning set and the relation set that
-`Module.FinitePresentation` is *defined* by — see the section docstring — so the only work is
-noting that a `Finset` coerced to a `Set` has a `Finite` coercion to a type.
-
-The two fields are the given `Finite` instances, as everywhere else on this line:
-`SheafOfModules.Presentation.IsFinite` is finiteness of the two index types and nothing else, and
-`AlgebraicGeometry.presentationTilde`'s index types are `t` and `s` by construction. -/
-instance _root_.AlgebraicGeometry.isFinite_presentationTilde {N : ModuleCat.{u} R} (s : Set N)
-    [Finite s] (hs : Submodule.span R s = ⊤) (t : Set (s →₀ R)) [Finite t]
-    (ht : Submodule.span R t = LinearMap.ker (Finsupp.linearCombination R ((↑) : s → N))) :
-    (AlgebraicGeometry.presentationTilde.{u} N s hs t ht).IsFinite where
-  isFiniteType_generators := ⟨inferInstanceAs (Finite s)⟩
-  isFiniteType_relations := ⟨inferInstanceAs (Finite t)⟩
-
 /-- **The tilde of a finitely presented module has a finite global presentation.**
 
 `Module.FinitePresentation R N` unfolds to a `Finset s` with `Submodule.span R ↑s = ⊤` and
 finite generation of `LinearMap.ker (Finsupp.linearCombination R ((↑) : ↥s → N))`, which is
 literally the pair of hypotheses `AlgebraicGeometry.presentationTilde` asks for. Both sets are
-`Finset`s, so `AlgebraicGeometry.isFinite_presentationTilde` applies.
+`Finset`s, so `TauCeti.AlgebraicGeometry.isFinite_presentationTilde` applies.
 
 An existential rather than a definition, because the class is a `Prop` and the presentation is
 data; see the section docstring. -/
@@ -950,7 +904,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- **A quasicoherent sheaf on `Spec R` with finitely presented global sections has a finite
 global presentation.**
 
-The converse of `AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ`, and with it the affine
+The converse of `AlgebraicGeometry.Scheme.Modules.finitePresentation_moduleSpecΓ_of_presentation`, and with it the affine
 dictionary closes: for a quasicoherent `M` on a `Spec`, having a finite global
 `SheafOfModules.Presentation` and having `Module.FinitePresentation R (Γ M)` are the same
 condition.
@@ -969,26 +923,6 @@ theorem exists_isFinite_presentation (N : (Spec R).Modules) [N.IsQuasicoherent]
   haveI := hP
   haveI := isIso_fromTildeΓ_of_isQuasicoherent N
   exact ⟨P.ofIsIso N.fromTildeΓ, inferInstance⟩
-
-/-- **A coherent sheaf on `Spec R` has a finite global presentation.**
-
-The whole affine half of the dictionary in one statement, and every step of it is on this line:
-coherence gives quasicoherence and `SheafOfModules.IsFinitePresentation`
-(`SheafOfModules.IsCoherent.isFinitePresentation`, a presentation over *some* covering);
-`AlgebraicGeometry.Scheme.Modules.finitePresentation_Γ_of_isFinitePresentation` turns that into
-`Module.FinitePresentation R (Γ M)`; and the previous statement turns *that* into a **global**
-presentation. The passage from local to global happens at the level of modules, where
-quasi-compactness of `Spec R` does it, and never at the level of sheaves.
-
-**The clause here used to say this theorem had no witness**, because nothing in this repository
-proved a sheaf on a `Spec` coherent. `AlgebraicGeometry.isCoherentStructureSheaf_spec` retired
-that. -/
-theorem exists_isFinite_presentation_of_isCoherent (N : (Spec R).Modules) [N.IsCoherent] :
-    ∃ P : N.Presentation, P.IsFinite := by
-  haveI := SheafOfModules.IsCoherent.isQuasicoherent N
-  haveI := SheafOfModules.IsCoherent.isFinitePresentation N
-  haveI := finitePresentation_Γ_of_isFinitePresentation N
-  exact exists_isFinite_presentation N
 
 end GlobalPresentation
 

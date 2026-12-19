@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Filtration
-import Oka.RingTheory.LocalRing.ResidueField.Basic
+module
+
+public import Mathlib.RingTheory.Filtration
+public import Oka.RingTheory.LocalRing.ResidueField.Basic
 
 /-!
 # A local homomorphism out of a ring with a coefficient field is determined by finitely much data
@@ -71,6 +73,8 @@ with the theorem it follows from rather than with the notion it is about.
 - `IsLocalRing.IsCoefficientField.ringHom_ext`: hence, when the target is Noetherian, the two
   homomorphisms are equal.
 -/
+
+@[expose] public section
 
 namespace IsLocalRing
 

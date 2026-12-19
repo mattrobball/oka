@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.LocalIso
-import Oka.AnalyticSpace.LocalModel
-import Oka.AnalyticSpace.Restrict
-import Oka.Geometry.RingedSpace.OpenImmersion
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.LocalIso
+public import Oka.AnalyticSpace.LocalModel
+public import Oka.AnalyticSpace.Restrict
+public import Oka.Geometry.RingedSpace.OpenImmersion
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # An open subspace of a complex analytic space is a complex analytic space
@@ -193,6 +199,8 @@ first** — left in place the first reads `3100 → 3100`, and the second `3101`
 the union then contains `Oka.AnalyticSpace.LocalIso` itself. The five-module delta is what the
 decision rests on and it is convention-invariant; the baselines are not.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

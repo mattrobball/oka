@@ -3,9 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import Mathlib.CategoryTheory.Abelian.Exact
 
 /-!
 # Naturality of `Ext.mapExactFunctor` in the functor
@@ -23,6 +27,8 @@ statement is phrased with two-step composites since Mathlib has no lemma identif
 The proof is by dimension shifting along an injective presentation of `B`, using the naturality
 of the extension class of a short exact sequence.
 -/
+
+@[expose] public section
 
 universe w w₁ w₂ w₃ v v₁ v₂ v₃ u u₁ u₂ u₃
 

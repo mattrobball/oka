@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.ChangeOfCoordinates
+module
+
+public import Oka.ChangeOfCoordinates
 
 /-!
 # Relabelling the variables of a germ along an embedding of index types
@@ -78,6 +80,8 @@ already carries it.
 interchangeable at every goal, and moving the definition would touch `Oka/Weierstrass.lean` for
 no gain.
 -/
+
+@[expose] public section
 
 open Filter Topology TopologicalSpace MvPowerSeries
 

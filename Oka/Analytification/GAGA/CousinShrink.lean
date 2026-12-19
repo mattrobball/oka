@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CousinCoordinate
-import Oka.Analytification.GAGA.HoledRect
+module
+
+public import Oka.Analytification.GAGA.CousinCoordinate
+public import Oka.Analytification.GAGA.HoledRect
 
 /-!
 # Cousin splitting after shrinking, for cuts of holed rectangles
@@ -29,6 +31,8 @@ of holomorphic functions on `A''` and on `B''` on their overlap (`Complex.Cousin
 - `Complex.cousinShrinkable_cutRe`, `Complex.cousinShrinkable_cutIm`: the cuts are
   `CousinShrinkable`.
 -/
+
+@[expose] public section
 
 open Set
 

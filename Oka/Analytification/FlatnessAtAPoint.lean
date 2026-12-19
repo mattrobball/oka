@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.AffineSpace
-import Oka.Analytification.Flatness
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.AffineSpace
+public import Oka.Analytification.Flatness
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The stalk map of `ℂ^ι ⟶ 𝔸^ι_ℂ` is faithfully flat, at every point
@@ -93,6 +99,8 @@ identifications with the stalk map.
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
 
+@[expose] public section
+
 open AlgebraicGeometry IsLocalRing
 
 universe u
@@ -146,7 +154,8 @@ theorem polyLocalToGermAt_eq_comp :
   change polyLocalToGermAt z (algebraMap (MvPolynomial ι ℂ) (polyLocalAt z) q) =
     polyLocalToGerm (polyLocalAtEquiv z (algebraMap (MvPolynomial ι ℂ) (polyLocalAt z) q))
   rw [polyLocalToGermAt_algebraMap, polyLocalAtEquiv,
-    IsLocalization.algEquivOfAlgEquiv_eq, polyLocalToGerm_algebraMap]
+    IsLocalization.algEquivOfAlgEquiv_eq, polyLocalToGerm_algebraMap,
+    MvPolynomial.taylorEquiv_apply]
   exact (LocalOkaRing.ofMvPolynomial_taylorAlgHom z q).symm
 
 /-! ### Flatness at a point, over honest rings -/

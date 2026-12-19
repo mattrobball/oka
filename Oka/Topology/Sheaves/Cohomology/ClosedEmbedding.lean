@@ -3,9 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.MayerVietoris
-import Oka.Topology.Sheaves.Cohomology.Pullback
-import Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.Grp.Zero
+public import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+public import Oka.Topology.Sheaves.Cohomology.Pullback
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pushforward of abelian sheaves along a closed embedding
@@ -26,6 +33,8 @@ adjoint `f⁻¹` is exact. Dimension shifting then identifies the cohomology of 
   exact.
 - `TopCat.Sheaf.H.pushforwardClosedEmbeddingAddEquiv`: `Hⁿ(Y, G) ≃+ Hⁿ(X, f_* G)`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -91,7 +100,6 @@ theorem isZero_stalk_pushforwardAb (hcl : IsClosed (Set.range f)) {x : X}
     (homOfLE (inf_le_left : V ⊓ U ≤ V)) x ⟨hxV, hxU⟩ t
   rw [← key, show ((pushforwardAb f).obj G).obj.map (homOfLE (inf_le_left : V ⊓ U ≤ V)).op t = 0
     from Subsingleton.elim _ _, map_zero]
-  rfl
 
 variable {f}
 
@@ -118,7 +126,7 @@ theorem map_exact_pushforwardAb (hf : IsClosedEmbedding f) (S : ShortComplex (Ab
 /-- Pushforward along a closed embedding preserves finite limits and finite colimits. -/
 theorem preservesFiniteLimitsAndColimits_pushforwardAb (hf : IsClosedEmbedding f) :
     PreservesFiniteLimits (pushforwardAb f) ∧ PreservesFiniteColimits (pushforwardAb f) :=
-  ((Functor.exact_tfae (pushforwardAb f)).out 1 3).1 (map_exact_pushforwardAb hf)
+  ((Functor.exact_tfae (pushforwardAb f)).out 2 4).1 (map_exact_pushforwardAb hf)
 
 /-- **Pushforward along a closed embedding preserves finite colimits.** -/
 theorem preservesFiniteColimits_pushforwardAb (hf : IsClosedEmbedding f) :

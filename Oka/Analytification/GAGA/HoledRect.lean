@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Topology.MetricSpace.ProperSpace
 
 /-!
 # Rectangles with a centred square hole, and their products
@@ -32,6 +34,8 @@ these sets and their shrinkings.
 - `Complex.HoledRect.exists_prod_of_isCompact`: a compact subset of `(ℂ^×)^P × ℂ^{ι \ P}` lies
   in a product of holed squares with compact closure in `(ℂ^×)^P × ℂ^{ι \ P}`.
 -/
+
+@[expose] public section
 
 open Set
 

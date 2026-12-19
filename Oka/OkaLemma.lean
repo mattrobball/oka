@@ -3,7 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Weierstrass
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Weierstrass
 
 /-!
 # Oka's bounded degree lemma
@@ -52,6 +55,8 @@ recognized as a polynomial.
   of monic polynomials and in the form for a row whose first entry is a Weierstrass
   polynomial.
 -/
+
+@[expose] public section
 
 open Polynomial
 
@@ -170,7 +175,7 @@ lemma mapDomain_finInit_add_single_last (u : Fin (n + 1) →₀ ℕ) :
     rw [Finsupp.add_apply, Finsupp.mapDomain_notin_range _ _ (by simp),
       Finsupp.single_eq_same, zero_add]
   | cast i =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply (Fin.castSucc_injective n), finInit_apply]
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective n), finInit_apply]
     simp [(Fin.castSucc_lt_last i).ne]
 
 /-- The coefficients of `MvPowerSeries.fromPolynomial' Q` at an arbitrary exponent. -/
@@ -472,9 +477,9 @@ theorem oka_lemma (p : ℕ) (d : ℕ)
           -Pi.single (M := fun _ ↦ LocalOkaRing (Fin (n + 1))) zero S i +
             Ab i * LocalOkaRing.fromPolynomial ((F zero) : (LocalOkaRing (Fin n))[X]) := by
         rw [Finset.sum_congr rfl fun j _ ↦ hterm j, Finset.sum_add_distrib]
-        congr 1
+        refine congrArg₂ (· + ·) ?_ ?_
         · rw [Finset.sum_neg_distrib]
-          congr 1
+          refine congrArg Neg.neg ?_
           by_cases h : i = zero
           · subst h
             simp only [Pi.single_eq_same, S]
@@ -554,8 +559,7 @@ theorem oka_lemma (p : ℕ) (d : ℕ)
       by_cases hi : i = zero
       · simp only [hi, Pi.single_eq_same]
         rw [map_mul, ← hu₀val, mul_add]
-        congr 1
-        exact hSeq.symm
+        exact congrArg (_ + ·) hSeq.symm
       · rw [Pi.single_eq_of_ne hi, Pi.single_eq_of_ne hi]
         simp only [ZeroMemClass.coe_zero, map_zero, add_zero]
         rw [map_mul, ← hu₀val]

@@ -3,9 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.Tilde
-import Oka.RingTheory.Localization.CechRadical
-import Oka.Topology.Sheaves.Cohomology.Leray
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.Tilde
+public import Oka.RingTheory.Localization.CechRadical
+public import Oka.Topology.Sheaves.Cohomology.Leray
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Serre's vanishing theorem for quasi-coherent sheaves on affine schemes
@@ -35,6 +41,8 @@ the localisations `N_a` of an `A`-module `N` (`TopCat.Sheaf.H_eq_zero_of_localiz
 * `AlgebraicGeometry.Scheme.Modules.H_restrictOpen_eq_zero_of_isAffineOpen`: `Hⁿ(U, F|_U) = 0`
   for `n ≥ 1`, an affine open `U` of a scheme `X` and quasi-coherent `F`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -311,7 +319,7 @@ noncomputable def _root_.AlgebraicGeometry.IsAffineOpen.primeSpectrumHomeomorph 
     (Homeomorph.setCongr hU.range_fromSpec)
 
 /-- The open of `U` corresponding to the basic open `D(a) ⊆ Spec Γ(X, U)`. -/
-def basicOpenInAffine (a : Γ(X, U)) :
+noncomputable def basicOpenInAffine (a : Γ(X, U)) :
     TopologicalSpace.Opens ((TopologicalSpace.Opens.toTopCat X).obj U) :=
   ⟨hU.primeSpectrumHomeomorph '' PrimeSpectrum.basicOpen a,
     hU.primeSpectrumHomeomorph.isOpenMap _ (PrimeSpectrum.basicOpen a).2⟩

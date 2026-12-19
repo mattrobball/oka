@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.LocalVanishing
+module
+
+public import Oka.Topology.Sheaves.Cohomology.LocalVanishing
 
 /-!
 # Cohomology of an increasing union
@@ -38,6 +40,8 @@ from the exact sequences `Hᵠ(Uₙ, I) → Hᵠ(Uₙ, Q) → Hᵠ⁺¹(Uₙ, F)
   `subsingleton_H_one_of_monotone`, `subsingleton_H_of_monotone_of_subsingleton` for an
   exhaustion `⋃ₙ Uₙ = X`.
 -/
+
+@[expose] public section
 
 universe v u
 

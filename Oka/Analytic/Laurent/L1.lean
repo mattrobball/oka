@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Normed.Lp.lpSpace
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Analysis.LocallyConvex.SeparatingDual
-import Oka.Analytic.Laurent.Basic
+module
+
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Analysis.LocallyConvex.SeparatingDual
+public import Oka.Analytic.Laurent.Basic
 
 /-!
 # Laurent series with weighted `ℓ¹` coefficients
@@ -40,6 +42,8 @@ the projections onto the terms of degree in a set `S ⊆ ℤ` have norm at most 
 - `Laurent.L1.differentiableOn_evalNat`, `Laurent.L1.eval_eq_evalNat`,
   `Laurent.L1.eval_eq_evalNeg`: the parts of nonnegative and nonpositive degree.
 -/
+
+@[expose] public section
 
 open Set Filter Metric Complex
 open scoped Topology

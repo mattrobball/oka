@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.Evaluation
-import Oka.AnalyticSpace.OpenSubspace
-import Oka.Geometry.RingedSpace.Basic
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.Evaluation
+public import Oka.AnalyticSpace.OpenSubspace
+public import Oka.Geometry.RingedSpace.Basic
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The non-vanishing locus of a section, and mapping into an open subspace
@@ -62,6 +68,8 @@ same three-line argument `ComplexAnalytic.AnalyticSpace.restrictLE` is built fro
   `ComplexAnalytic.AnalyticSpace.hom_ext_restrict`: the factorisation is one, and a morphism into
   an open subspace is determined by its composite with the inclusion.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

@@ -3,11 +3,17 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
-import Mathlib.Algebra.Polynomial.Module.TensorProduct
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.MvPolynomial.Basic
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
+public import Mathlib.Algebra.Polynomial.Module.TensorProduct
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.TensorProduct.Projective
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.MvPolynomial.Basic
+
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 /-!
 # Hilbert's syzygy theorem
@@ -31,6 +37,8 @@ projective dimension (`ModuleCat.hasProjectiveDimensionLE_baseChange`). This giv
   `PolynomialModule.augment_surjective`: the exact sequence above.
 * `ModuleCat.hasGlobalDimensionLE_polynomial`, `ModuleCat.hasGlobalDimensionLE_mvPolynomial`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -56,6 +64,13 @@ lemma tensorEquiv_symm_single_zero (m : M) :
 lemma single_eq_X_pow_smul (i : ℕ) (m : M) :
     single A i m = (X ^ i : A[X]) • single A 0 m := by
   rw [← monomial_one_right_eq_X_pow, monomial_smul_single, one_smul, add_zero]
+
+/-- Mathlib's coefficientwise action `SMul S (PolynomialModule A M)`, available from any
+`SMul S M`, overlaps the `A[X]`-module structure `PolynomialModule.polynomialModule` once `M` is
+itself an `A[X]`-module. In this file the action of `A[X]` on `PolynomialModule A M` is always
+the latter one. -/
+local instance (priority := high) polynomialModuleSMul : SMul A[X] (PolynomialModule A M) :=
+  inferInstance
 
 variable [Module A[X] M] [IsScalarTower A A[X] M]
 
@@ -83,11 +98,12 @@ noncomputable def diff : PolynomialModule A M →ₗ[A[X]] PolynomialModule A M 
 lemma diff_single (i : ℕ) (m : M) :
     diff (single A i m) = single A (i + 1) m - single A i ((X : A[X]) • m) := by
   rw [single_eq_X_pow_smul, LinearMap.map_smul]
-  simp only [diff, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [diff, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     tensorEquiv_symm_single_zero, LinearMap.liftBaseChange_tmul, one_smul]
   simp only [diffAux, lsingle, mulX, LinearMap.restrictScalars_smul,
-    LinearMap.restrictScalars_id, LinearMap.sub_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
-    Function.comp_apply, Finsupp.lsingle_apply, coeffLinearEquiv_symm_apply, ofCoeff_single,
+    LinearMap.restrictScalars_id, LinearMap.sub_apply, LinearMap.coe_comp,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, Finsupp.lsingle_apply,
+    coeffLinearEquiv_symm_apply, ofCoeff_single,
     LinearMap.coe_smul, LinearMap.id_coe, Pi.smul_apply, id_eq, smul_sub,
     ← single_eq_X_pow_smul, sub_left_inj]
   rw [← monomial_one_right_eq_X_pow, monomial_smul_single, one_smul]
@@ -220,13 +236,13 @@ lemma hasProjectiveDimensionLE_baseChange (d : ℕ) (N : Type u) [AddCommGroup N
     have := ih (LinearMap.ker g)
     refine hasProjectiveDimensionLE_succ_of_exact
       ((LinearMap.ker g).subtype.baseChange B) (g.baseChange B) ?_ ?_ ?_ d
-    · rw [LinearMap.baseChange_eq_ltensor, LinearMap.baseChange_eq_ltensor]
+    · rw [LinearMap.baseChange_eq_lTensor, LinearMap.baseChange_eq_lTensor]
       exact Module.Flat.lTensor_exact (R := A) B (N := LinearMap.ker g) (N' := N →₀ A)
         (N'' := N) (LinearMap.exact_subtype_ker_map g)
-    · rw [LinearMap.baseChange_eq_ltensor]
+    · rw [LinearMap.baseChange_eq_lTensor]
       exact Module.Flat.lTensor_preserves_injective_linearMap _
         (LinearMap.ker g).injective_subtype
-    · rw [LinearMap.baseChange_eq_ltensor]
+    · rw [LinearMap.baseChange_eq_lTensor]
       exact LinearMap.lTensor_surjective B hg
 
 

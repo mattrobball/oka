@@ -3,11 +3,17 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveSpaceAn
-import Oka.AnalyticSpace.Evaluation
-import Oka.StalkEquiv
-import Oka.Analytic.OkaRingDifferentiable
-import Oka.Analytic.ParametricCircleIntegral
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ProjectiveSpaceAn
+public import Oka.AnalyticSpace.Evaluation
+public import Oka.StalkEquiv
+public import Oka.Analytic.OkaRingDifferentiable
+public import Oka.Analytic.ParametricCircleIntegral
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Sections of `𝒪_{ℙⁿ_an}` as functions on the cone
@@ -26,6 +32,8 @@ Along the way: on `ℂⁿ`, the value of a section over any open `U` is its valu
 function (`ComplexAnalytic.eval_complexAffineSpace_of`), and evaluation commutes with restriction
 (`ComplexAnalytic.AnalyticSpace.eval_restrictOpen`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 

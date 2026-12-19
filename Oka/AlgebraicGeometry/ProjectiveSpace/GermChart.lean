@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.TwistSections
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.TwistSections
 
 /-!
 # Germs on the charts of `ℙⁿ`, and twisting sheaves on `ℙ⁰`
@@ -13,6 +16,8 @@ import Oka.AlgebraicGeometry.ProjectiveSpace.TwistSections
 - `ProjectiveSpace.cocycle_zero_zpow`, `ProjectiveSpace.twistingSheafZeroIsoUnit`: `ℙ⁰` has a
   single chart, so every power of the standard cocycle is trivial and `O(k) ≅ 𝒪` on `ℙ⁰`.
 -/
+
+@[expose] public section
 
 open CategoryTheory
 
@@ -25,12 +30,12 @@ namespace AlgebraicGeometry.ProjectiveSpace
 /-- On `ℙⁿ` over a domain, the germ map at a point of `UI I` is injective on sections over
 `UI I`: these form a domain, and the stalk is a localization. -/
 lemma germ_UI_injective {n : ℕ} {R : Type u} [CommRing R] [IsDomain R]
-    {I : Finset (Fin (n + 1))} (hI : I.Nonempty) (x : ℙ(n; R)) (hx : x ∈ UI n R I) :
-    Function.Injective (ℙ(n; R).presheaf.germ (UI n R I) x hx) := by
+    {I : Finset (Fin (n + 1))} (hI : I.Nonempty) (x : ℙₒ(n; R)) (hx : x ∈ UI n R I) :
+    Function.Injective (ℙₒ(n; R).presheaf.germ (UI n R I) x hx) := by
   have hne : prodX R I ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ ↦ MvPolynomial.X_ne_zero j
   haveI : IsDomain (Localization.Away (prodX R I)) :=
     IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors hne)
-  haveI : IsDomain Γ(ℙ(n; R), UI n R I) := (toAway_injective hI).isDomain _
+  haveI : IsDomain Γ(ℙₒ(n; R), UI n R I) := (toAway_injective hI).isDomain _
   obtain ⟨i, hi⟩ := hI
   have hU := isAffineOpen_UI (R := R) hi
   have := hU.isLocalization_stalk ⟨x, hx⟩

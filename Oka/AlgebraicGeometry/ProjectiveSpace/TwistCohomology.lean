@@ -3,15 +3,21 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.TwistSections
-import Oka.RingTheory.MvPolynomial.CechProjectiveAway
-import Oka.Topology.Sheaves.Cohomology.Leray
-import Mathlib.Data.Complex.Basic
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.TwistSections
+public import Oka.RingTheory.MvPolynomial.CechProjectiveAway
+public import Oka.Topology.Sheaves.Cohomology.Leray
+public import Mathlib.Data.Complex.Basic
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Cohomology of the twisting sheaves on projective space
 
-Let `A = R[X₀, …, Xₙ]` and let `O(k)` be the twisting sheaf on `ℙ(n; R)`, regarded as an abelian
+Let `A = R[X₀, …, Xₙ]` and let `O(k)` be the twisting sheaf on `ℙₒ(n; R)`, regarded as an abelian
 sheaf (`ProjectiveSpace.twistingSheafAb n R k`). For the standard cover `Uᵢ = D₊(Xᵢ)`
 (`ProjectiveSpace.stdCover`, indexed by `ULift (Fin (n + 1))`), the finite intersections are the
 `UI I = D₊(X_I)` (`cechOpen_stdCover`), and the sections of `O(k)` over them are the degree-`k`
@@ -21,9 +27,9 @@ degreewise and compatibly with the differentials, to the Laurent-model complex
 `q ≥ 1` unless `q = n` and `k ≤ -n - 1` (`exactAt_cechComplex_twistingSheafAb`).
 
 By Leray's theorem, if `O(k)` has no higher cohomology on the affine opens `UI I` (Serre's affine
-vanishing), then `Hᵠ(ℙ(n; R), O(k)) = 0` for `q ≥ 1` and `k ≥ -n`
-(`H_twistingSheafAb_eq_zero`). In degree zero, `H⁰(ℙ(n; R), O(d)) ≅ A_d` for `d ≥ 0`
-(`hZeroTwistingSheafAbEquiv`) and `H⁰(ℙ(n; R), O(k)) = 0` for `k < 0`
+vanishing), then `Hᵠ(ℙₒ(n; R), O(k)) = 0` for `q ≥ 1` and `k ≥ -n`
+(`H_twistingSheafAb_eq_zero`). In degree zero, `H⁰(ℙₒ(n; R), O(d)) ≅ A_d` for `d ≥ 0`
+(`hZeroTwistingSheafAbEquiv`) and `H⁰(ℙₒ(n; R), O(k)) = 0` for `k < 0`
 (`H_zero_twistingSheafAb_eq_zero`), for `n ≥ 1`.
 
 ## Main definitions and results
@@ -39,6 +45,8 @@ vanishing), then `Hᵠ(ℙ(n; R), O(k)) = 0` for `q ≥ 1` and `k ≥ -n`
 - The specialisations to `R = ULift ℂ`.
 -/
 
+@[expose] public section
+
 open CategoryTheory MvPolynomial TopologicalSpace Opposite SimplexCochain
 open AlgebraicGeometry.Scheme.Modules
 open scoped AlgebraicGeometry.ProjectiveSpace
@@ -52,14 +60,14 @@ variable {n : ℕ} {R : Type u} [CommRing R]
 local notation "𝒜" => homogeneousSubmodule (Fin (n + 1)) R
 
 variable (n R) in
-/-- The underlying abelian sheaf of the twisting sheaf `O(k)` on `ℙ(n; R)`. -/
-noncomputable abbrev twistingSheafAb (k : ℤ) : TopCat.AbSheaf ℙ(n; R) :=
+/-- The underlying abelian sheaf of the twisting sheaf `O(k)` on `ℙₒ(n; R)`. -/
+noncomputable abbrev twistingSheafAb (k : ℤ) : TopCat.AbSheaf ℙₒ(n; R) :=
   (SheafOfModules.toSheaf _).obj (twistingSheaf n R k)
 
 variable (n R) in
-/-- The standard cover `Uᵢ = D₊(Xᵢ)` of `ℙ(n; R)`, indexed by `ULift (Fin (n + 1))` (the index
+/-- The standard cover `Uᵢ = D₊(Xᵢ)` of `ℙₒ(n; R)`, indexed by `ULift (Fin (n + 1))` (the index
 type of a cover has to live in the universe of the space). -/
-noncomputable def stdCover : ULift.{u} (Fin (n + 1)) → ℙ(n; R).Opens := fun i ↦ U n R i.down
+noncomputable def stdCover : ULift.{u} (Fin (n + 1)) → ℙₒ(n; R).Opens := fun i ↦ U n R i.down
 
 variable (n R) in
 lemma iSup_stdCover : ⨆ i, stdCover n R i = ⊤ :=
@@ -76,7 +84,7 @@ lemma cechOpen_stdCover {p : ℕ} (σ : Fin (p + 1) → ULift.{u} (Fin (n + 1)))
   · exact le_iInf fun a ↦ iInf₂_le _ (Finset.mem_image_of_mem _ (Finset.mem_univ a))
 
 /-- Restriction along an equality of opens, as an additive equivalence of sections. -/
-noncomputable def resEquiv (M : ℙ(n; R).Modules) {V W : ℙ(n; R).Opens} (h : V = W) :
+noncomputable def resEquiv (M : ℙₒ(n; R).Modules) {V W : ℙₒ(n; R).Opens} (h : V = W) :
     Γ(M, V) ≃+ Γ(M, W) where
   toFun s := TopCat.Presheaf.restrictOpen s W h.ge
   invFun t := TopCat.Presheaf.restrictOpen t V h.le
@@ -84,7 +92,7 @@ noncomputable def resEquiv (M : ℙ(n; R).Modules) {V W : ℙ(n; R).Opens} (h : 
   right_inv t := by simp only [mres_res, mres_self]
   map_add' s t := mres_add M _ s t
 
-lemma resEquiv_apply (M : ℙ(n; R).Modules) {V W : ℙ(n; R).Opens} (h : V = W) (s : Γ(M, V)) :
+lemma resEquiv_apply (M : ℙₒ(n; R).Modules) {V W : ℙₒ(n; R).Opens} (h : V = W) (s : Γ(M, V)) :
     resEquiv M h s = TopCat.Presheaf.restrictOpen s W h.ge :=
   rfl
 
@@ -144,7 +152,7 @@ lemma cechCochainEquiv_cechD (k : ℤ) (p : ℕ)
   exact cechSectionsEquiv_res k (fun a ↦ ULift.up (i a)) l.succAbove _
 
 /-- **Čech cohomology of `O(k)`**: the Čech complex of `O(k)` for the standard cover of
-`ℙ(n; R)` is exact in degree `p + 1` unless `p + 1 = n` and `k < -n`. -/
+`ℙₒ(n; R)` is exact in degree `p + 1` unless `p + 1 = n` and `k < -n`. -/
 theorem exactAt_cechComplex_twistingSheafAb (k : ℤ) (p : ℕ) (hp : p + 1 ≠ n ∨ -(n : ℤ) ≤ k) :
     (TopCat.Presheaf.cechComplex (stdCover n R) (twistingSheafAb n R k).obj).ExactAt (p + 1) := by
   rw [TopCat.Presheaf.exactAt_cechComplex_succ_iff]
@@ -172,7 +180,7 @@ theorem H_twistingSheafAb_eq_zero (k : ℤ) (hk : -(n : ℤ) ≤ k)
       (x : TopCat.Sheaf.H ((TopCat.Sheaf.restrictOpen (UI n R I)).obj (twistingSheafAb n R k))
         (q + 1)), x = 0)
     (q : ℕ) (x : TopCat.Sheaf.H (twistingSheafAb n R k) (q + 1)) : x = 0 := by
-  have key : ∀ V : ℙ(n; R).Opens, (∃ I : Finset (Fin (n + 1)), I.Nonempty ∧ V = UI n R I) →
+  have key : ∀ V : ℙₒ(n; R).Opens, (∃ I : Finset (Fin (n + 1)), I.Nonempty ∧ V = UI n R I) →
       ∀ (q : ℕ) (x : TopCat.Sheaf.H ((TopCat.Sheaf.restrictOpen V).obj (twistingSheafAb n R k))
         (q + 1)), x = 0 := by
     rintro V ⟨I, hI, rfl⟩

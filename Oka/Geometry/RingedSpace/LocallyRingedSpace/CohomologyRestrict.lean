@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
-import Oka.Topology.Sheaves.Cohomology.Restrict
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
+public import Oka.Topology.Sheaves.Cohomology.Restrict
 
 /-!
 # Cohomology of the restriction of a sheaf of modules to an open subspace
@@ -17,6 +19,8 @@ underlying abelian sheaf of `M` (`AlgebraicGeometry.LocallyRingedSpace.restrictM
 Hence `Hᵠ(Y|_W, M|_W)` is the cohomology `Hᵠ(W, M|_W)` of the restricted abelian sheaf
 (`AlgebraicGeometry.LocallyRingedSpace.restrictModulesHAddEquiv`).
 -/
+
+@[expose] public section
 
 universe u
 

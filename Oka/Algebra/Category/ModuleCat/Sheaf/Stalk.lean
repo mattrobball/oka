@@ -3,11 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.Grp.FilteredColimits
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
-import Mathlib.Topology.Sheaves.Abelian
-import Oka.Algebra.Category.ModuleCat.Sheaf.Colimits
+module
+
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Topology.Sheaves.Abelian
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Colimits
 
 /-!
 # Stalks of sheaves of modules on a topological space, and exactness
@@ -254,6 +257,8 @@ that bullet with the two columns stripped.
   field. It is left to whoever needs it, with that warning.
 * **Anything analytic.** This file is general theory and imports nothing from this development.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace TopCat
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.GAGA.StalkFlat
-import Oka.AnalyticSpace.PullbackModulesStalk
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
+module
+
+public import Oka.Analytification.GAGA.StalkFlat
+public import Oka.AnalyticSpace.PullbackModulesStalk
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
 
 /-!
 # The analytification of sheaves of modules on a scheme locally of finite type over `ℂ`
@@ -44,6 +46,8 @@ comparison morphism `π⁻¹ U ⟶ U`, itself an analytification of `U`
 - `ComplexAnalytic.preservesFiniteLimits_analytificationModules` and
   `ComplexAnalytic.preservesColimits_analytificationModules`: the analytification is exact.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Weierstrass
+module
+
+public import Oka.Weierstrass
 
 /-!
 # Linear changes of coordinates on germs of holomorphic functions
@@ -52,6 +54,8 @@ is immediately made irrelevant by the identity theorem `MvPowerSeries.Represents
 no lemma below refers to it. Consequently every proof in the first section has the same shape:
 exhibit a function which both sides sum to, and appeal to uniqueness.
 -/
+
+@[expose] public section
 
 open Filter Topology TopologicalSpace MvPowerSeries
 
@@ -143,9 +147,14 @@ noncomputable def congr (φ : (ι → ℂ) ≃L[ℂ] (κ → ℂ)) : LocalOkaRin
   map_add' P Q :=
     congrAux_eq_of_represents (P.2.represents_eval.add Q.2.represents_eval)
       ((congrAux_represents_eval φ P).add (congrAux_represents_eval φ Q))
-  commutes' c :=
-    congrAux_eq_of_represents (represents_algebraMap (ι := ι) c)
-      (represents_algebraMap (ι := κ) c)
+  map_smul' c P := by
+    show congrAux φ (c • P) = c • congrAux φ P
+    rw [Algebra.smul_def, Algebra.smul_def]
+    exact congrAux_eq_of_represents
+      (Represents.mul (algebraMap ℂ (LocalOkaRing ι) c).2 P.2
+        (represents_algebraMap (ι := ι) c) P.2.represents_eval)
+      (Represents.mul (algebraMap ℂ (LocalOkaRing κ) c).2 (congrAux φ P).2
+        (represents_algebraMap (ι := κ) c) (congrAux_represents_eval φ P))
 
 /-- Changing coordinates back along `φ` is changing coordinates along `φ⁻¹`. -/
 @[simp]

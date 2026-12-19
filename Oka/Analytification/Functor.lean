@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.CommAlgCat.Basic
-import Oka.Analytification.ChangeOfVariables
+module
+
+public import Mathlib.Algebra.Category.CommAlgCat.Basic
+public import Oka.Analytification.ChangeOfVariables
 
 /-!
 # The analytification as a functor
@@ -133,6 +135,8 @@ index.
 
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
 
@@ -264,7 +268,10 @@ noncomputable def Presentation.algEquivOfIso {P Q : Presentation.{u}} (φ : P �
   right_inv x := congrArg (fun ψ : PresHom.{u} _ _ ↦ ψ.toRingHom x) φ.hom_inv_id
   map_mul' := map_mul _
   map_add' := map_add _
-  commutes' c := RingHom.congr_fun φ.hom.commutes c
+  map_smul' c x := by
+    change φ.hom.toRingHom (c • x) = c • φ.hom.toRingHom x
+    rw [Algebra.smul_def, Algebra.smul_def, map_mul]
+    exact congrArg (· * _) (RingHom.congr_fun φ.hom.commutes c)
 
 /-- **The two constructions are mutually inverse, in the direction a consumer meets first.**
 

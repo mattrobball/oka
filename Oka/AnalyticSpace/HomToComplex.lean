@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.HolomorphicMap
-import Oka.AnalyticSpace.Noetherian
-import Oka.RingTheory.Filtration
-import Oka.Topology.Sheaves.Stalks
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.HolomorphicMap
+public import Oka.AnalyticSpace.Noetherian
+public import Oka.RingTheory.Filtration
+public import Oka.Topology.Sheaves.Stalks
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # A morphism to `ℂ^n` is determined by the pullbacks of the coordinates
@@ -94,6 +100,8 @@ needs one computation which was not in the development —
 
 - [Hans Grauert and Reinhold Remmert, *Analytische Stellenalgebren*][grauert-remmert1971], §I
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry IsLocalRing
 

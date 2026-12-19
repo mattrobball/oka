@@ -3,9 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveGAGAHom
-import Oka.Analytification.GAGA.SheafAnalytificationIsCoherent
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkSurjective
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ProjectiveGAGAHom
+public import Oka.Analytification.GAGA.SheafAnalytificationIsCoherent
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkSurjective
 
 /-!
 # Algebraisation of coherent analytic sheaves on `ℙⁿ_an` from algebraic generation
@@ -25,6 +28,8 @@ is surjective on the stalk at `y`.
   analytification is right exact.
 - `exists_iso_of_forall_isAlgGeneratedAt`: the combination of the two.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry
 
@@ -144,12 +149,12 @@ theorem exists_iso_of_forall_isAlgGeneratedAt
       F.IsCoherent ∧ Nonempty ((analytificationModules (projectiveSpace.{u} n)).obj F ≅ M) := by
   refine exists_iso_of_forall_exists_epi (fun N hN ↦ ?_) M hM
   haveI : IsNoetherianRing (ULift.{u} ℂ) := isNoetherianRing_of_ringEquiv ℂ ULift.ringEquiv.symm
-  haveI : IsLocallyNoetherian ℙ(n; ULift.{u} ℂ) :=
+  haveI : IsLocallyNoetherian ℙₒ(n; ULift.{u} ℂ) :=
     LocallyOfFiniteType.isLocallyNoetherian (ProjectiveSpace.toSpec n (ULift.{u} ℂ))
   haveI := hN
   obtain ⟨m, J, hJ, p, hp⟩ := exists_epi_of_forall_isAlgGeneratedAt N (h N hN)
-  haveI := Scheme.isCoherent_free (X := ℙ(n; ULift.{u} ℂ)) J
-  exact ⟨_, ProjectiveSpace.isCoherent_twist (SheafOfModules.free J : ℙ(n; ULift.{u} ℂ).Modules)
+  haveI := Scheme.isCoherent_free (X := ℙₒ(n; ULift.{u} ℂ)) J
+  exact ⟨_, ProjectiveSpace.isCoherent_twist (SheafOfModules.free J : ℙₒ(n; ULift.{u} ℂ).Modules)
     (-(m : ℤ)), p, hp⟩
 
 end ComplexAnalytic.projectiveSpaceAn

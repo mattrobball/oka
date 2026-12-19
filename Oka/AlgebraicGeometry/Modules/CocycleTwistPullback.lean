@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.CocycleTwist
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.CocycleTwist
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pullback of a twisted structure sheaf along a morphism of locally ringed spaces
@@ -37,6 +43,8 @@ In particular the sections of `f^* L_c` over any open are explicit families of s
 - Auxiliary: `modRes` (restriction of sections of a sheaf of `𝒪_Y`-modules), `modHomMk`
   (morphisms from compatible linear maps on sections).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Modules

@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
-import Oka.Algebra.Category.ModuleCat.Stalk
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+public import Oka.Algebra.Category.ModuleCat.Stalk
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Skyscraper presheaves of modules, and the adjunction with the stalk
@@ -65,6 +71,8 @@ This is not needed by the presheaf-level base-change theorem; it is needed to mo
 to `SheafOfModules`, which is what
 `Oka/Algebra/Category/ModuleCat/Sheaf/PullbackStalk.lean` does.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits
 

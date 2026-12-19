@@ -3,11 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.Topology.Algebra.Group.Pointwise
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Group.Pointwise.Set.Finite
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import Mathlib.Topology.Algebra.Group.Pointwise
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Group.Pointwise.Set.Finite
+
+import Mathlib.Tactic.Abel
 
 /-!
 # Lifting totally bounded sets along open surjections of complete metrizable groups
@@ -27,6 +31,8 @@ We also record the elementary facts about series with terms in such a "halving" 
 neighbourhoods (`Finset.sum_mem_of_add_subset`, `summable_of_add_subset`,
 `HasSum.mem_closure_of_add_subset`), which are used for the open mapping theorem as well.
 -/
+
+@[expose] public section
 
 open Filter Topology Set Pointwise
 

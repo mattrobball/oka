@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentModuleSections
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbeddingKilled
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentModuleSections
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbeddingKilled
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pushforward of coherent sheaves along closed embeddings
@@ -30,6 +36,8 @@ satisfies it (`AlgebraicGeometry.LocallyRingedSpace.hasLocalModuleRelations_of_i
   subtracting the lifted combination leaves a tuple killed by `f^♯`, whose germs lie in the ideal
   of the image, hence which is locally a combination of the `h_j`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite SheafOfModules AlgebraicGeometry Topology
 
@@ -355,9 +363,7 @@ lemma Hom.hasLocalModuleRelations_pushforward_of_mem (hf : IsClosedEmbedding f.b
     erw [map_sub, map_sum, sub_eq_zero]
     refine Eq.trans ?_ (e₂.trans (Finset.sum_congr rfl fun l _ ↦ ?_))
     · erw [Hom.c_app_res]
-      rfl
     · erw [map_mul, Hom.c_app_res, Hom.c_app_res, hc3, hd, res_res, res_res]
-      rfl
   -- Step 2: the remainder is locally a combination of the `h_j`
   have hy'WI : y' ∈ WI := hWWI (hW' hy')
   let b : Fin m → Y.presheaf.obj (op W4) := fun i ↦ Y.res h4 (a i) -

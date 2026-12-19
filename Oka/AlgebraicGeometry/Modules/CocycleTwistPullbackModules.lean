@@ -3,7 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CocycleTwist
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CocycleTwist
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pullback of a twisted sheaf of modules along a morphism of locally ringed spaces
@@ -22,6 +28,8 @@ autoequivalence with inverse the twist by `c⁻¹` on both `X` and `Y`, the two 
 `G ↦ f^* (G ⊗ L_c)` and `G ↦ (f^* G) ⊗ L_{f^♯ c}` are left adjoint to isomorphic functors, hence
 isomorphic.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Modules
@@ -78,8 +86,7 @@ noncomputable def pushforwardModTwistHom :
         @HSMul.hSMul Γᵧ(preimOpen f V ⊓ preimOpen f (U i))
           (N.val.obj (op (preimOpen f V ⊓ preimOpen f (U i)))) _ _
           (pbSec f (r |ₒ (V ⊓ U i))) (modTwistComp (W := preimOpen f V) s i)
-      rw [pbSec_res]
-      rfl)
+      rw [pbSec_res])
     (fun _ _ _ _ ↦ rfl)
 
 /-- The map `(f_* N) ⊗ L_c ⟶ f_* (N ⊗ L_{f^♯ c})`, the identity on components. -/

@@ -3,14 +3,20 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
-import Oka.Algebra.Category.ModuleCat.ProjectiveDimension
-import Oka.Algebra.Category.ModuleCat.Sheaf.Free
-import Oka.Algebra.Category.ModuleCat.Sheaf.FreeResolution
-import Oka.Algebra.Category.ModuleCat.Sheaf.LocallySurjective
-import Oka.AnalyticSpace.PullbackModulesStalk
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.FaithfullyFlatStalkMap
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
+public import Oka.Algebra.Category.ModuleCat.ProjectiveDimension
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Free
+public import Oka.Algebra.Category.ModuleCat.Sheaf.FreeResolution
+public import Oka.Algebra.Category.ModuleCat.Sheaf.LocallySurjective
+public import Oka.AnalyticSpace.PullbackModulesStalk
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.FaithfullyFlatStalkMap
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Stalks of sheaves of modules on a locally ringed space
@@ -31,6 +37,8 @@ neighbourhoods.
 - `AlgebraicGeometry.LocallyRingedSpace.Hom.hasFreeResolutionLE_pullbackModules`: pullback along
   a morphism with flat stalk maps preserves finite free resolutions.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -228,7 +236,7 @@ lemma ιFree_val_app_eq_smul {I : Type u} (j : I) (W : Opens Y.toPresheafedSpace
     (SheafOfModules.ιFree (R := Y.ringSheaf) j).val.app (op W) r =
       r • PresheafOfModules.sections.eval
         ((SheafOfModules.free (R := Y.ringSheaf) I).freeHomEquiv (𝟙 _) j) (op W) := by
-  have := SheafOfModules.unitHomEquiv_symm_val_app
+  have := TauCeti.SheafOfModules.unitHomEquiv_symm_val_app
     (((SheafOfModules.free (R := Y.ringSheaf) I).freeHomEquiv (𝟙 _) j)) (op W) r
   rw [SheafOfModules.unitHomEquiv_symm_freeHomEquiv_apply, Category.comp_id] at this
   exact this

@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytic.Laurent.L1
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytic.Laurent.L1
 
 /-!
 # Toeplitz operators on Laurent series and the cohomology of `E(k)` on `ℙ¹`
@@ -48,6 +51,8 @@ operators `T` of norm less than `1`, so they depend holomorphically on holomorph
 - `Laurent.L1.differentiableOn_rinv`, `Laurent.L1.differentiableOn_recon`,
   `Laurent.L1.differentiableOn_jetIdem`: holomorphic dependence on `g` and `u`.
 -/
+
+@[expose] public section
 
 open Set Filter Metric Complex
 open scoped Topology
@@ -379,7 +384,7 @@ lemma proj_shift_of_proj {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] 
     proj W T (shift σ m x) = shift σ m x := by
   rw [proj_shift]
   congr 1
-  exact proj_of_subset hST hx
+  exact proj_of_subset (S := (· + m) ⁻¹' T) (T := S) hST hx
 
 lemma phi_inl (k : ℤ) (x : L1 V) : phi σ g k (x, 0) = x := by
   simp [phi_apply]

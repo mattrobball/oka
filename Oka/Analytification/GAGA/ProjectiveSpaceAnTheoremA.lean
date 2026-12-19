@@ -3,10 +3,16 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveSpaceAlgebraization
-import Oka.Analytification.GAGA.ProjectiveSpaceAnTwistModules
-import Oka.AlgebraicGeometry.ProjectiveSpace.SerreVanishing
-import Oka.AnalyticSpace.CohomologyModule
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ProjectiveSpaceAlgebraization
+public import Oka.Analytification.GAGA.ProjectiveSpaceAnTwistModules
+public import Oka.AlgebraicGeometry.ProjectiveSpace.SerreVanishing
+public import Oka.AnalyticSpace.CohomologyModule
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Analytic Theorem A on `ℙⁿ⁺¹_an` at the points of the hyperplane
@@ -32,6 +38,8 @@ by the last variable `Xₙ₊₁` (`mulXModZero`), with kernel `A` and cokernel 
 5. Untwisting (`isAlgGeneratedAt_of_surjective_stalk`): `M` is algebraically generated at every
    point of the hyperplane (`isAlgGeneratedAt_of_mem_range_hyperplane`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.LocallyRingedSpace
@@ -326,7 +334,7 @@ theorem exists_epi_free_twistMod_of_iso
     [hF : F.IsCoherent] (e : (analytificationModules (projectiveSpace.{u} N)).obj F ≅ C) :
     ∃ m₂ : ℕ, ∀ m : ℕ, m₂ ≤ m → ∃ (I : Type u) (_ : Finite I)
       (τ : SheafOfModules.free I ⟶ twistMod C m), Epi τ := by
-  have hq := SheafOfModules.IsCoherent.isQuasicoherent (F : ℙ(N; ULift.{u} ℂ).Modules)
+  have hq := SheafOfModules.IsCoherent.isQuasicoherent (F : ℙₒ(N; ULift.{u} ℂ).Modules)
   obtain ⟨m₂, hm₂⟩ := @ProjectiveSpace.exists_epi_freeMk_twist N (ULift.{u} ℂ) _ F hq
     hF.isFiniteType
   refine ⟨m₂, fun m hm ↦ ?_⟩
@@ -334,16 +342,16 @@ theorem exists_epi_free_twistMod_of_iso
   let an := analytificationModules (projectiveSpace.{u} N)
   haveI : Epi (C := SheafOfModules.{u}
       (projectiveSpace.{u} N).obj.left.toLocallyRingedSpace.ringSheaf)
-      (Scheme.Modules.freeMk (ProjectiveSpace.twist (F : ℙ(N; ULift.{u} ℂ).Modules) m) σ) :=
+      (Scheme.Modules.freeMk (ProjectiveSpace.twist (F : ℙₒ(N; ULift.{u} ℂ).Modules) m) σ) :=
     hσ
   have h₂ : Epi (an.map
-      (Scheme.Modules.freeMk (ProjectiveSpace.twist (F : ℙ(N; ULift.{u} ℂ).Modules) m) σ)) :=
+      (Scheme.Modules.freeMk (ProjectiveSpace.twist (F : ℙₒ(N; ULift.{u} ℂ).Modules) m) σ)) :=
     an.map_epi _
   have h₁ : Epi ((πLRS N).pullbackModulesFreeIso I).inv := inferInstance
   have h₃ : Epi (analytificationTwistIso F m ≪≫ (twistModFunctor _ m).mapIso e).hom :=
     inferInstance
   exact ⟨I, hI, ((πLRS N).pullbackModulesFreeIso I).inv ≫ an.map
-      (Scheme.Modules.freeMk (ProjectiveSpace.twist (F : ℙ(N; ULift.{u} ℂ).Modules) m) σ) ≫
+      (Scheme.Modules.freeMk (ProjectiveSpace.twist (F : ℙₒ(N; ULift.{u} ℂ).Modules) m) σ) ≫
       (analytificationTwistIso F m ≪≫ (twistModFunctor _ m).mapIso e).hom,
     @epi_comp _ _ _ _ _ _ h₁ _ (@epi_comp _ _ _ _ _ _ h₂ _ h₃)⟩
 
@@ -361,9 +369,9 @@ theorem isAlgGeneratedAt_of_surjective_stalk
       (((projectiveSpaceAn.{u} N).toLocallyRingedSpace.stalkFunctor y).map σ)) :
     IsAlgGeneratedAt M y := by
   haveI : IsNoetherianRing (ULift.{u} ℂ) := isNoetherianRing_of_ringEquiv ℂ ULift.ringEquiv.symm
-  haveI : IsLocallyNoetherian ℙ(N; ULift.{u} ℂ) :=
+  haveI : IsLocallyNoetherian ℙₒ(N; ULift.{u} ℂ) :=
     LocallyOfFiniteType.isLocallyNoetherian (ProjectiveSpace.toSpec N (ULift.{u} ℂ))
-  haveI := Scheme.isCoherent_free (X := ℙ(N; ULift.{u} ℂ)) I
+  haveI := Scheme.isCoherent_free (X := ℙₒ(N; ULift.{u} ℂ)) I
   obtain ⟨k, hk⟩ := exists_mem_stdOpenAn y
   have h : Function.Surjective
       (((projectiveSpaceAn.{u} N).toLocallyRingedSpace.stalkFunctor y).map
@@ -374,7 +382,7 @@ theorem isAlgGeneratedAt_of_surjective_stalk
   let e₂ := twistModTwistModIso M m (-(m : ℤ)) ≪≫ twistModCongr M (add_neg_cancel _) ≪≫
     twistModZeroIso M
   refine ⟨_, ProjectiveSpace.isCoherent_twist
-    (SheafOfModules.free I : ℙ(N; ULift.{u} ℂ).Modules) (-(m : ℤ)),
+    (SheafOfModules.free I : ℙₒ(N; ULift.{u} ℂ).Modules) (-(m : ℤ)),
     e₁.hom ≫ (twistModFunctor N (-(m : ℤ))).map σ ≫ e₂.hom, ?_⟩
   rw [surjective_stalk_iso_comp_iff, surjective_stalk_comp_iso_iff]
   exact h
@@ -393,7 +401,7 @@ theorem isAlgGeneratedAt_of_mem_range_hyperplane (hP : CoherentIsAlgebraic.{u} n
     (hyr : y ∈ Set.range (hyperplaneLRS.{u} n).base) :
     IsAlgGeneratedAt M y := by
   haveI : IsNoetherianRing (ULift.{u} ℂ) := isNoetherianRing_of_ringEquiv ℂ ULift.ringEquiv.symm
-  haveI : IsLocallyNoetherian ℙ(n + 1; ULift.{u} ℂ) :=
+  haveI : IsLocallyNoetherian ℙₒ(n + 1; ULift.{u} ℂ) :=
     LocallyOfFiniteType.isLocallyNoetherian (ProjectiveSpace.toSpec (n + 1) (ULift.{u} ℂ))
   let φ := mulXModZero M (Fin.last (n + 1))
   haveI := isCoherent_twistMod M (-1)

@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.GammaSpecAdjunction
-import Oka.AlgebraicGeometry.ProjectiveSpace.Points
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.GammaSpecAdjunction
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Points
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Values of sections of `𝒪_{ℙⁿ}` over a standard open at rational points
@@ -25,6 +31,8 @@ rational points; for the analytification this is done in
 - `ProjectiveSpace.restrict_toSpec_appTop`, `ProjectiveSpace.awayι_awayPoint_mem_basicOpen_iff`,
   `ProjectiveSpace.awayEval_awayXDiv`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
 
@@ -115,10 +123,10 @@ lemma awayι_awayPoint_mem_basicOpen_iff (v : Fin (n + 1) → K) (i : Fin (n + 1
     (hi : eval₂ φ v (X i) ≠ 0) (a : Away 𝒜 (X i)) :
     (Proj.awayι 𝒜 (X i) (X_mem_homogeneousSubmodule_one i) Nat.one_pos).base
         (awayPoint (φ := φ) v (X i) hi) ∈
-      ℙ(n; R).basicOpen (Proj.awayToSection 𝒜 (X i) a) ↔ awayEval (φ := φ) v (X i) hi a ≠ 0 := by
+      ℙₒ(n; R).basicOpen (Proj.awayToSection 𝒜 (X i) a) ↔ awayEval (φ := φ) v (X i) hi a ≠ 0 := by
   have hX := X_mem_homogeneousSubmodule_one (R := R) i
   have e1 : Proj.basicOpenToSpec 𝒜 (X i) ⁻¹ᵁ PrimeSpectrum.basicOpen a =
-      (U n R i).ι ⁻¹ᵁ ℙ(n; R).basicOpen (Proj.awayToSection 𝒜 (X i) a) := by
+      (U n R i).ι ⁻¹ᵁ ℙₒ(n; R).basicOpen (Proj.awayToSection 𝒜 (X i) a) := by
     rw [Proj.basicOpenToSpec, Scheme.Hom.comp_preimage, SpecMap_preimage_basicOpen,
       Scheme.Opens.toSpecΓ_preimage_basicOpen]
     rfl

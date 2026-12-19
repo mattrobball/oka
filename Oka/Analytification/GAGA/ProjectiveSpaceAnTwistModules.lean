@@ -3,9 +3,17 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.HyperplaneModules
-import Oka.AlgebraicGeometry.Modules.CocycleTwistPullbackModules
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkNakayama
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.HyperplaneModules
+public import Oka.AlgebraicGeometry.Modules.CocycleTwistPullbackModules
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalkNakayama
+
+import all Oka.Geometry.RingedSpace.LocallyRingedSpace.CocycleTwistLocal
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Twisting analytic sheaves of modules on `ℙⁿ_an`
@@ -27,6 +35,8 @@ For a sheaf of modules `M` on `ℙⁿ_an` and `m : ℤ`, the **twist** `M(m)`
   its kernel is killed by `X_l / Xₖ` (`rangeLESMul_mulXModZero`, `sMulLERange_mulXModZero`,
   `sMulKerEqZero_mulXModZero`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.LocallyRingedSpace AlgebraicGeometry.Scheme.Modules

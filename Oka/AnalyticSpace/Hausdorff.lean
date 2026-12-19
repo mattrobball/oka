@@ -3,7 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.OpenSubspace
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.OpenSubspace
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The analytic spaces this development constructs are Hausdorff
@@ -94,6 +100,8 @@ AnalyticSpace`.
   by finitely many holomorphic functions is Hausdorff.**
 - `ComplexAnalytic.t2Space_node`: the node is Hausdorff — the first singular space here to be so.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
 

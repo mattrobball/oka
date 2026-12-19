@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveGAGA
-import Oka.Analytification.GAGA.ProjectiveSpaceHom
-import Oka.Analytification.GAGA.ClosedImmersionPushforward
+module
+
+public import Oka.Analytification.GAGA.ProjectiveGAGA
+public import Oka.Analytification.GAGA.ProjectiveSpaceHom
+public import Oka.Analytification.GAGA.ClosedImmersionPushforward
 
 /-!
 # GAGA-2 for projective schemes
@@ -23,6 +25,8 @@ is identified with the map for `i_* F`, `i_* G` on `ℙⁿ`, which is bijective 
 
 `ComplexAnalytic.gaga` bundles GAGA-1 and GAGA-2.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
-import Oka.Algebra.Category.ModuleCat.Sheaf.Free
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Free
 
 /-!
 # Pullback of morphisms out of the structure sheaf
@@ -15,6 +17,8 @@ Morphisms `𝒪_X ⟶ H` are global sections of `H`, and under the adjunction `f
 it is bijective as soon as the unit is bijective on global sections
 (`AlgebraicGeometry.LocallyRingedSpace.Hom.bijective_pullbackModules_map_unit`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite
 

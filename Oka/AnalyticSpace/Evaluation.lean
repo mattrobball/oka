@@ -3,11 +3,17 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
-import Oka.AnalyticSpace.LocalModel
-import Oka.AnalyticSpace.OpenSubspace
-import Oka.MaximalIdeal
-import Oka.RingTheory.LocalRing.ResidueField.Basic
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+public import Oka.AnalyticSpace.LocalModel
+public import Oka.AnalyticSpace.OpenSubspace
+public import Oka.MaximalIdeal
+public import Oka.RingTheory.LocalRing.ResidueField.Basic
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The residue fields of a complex analytic space, and the value of a section at a point
@@ -88,6 +94,8 @@ what makes `ComplexAnalytic.AnalyticSpace.eval` computable rather than merely we
   values, and their product vanishes while neither does — so `Γ(node, 𝒪)` has zero divisors.
 -/
 
+@[expose] public section
+
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry IsLocalRing
 
 universe u
@@ -105,7 +113,7 @@ differs from its constant term by a germ vanishing at the origin. -/
 theorem isCoefficientField_algebraMap_localOkaRing :
     IsCoefficientField (algebraMap ℂ (LocalOkaRing ι)) := fun P ↦
   ⟨LocalOkaRing.constantCoeff P, by
-    rw [LocalOkaRing.mem_maximalIdeal_iff, map_sub, LocalOkaRing.constantCoeff_algebraMap,
+    rw [LocalOkaRing.mem_maximalIdeal_iff, RingHom.map_sub, LocalOkaRing.constantCoeff_algebraMap,
       sub_self]⟩
 
 @[simp]
@@ -113,7 +121,7 @@ lemma evalHom_isCoefficientField_algebraMap_localOkaRing (P : LocalOkaRing ι) :
     isCoefficientField_algebraMap_localOkaRing.evalHom P = LocalOkaRing.constantCoeff P :=
   ((isCoefficientField_algebraMap_localOkaRing.existsUnique_sub_mem_maximalIdeal P).unique
     (isCoefficientField_algebraMap_localOkaRing.sub_evalHom_mem P)
-    (by rw [LocalOkaRing.mem_maximalIdeal_iff, map_sub,
+    (by rw [LocalOkaRing.mem_maximalIdeal_iff, RingHom.map_sub,
       LocalOkaRing.constantCoeff_algebraMap, sub_self]))
 
 end LocalOkaRing

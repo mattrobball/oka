@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CocycleTwistLocal
-import Mathlib.RingTheory.Nakayama
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CocycleTwistLocal
+public import Mathlib.RingTheory.Nakayama
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Multiplication by a section on stalks, and Nakayama's lemma for sheaves of modules
@@ -37,6 +43,8 @@ morphism surjective on global sections),
 predicates `LocallyRingedSpace.RangeLESMul`, `LocallyRingedSpace.SMulKerEqZero`,
 `LocallyRingedSpace.SMulLERange` for the three conditions above.
 -/
+
+@[expose] public section
 
 universe u
 

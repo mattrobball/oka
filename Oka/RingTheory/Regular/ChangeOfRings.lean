@@ -3,9 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.Regular.Free
-import Oka.Algebra.Category.ModuleCat.ProjectiveDimension
+module
+
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.Regular.Free
+public import Oka.Algebra.Category.ModuleCat.ProjectiveDimension
+
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.GroupWithZero.Action.Regular
 
 /-!
 # Projective dimension and quotients by a regular element
@@ -29,6 +34,8 @@ the statement.
 * `ModuleCat.hasProjectiveDimensionLE_of_quotSMulTop`: change of rings.
 * `ModuleCat.HasFGGlobalDimensionLE.of_quotient`: the global statement.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -138,7 +145,7 @@ theorem hasProjectiveDimensionLE_of_quotSMulTop (hreg : IsSMulRegular R x)
     haveI := Module.finitePresentation_of_finite R K
     have hjac : x ∈ (⊥ : Ideal R).jacobson := by
       rwa [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-    haveI : Module.Free R K := (Module.free_quotSMulTop_iff_free R K hjac hK).1 inferInstance
+    haveI : Module.Free R K := (Module.free_quotSMulTop_iff_free R K (Ideal.jacobson_bot (R := R) ▸ hjac) hK).1 inferInstance
     simp only [HasProjectiveDimensionLE, zero_add, ← projective_iff_hasProjectiveDimensionLT_one,
       ← IsProjective.iff_projective]
     infer_instance

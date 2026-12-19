@@ -3,10 +3,12 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.MeasureTheory.Integral.TorusIntegral
-import Mathlib.Data.Finsupp.Encodable
-import Oka.LocalOkaRing
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.MeasureTheory.Integral.TorusIntegral
+public import Mathlib.Data.Finsupp.Encodable
+public import Oka.LocalOkaRing
 
 /-!
 # Analyticity of parametric circle integrals
@@ -94,6 +96,8 @@ with their siblings, and are consumed by `Oka/Weierstrass.lean`.
 - [Robert C. Gunning and Hugo Rossi, *Analytic functions of several complex
   variables*][gunning-rossi1965], §I.A
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Topology

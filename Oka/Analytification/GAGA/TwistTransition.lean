@@ -3,10 +3,16 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveSpaceAnFunctions
-import Oka.AlgebraicGeometry.ProjectiveSpace.AwayEval
-import Oka.AlgebraicGeometry.ProjectiveSpace.TwistSections
-import Oka.Analytification.GAGA.SheafAnalytification
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ProjectiveSpaceAnFunctions
+public import Oka.AlgebraicGeometry.ProjectiveSpace.AwayEval
+public import Oka.AlgebraicGeometry.ProjectiveSpace.TwistSections
+public import Oka.Analytification.GAGA.SheafAnalytification
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Values of pulled back sections on `ℙⁿ_an`; the transition functions of `𝒪(k)^an`
@@ -21,6 +27,8 @@ On `ℙⁿ_an` this computes the values of the pulled back sections `awayToSecti
 particular `π^♯ (Xⱼ / Xᵢ)` has value `vⱼ / vᵢ` at `[v]`, and the pulled back transition functions
 `(Xⱼ / Xᵢ)ᵏ` of `𝒪(k)` have value `(vⱼ / vᵢ)ᵏ` (`projectiveSpaceAn.evπ_cocycle_zpow`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 
@@ -131,9 +139,9 @@ theorem eval_π_awayToSection (v : Fin (n + 1) → ℂ) (hv : v ≠ 0) (i : Fin 
       (U n _ i) le_top = Proj.awayToSection 𝒜 (X i) (awayXBase _ i (ULift.up c)) :=
     restrict_toSpec_appTop (X_mem_homogeneousSubmodule_one i) Nat.one_pos (ULift.up c)
   intro hu
-  have hmem : π n (pointOfVec.{u} v hv) ∈ ℙ(n; ULift.{u} ℂ).basicOpen
+  have hmem : π n (pointOfVec.{u} v hv) ∈ ℙₒ(n; ULift.{u} ℂ).basicOpen
       (Proj.awayToSection 𝒜 (X i) (a - awayXBase _ i (ULift.up c))) := by
-    have := (Scheme.mem_basicOpen ℙ(n; ULift.{u} ℂ) _ _ _).2 hu
+    have := (Scheme.mem_basicOpen ℙₒ(n; ULift.{u} ℂ) _ _ _).2 hu
     rw [hconst] at this
     rw [map_sub]
     exact this
@@ -143,16 +151,16 @@ theorem eval_π_awayToSection (v : Fin (n + 1) → ℂ) (hv : v ≠ 0) (i : Fin 
 
 
 /-- Evaluation at `[v]` of the pullback to `ℙⁿ_an` of a section of `𝒪_{ℙⁿ}`. -/
-noncomputable def evπ {W : ℙ(n; ULift.{u} ℂ).Opens} (v : Fin (n + 1) → ℂ) (hv : v ≠ 0)
-    (hW : π n (pointOfVec.{u} v hv) ∈ W) : ℙ(n; ULift.{u} ℂ).presheaf.obj (op W) →+* ℂ :=
+noncomputable def evπ {W : ℙₒ(n; ULift.{u} ℂ).Opens} (v : Fin (n + 1) → ℂ) (hv : v ≠ 0)
+    (hW : π n (pointOfVec.{u} v hv) ∈ W) : ℙₒ(n; ULift.{u} ℂ).presheaf.obj (op W) →+* ℂ :=
   ((projectiveSpaceAn.{u} n).eval
     (U := (Opens.map (analytificationπLRS (projectiveSpace.{u} n)).base).obj W)
       (pointOfVec.{u} v hv) hW).comp
     ((analytificationπLRS (projectiveSpace.{u} n)).c.app (op W)).hom
 
-lemma evπ_restrictOpen {W W' : ℙ(n; ULift.{u} ℂ).Opens} (h : W' ≤ W) (v : Fin (n + 1) → ℂ)
+lemma evπ_restrictOpen {W W' : ℙₒ(n; ULift.{u} ℂ).Opens} (h : W' ≤ W) (v : Fin (n + 1) → ℂ)
     (hv : v ≠ 0) (hW' : π n (pointOfVec.{u} v hv) ∈ W')
-    (x : ℙ(n; ULift.{u} ℂ).presheaf.obj (op W)) :
+    (x : ℙₒ(n; ULift.{u} ℂ).presheaf.obj (op W)) :
     evπ.{u} v hv hW' (TopCat.Presheaf.restrictOpen x W' h) = evπ v hv (h hW') x := by
   have key : (analytificationπLRS (projectiveSpace.{u} n)).c.app (op W')
       (TopCat.Presheaf.restrictOpen x W' h) =

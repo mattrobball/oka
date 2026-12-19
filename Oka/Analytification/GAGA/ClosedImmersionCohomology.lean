@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ClosedImmersion
-import Oka.Analytification.GAGA.CohomologyComparison
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyBaseChange
+module
+
+public import Oka.Analytification.GAGA.ClosedImmersion
+public import Oka.Analytification.GAGA.CohomologyComparison
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyBaseChange
 
 /-!
 # The GAGA comparison map and pushforward along closed immersions
@@ -27,6 +29,8 @@ is an isomorphism, the comparison map for `i_* G` on `X` is bijective (injective
 and only if the comparison map for `G` on `Z` is
 (`ComplexAnalytic.bijective_gagaMap_pushforward_iff`).
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

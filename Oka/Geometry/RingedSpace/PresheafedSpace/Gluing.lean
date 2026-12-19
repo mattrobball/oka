@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Geometry.RingedSpace.PresheafedSpace.Gluing
-import Oka.AlgebraicGeometry.GammaSpecAdjunction
-import Oka.Geometry.RingedSpace.OpenImmersion
-import Oka.Topology.Sheaves.Stalks
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Geometry.RingedSpace.PresheafedSpace.Gluing
+public import Oka.AlgebraicGeometry.GammaSpecAdjunction
+public import Oka.Geometry.RingedSpace.OpenImmersion
+public import Oka.Topology.Sheaves.Stalks
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Open covers of a locally ringed space, and gluing morphisms out of one
@@ -98,6 +104,8 @@ with one `Iso.trans` removed.
   built by `CategoryTheory.GlueData.ofGlueData'`, which is what makes that route to a
   `AlgebraicGeometry.LocallyRingedSpace.GlueData` cheaper than building one directly.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Topology
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.CategoryTheory.Filtered.Final
-import Mathlib.Topology.Category.TopCat.Opens
+module
+
+public import Mathlib.CategoryTheory.Filtered.Final
+public import Mathlib.Topology.Category.TopCat.Opens
 
 /-!
 # `TopologicalSpace.Opens.map` is a final functor
@@ -77,6 +79,8 @@ final (`Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackFree.lean`), and for a 
 locally ringed spaces that functor is `Opens.map f.base`. So this instance is what makes
 `f^* 𝒪_Y ≅ 𝒪_X` — and, with it, "pullback sends free sheaves to free sheaves" — available at all.
 -/
+
+@[expose] public section
 
 open CategoryTheory
 

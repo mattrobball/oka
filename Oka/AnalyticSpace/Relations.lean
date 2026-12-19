@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.ComplexSpace
-import Oka.Statement
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
+module
+
+public import Oka.ComplexSpace
+public import Oka.Statement
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
 
 /-!
 # `ℂ^ι` has locally finitely generated relations, hence a coherent structure sheaf
@@ -46,6 +48,8 @@ scheme-side theorem, was kept out of the mirror tree for exactly that reason. It
 `Oka/Geometry/RingedSpace/LocallyRingedSpace/Modules.lean` and
 `Oka/Geometry/RingedSpace/LocallyRingedSpace/Coherent.lean`, unchanged.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite SheafOfModules AlgebraicGeometry
 

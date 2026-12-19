@@ -3,11 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
-import Oka.AlgebraicGeometry.Modules.AffineVanishing
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Presentation
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
-import Oka.Topology.Sheaves.Cohomology.Dimension
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+public import Oka.AlgebraicGeometry.Modules.AffineVanishing
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Presentation
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
+public import Oka.Topology.Sheaves.Cohomology.Dimension
 
 /-!
 # Quasi-coherence is local, and cohomology of quasi-coherent sheaves on affine covers
@@ -38,6 +42,8 @@ stated in the `LocallyRingedSpace.H` spelling
 `AlgebraicGeometry.Scheme.Modules.locallyRingedSpaceH_eq_zero_of_isAffineOpen_cover`).
 -/
 
+@[expose] public section
+
 universe u
 
 open CategoryTheory Limits TopologicalSpace
@@ -45,13 +51,6 @@ open CategoryTheory Limits TopologicalSpace
 namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
-
-/-- The structure sheaf is quasi-coherent (it is `free PUnit`). -/
-instance isQuasicoherent_unit : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
-  (SheafOfModules.QuasicoherentData.ofIsIso
-    (coproductUniqueIso (fun (_ : PUnit.{u + 1}) ↦ SheafOfModules.unit X.ringCatSheaf)).hom
-    (SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData
-      (M := SheafOfModules.free (R := X.ringCatSheaf) PUnit.{u + 1})).some).isQuasicoherent
 
 /-- **Quasi-coherence is local.** If `X = ⋃ᵢ Uᵢ` and `M|_{Uᵢ} ≅ Nᵢ|_{Uᵢ}` with `Nᵢ`
 quasi-coherent, then `M` is quasi-coherent. -/

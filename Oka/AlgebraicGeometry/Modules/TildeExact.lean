@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.Tilde
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.Tilde
 
 /-!
 # Exactness of `M ↦ M^~`, and finiteness of sections of restrictions to affine opens
@@ -26,6 +29,8 @@ For a commutative ring `R`:
   `Γ(Spec R, D(g))`; these are the localisations of `Γ(j^* F)` for finitely many `g` spanning the
   unit ideal.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -155,7 +160,7 @@ theorem module_finite_Γ_restrict {X : Scheme.{u}} {R : CommRingCat.{u}} (j : Sp
     obtain ⟨⟨g', i, hi⟩, rfl⟩ := hsub hg
     haveI := hσ.isFiniteType i
     let τ := SheafOfModules.GeneratingSections.restrict.{u}
-      (homOfLE ((j.image_mono hi).trans (j.image_preimage_le _))) (σ.generators i)
+      (σ.generators i) (homOfLE ((j.image_mono hi).trans (j.image_preimage_le _)))
     haveI : Finite τ.I := SheafOfModules.GeneratingSections.IsFiniteType.finite
     haveI := module_finite_sections_of_isAffineOpen F
       ((IsAffineOpen.Spec_basicOpen g').image_of_isOpenImmersion j) τ

@@ -3,9 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CompactlyZero
-import Oka.Analytification.GAGA.CousinCoordinate
-import Oka.Analytification.GAGA.ProjectiveSpaceAnAcyclic
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.CompactlyZero
+public import Oka.Analytification.GAGA.CousinCoordinate
+public import Oka.Analytification.GAGA.ProjectiveSpaceAnAcyclic
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Theorem B for the structure sheaf on `(ℂ^×)^P × ℂ^{ι \ P}`, and on the charts of `ℙⁿ_an`
@@ -35,6 +41,8 @@ i.e. on `π⁻¹(U_I)` for `I` nonempty, and `Hᵠ(ℙⁿ_an, 𝒪) = 0` for `q 
   `ComplexAnalytic.projectiveSpaceAn.subsingleton_H_structureSheafAb_of_lt`:
   `Hᵠ(ℙⁿ_an, 𝒪) = 0` for `q > n`.
 -/
+
+@[expose] public section
 
 universe u
 

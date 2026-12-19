@@ -3,9 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
-import Mathlib.Algebra.Category.ModuleCat.Basic
-import Mathlib.Algebra.BigOperators.Pi
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.Algebra.BigOperators.Pi
 
 /-!
 # Ordered cochains of the full simplex and monomially graded Čech complexes
@@ -54,6 +57,8 @@ can be applied coefficientwise to convergent Laurent series as well as to Lauren
   constant with value in the image of `π ∅`.
 -/
 
+@[expose] public section
+
 open CategoryTheory Simplicial
 
 namespace SimplexCochain
@@ -93,6 +98,7 @@ def cosimplicial : CosimplicialObject (ModuleCat.{max u v} ℤ) where
   map_id _ := rfl
   map_comp _ _ := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 variable (ι M) in
 lemma d_eq_objD (p : ℕ) (x : Cochain ι M p) :
     d p x = (AlgebraicTopology.AlternatingCofaceMapComplex.objD

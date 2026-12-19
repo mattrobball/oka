@@ -3,7 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.AffineScheme
 
 /-!
 # Twisting a sheaf of modules by a Čech 1-cocycle of units
@@ -40,7 +44,12 @@ equivalences of sections over opens `V ≤ U`), and
 `IsAffineOpen.restrictOpen_mem_nonZeroDivisors`.
 -/
 
-open CategoryTheory Limits TopologicalSpace Opposite
+@[expose] public section
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
+
+open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 
 universe u
 

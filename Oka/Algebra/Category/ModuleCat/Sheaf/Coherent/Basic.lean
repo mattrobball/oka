@@ -61,31 +61,38 @@ def HasFiniteTypeRelations (M : SheafOfModules.{u} R) (X : C) : Prop :=
 /-- A sheaf of modules `M` over a sheaf of rings `R` is *coherent* if it is of finite type
 and if, for every object `X : C` and every morphism `φ : free I ⟶ M.over X` with `I`
 finite, the kernel of `φ` is of finite type. -/
-class IsCoherent (M : SheafOfModules.{u} R) : Prop where
+class _root_.SheafOfModules.IsCoherent
+    {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
+    (M : SheafOfModules.{u} R)
+    [∀ (X : C), HasSheafify (J.over X) AddCommGrpCat.{u}]
+    [∀ (X : C), (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [∀ (X : C) (Y : Over X), HasWeakSheafify ((J.over X).over Y) AddCommGrpCat.{u}]
+    [∀ (X : C) (Y : Over X), ((J.over X).over Y).WEqualsLocallyBijective AddCommGrpCat.{u}] :
+    Prop where
   isFiniteType (M) : M.IsFiniteType
   hasFiniteTypeRelations (M) (X : C) : M.HasFiniteTypeRelations X
 
-attribute [instance] IsCoherent.isFiniteType
+attribute [instance] SheafOfModules.IsCoherent.isFiniteType
 
 variable {M : SheafOfModules.{u} R}
 
 /-- If `M` is coherent, the kernel of any morphism `free I ⟶ M.over X` with `I` finite
 is of finite type. -/
-lemma IsCoherent.isFiniteType_kernel [M.IsCoherent] {X : C} {I : Type u} [Finite I]
+lemma IsCoherent.isFiniteType_kernel [SheafOfModules.IsCoherent M] {X : C} {I : Type u} [Finite I]
     (φ : free I ⟶ M.over X) : (kernel φ).IsFiniteType :=
-  IsCoherent.hasFiniteTypeRelations M X φ
+  SheafOfModules.IsCoherent.hasFiniteTypeRelations M X φ
 
 /-- If `M` is coherent, the sheaf of relations of any finite family of generating
 sections of `M` over any object is of finite type. -/
-lemma IsCoherent.isFiniteType_kernel_π [M.IsCoherent] {X : C}
+lemma IsCoherent.isFiniteType_kernel_π [SheafOfModules.IsCoherent M] {X : C}
     (σ : (M.over X).GeneratingSections) [σ.IsFiniteType] :
     (kernel σ.π).IsFiniteType :=
   IsCoherent.isFiniteType_kernel σ.π
 
 variable (R) in
-@[inherit_doc IsCoherent]
+@[inherit_doc SheafOfModules.IsCoherent]
 abbrev isCoherent : ObjectProperty (SheafOfModules.{u} R) :=
-  IsCoherent
+  fun M ↦ SheafOfModules.IsCoherent M
 
 instance : (isCoherent R).IsClosedUnderIsomorphisms where
   of_iso {M N} e h := by
@@ -97,8 +104,8 @@ instance : (isCoherent R).IsClosedUnderIsomorphisms where
         IsCoherent.isFiniteType_kernel (φ ≫ e.inv.over X)
       exact (isFiniteType (R.over X)).prop_of_iso (kernelCompMono φ (e.inv.over X)) this
 
-lemma IsCoherent.of_iso {M N : SheafOfModules.{u} R} (e : M ≅ N) [M.IsCoherent] :
-    N.IsCoherent :=
+lemma IsCoherent.of_iso {M N : SheafOfModules.{u} R} (e : M ≅ N) [SheafOfModules.IsCoherent M] :
+    (SheafOfModules.IsCoherent N) :=
   (isCoherent R).prop_of_iso e ‹_›
 
 end SheafOfModules

@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.IdealSheaf.StalkIdeal
-import Oka.Analytification.GAGA.ClosedImmersionPushforward
+module
+
+public import Oka.AlgebraicGeometry.IdealSheaf.StalkIdeal
+public import Oka.Analytification.GAGA.ClosedImmersionPushforward
 
 /-!
 # The ideal of the analytification of a closed immersion
@@ -19,6 +21,8 @@ locally of finite type over `ℂ` (`ComplexAnalytic.SchemeLFTℂ.subscheme`), an
 ideal of `V(Iⁿ)^an` is stalkwise the `n`-th power of the ideal of `V(I)^an`
 (`ComplexAnalytic.pushforwardStalkIdeal_analytification_map_subschemeι_pow`).
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Group.Tannery
-import Oka.Analytic.Laurent.L1Holomorphic
-import Oka.Analytic.Laurent.Toeplitz
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Oka.Analytic.Laurent.L1Holomorphic
+public import Oka.Analytic.Laurent.Toeplitz
 
 /-!
 # Direct images of vector bundles under `G × ℙ¹ → G`
@@ -57,6 +59,8 @@ holomorphically on the base point (`Laurent.L1.differentiableOn_toL1`).
   `Complex.ProjectiveLineBundle.exists_jet_equiv_matrix`: the versions for transition functions
   given by invertible matrices.
 -/
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

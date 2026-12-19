@@ -3,13 +3,19 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.TheoremA
-import Oka.AlgebraicGeometry.ProjectiveSpace.Vanishing
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.TheoremA
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Vanishing
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Serre's vanishing theorem on projective space
 
-Let `R` be a noetherian ring and `F` a coherent sheaf on `ℙⁿ = ℙ(n; R)`. Then there is `m₀` such
+Let `R` be a noetherian ring and `F` a coherent sheaf on `ℙⁿ = ℙₒ(n; R)`. Then there is `m₀` such
 that `Hᵠ(ℙⁿ, F(m)) = 0` for all `q ≥ 1` and `m ≥ m₀`
 (`ProjectiveSpace.exists_H_twist_eq_zero`, and
 `ProjectiveSpace.exists_locallyRingedSpaceH_twist_eq_zero` for the `LocallyRingedSpace.H`
@@ -24,6 +30,8 @@ sequence gives `Hᵠ(F(m)) = 0`.
 We also record that cohomology of a finite coproduct of sheaves of modules vanishes if it
 vanishes on every summand (`ProjectiveSpace.H_sigma_eq_zero`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits
 open AlgebraicGeometry.Scheme.Modules
@@ -83,9 +91,9 @@ lemma H_sigma_eq_zero {X : Scheme.{u}} {I : Type u} [Finite I] (G : I → X.Modu
 
 /-- `Hᵠ(ℙⁿ, 𝒪^I(k)) = 0` for `q ≥ 1`, `I` finite and `k ≥ -n`. -/
 lemma H_succ_twist_free_eq_zero {I : Type u} [Finite I] (k : ℤ) (hk : -(n : ℤ) ≤ k) (q : ℕ)
-    (x : TopCat.Sheaf.H ((SheafOfModules.toSheaf ℙ(n; R).ringCatSheaf).obj
+    (x : TopCat.Sheaf.H ((SheafOfModules.toSheaf ℙₒ(n; R).ringCatSheaf).obj
       (twist (SheafOfModules.free I) k)) (q + 1)) : x = 0 := by
-  let T := Scheme.Modules.toAbFunctor ℙ(n; R)
+  let T := Scheme.Modules.toAbFunctor ℙₒ(n; R)
   let e := T.mapIso (twistFreeIso (n := n) (R := R) I k)
   have hx : x = TopCat.Sheaf.H.map e.inv (q + 1) (TopCat.Sheaf.H.map e.hom (q + 1) x) := by
     rw [← TopCat.Sheaf.H.map_comp_apply, e.hom_inv_id, TopCat.Sheaf.H.map_id_apply]
@@ -97,9 +105,9 @@ lemma H_succ_twist_free_eq_zero {I : Type u} [Finite I] (k : ℤ) (hk : -(n : �
 /-- The descending induction behind Serre's vanishing theorem: for every coherent `F` there is
 `m₀` with `Hᵠ⁺¹(ℙⁿ, F(m)) = 0` whenever `m ≥ m₀` and `n + 1 ≤ q + 1 + k`. -/
 theorem exists_H_twist_eq_zero_aux [IsNoetherianRing R] (k : ℕ) :
-    ∀ (F : ℙ(n; R).Modules) [F.IsCoherent], ∃ m₀ : ℤ, ∀ m : ℤ, m₀ ≤ m → ∀ q : ℕ,
+    ∀ (F : ℙₒ(n; R).Modules) [F.IsCoherent], ∃ m₀ : ℤ, ∀ m : ℤ, m₀ ≤ m → ∀ q : ℕ,
       n + 1 ≤ q + 1 + k → ∀ x : TopCat.Sheaf.H
-        ((SheafOfModules.toSheaf ℙ(n; R).ringCatSheaf).obj (twist F m)) (q + 1), x = 0 := by
+        ((SheafOfModules.toSheaf ℙₒ(n; R).ringCatSheaf).obj (twist F m)) (q + 1), x = 0 := by
   induction k with
   | zero =>
     intro F _
@@ -112,17 +120,17 @@ theorem exists_H_twist_eq_zero_aux [IsNoetherianRing R] (k : ℕ) :
     obtain ⟨I, _, π, _, -, hK⟩ := hm₁ m₁ le_rfl
     obtain ⟨m₂, hm₂⟩ := ih (kernel π)
     refine ⟨max m₂ ((m₁ : ℤ) - n), fun m hm q hq x ↦ ?_⟩
-    let S : ShortComplex ℙ(n; R).Modules := ShortComplex.mk (kernel.ι π) π (kernel.condition π)
+    let S : ShortComplex ℙₒ(n; R).Modules := ShortComplex.mk (kernel.ι π) π (kernel.condition π)
     have hS : S.ShortExact :=
       ShortComplex.ShortExact.mk' (ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel π))
         inferInstance inferInstance
     have hS' := (hS.map_of_exact (twistFunctor n R m)).map_of_exact
-      (Scheme.Modules.toAbFunctor ℙ(n; R))
+      (Scheme.Modules.toAbFunctor ℙₒ(n; R))
     have hδ : TopCat.Sheaf.H.δ hS' (q + 1) (q + 2) rfl x = 0 :=
       hm₂ m (le_of_max_le_left hm) (q + 1) (by omega) _
     obtain ⟨y, hyx⟩ := (TopCat.Sheaf.H.exact₃ hS' (q + 1) (q + 2) rfl x).1 hδ
-    have e := twistTwistIso (SheafOfModules.free I : ℙ(n; R).Modules) (-(m₁ : ℤ)) m
-    let T := Scheme.Modules.toAbFunctor ℙ(n; R)
+    have e := twistTwistIso (SheafOfModules.free I : ℙₒ(n; R).Modules) (-(m₁ : ℤ)) m
+    let T := Scheme.Modules.toAbFunctor ℙₒ(n; R)
     let e' := T.mapIso e
     have hy : ∀ z : TopCat.Sheaf.H (T.obj (twist (twist (SheafOfModules.free I) (-(m₁ : ℤ))) m))
         (q + 1), z = 0 := by
@@ -136,18 +144,18 @@ theorem exists_H_twist_eq_zero_aux [IsNoetherianRing R] (k : ℕ) :
     rw [← hyx, hy y]
     exact map_zero _
 
-/-- **Serre's vanishing theorem on `ℙⁿ`**: for a coherent sheaf `F` on `ℙ(n; R)` with `R`
+/-- **Serre's vanishing theorem on `ℙⁿ`**: for a coherent sheaf `F` on `ℙₒ(n; R)` with `R`
 noetherian there is `m₀` such that `Hᵠ(ℙⁿ, F(m)) = 0` for all `q ≥ 1` and `m ≥ m₀`. -/
-theorem exists_H_twist_eq_zero [IsNoetherianRing R] (F : ℙ(n; R).Modules) [F.IsCoherent] :
+theorem exists_H_twist_eq_zero [IsNoetherianRing R] (F : ℙₒ(n; R).Modules) [F.IsCoherent] :
     ∃ m₀ : ℤ, ∀ m : ℤ, m₀ ≤ m → ∀ q : ℕ, ∀ x : TopCat.Sheaf.H
-      ((SheafOfModules.toSheaf ℙ(n; R).ringCatSheaf).obj (twist F m)) (q + 1), x = 0 := by
+      ((SheafOfModules.toSheaf ℙₒ(n; R).ringCatSheaf).obj (twist F m)) (q + 1), x = 0 := by
   obtain ⟨m₀, h⟩ := exists_H_twist_eq_zero_aux n F
   exact ⟨m₀, fun m hm q ↦ h m hm q (by omega)⟩
 
 /-- **Serre's vanishing theorem on `ℙⁿ`**, in the `LocallyRingedSpace.H` spelling. -/
-theorem exists_locallyRingedSpaceH_twist_eq_zero [IsNoetherianRing R] (F : ℙ(n; R).Modules)
+theorem exists_locallyRingedSpaceH_twist_eq_zero [IsNoetherianRing R] (F : ℙₒ(n; R).Modules)
     [F.IsCoherent] : ∃ m₀ : ℤ, ∀ m : ℤ, m₀ ≤ m → ∀ q : ℕ,
-      ∀ x : LocallyRingedSpace.H (Y := ℙ(n; R).toLocallyRingedSpace) (twist F m) (q + 1),
+      ∀ x : LocallyRingedSpace.H (Y := ℙₒ(n; R).toLocallyRingedSpace) (twist F m) (q + 1),
         x = 0 :=
   exists_H_twist_eq_zero F
 

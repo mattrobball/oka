@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Refinement
 
 /-!
 # Finiteness of presentations: binding, mapping, and restricting along a morphism of the site
@@ -143,7 +145,7 @@ is.**
 
 ## Main results
 
-- `SheafOfModules.QuasicoherentData.isFinitePresentation_bind`
+- `Oka.SheafOfModules.QuasicoherentData.isFinitePresentation_bind`
 - `SheafOfModules.Presentation.isFinite_restrict`
 - `SheafOfModules.Presentation.isFinitePresentation`
 -/
@@ -172,7 +174,7 @@ equivalence, and reading through an equivalence leaves the index types of the ge
 the relations alone; `SheafOfModules.Presentation.IsFinite` asks for nothing else, so each field
 is the corresponding field of the source. See the module docstring on why `infer_instance` does
 not do this by itself. -/
-instance QuasicoherentData.isFinitePresentation_bind (M : SheafOfModules.{u} R) {I : Type u}
+instance _root_.Oka.SheafOfModules.QuasicoherentData.isFinitePresentation_bind (M : SheafOfModules.{u} R) {I : Type u}
     (X : I → C) (hX : J.CoversTop X) (D : Π i, QuasicoherentData (M.over (X i)))
     [∀ i, (D i).IsFinitePresentation] :
     (QuasicoherentData.bind M X hX D).IsFinitePresentation where
@@ -210,7 +212,7 @@ noncomputable def Presentation.restrict {M : SheafOfModules.{u} R} {X Y : C} (f 
 type.
 
 The two fields are the source's, exactly as for
-`SheafOfModules.QuasicoherentData.isFinitePresentation_bind` and for the same reason. **They are
+`Oka.SheafOfModules.QuasicoherentData.isFinitePresentation_bind` and for the same reason. **They are
 given rather than left to `unfold` followed by `infer_instance`**, which is what
 `SheafOfModules.GeneratingSections.isFiniteType_restrict` does: after `unfold` the goal is
 `SheafOfModules.Presentation.ofIsIso`'s, whose `IsFinite` instance Mathlib does state, and search
@@ -241,22 +243,6 @@ instance Presentation.isFinitePresentation_quasicoherentData {M : SheafOfModules
   isFinite_presentation _ :=
     { isFiniteType_generators := ⟨inferInstanceAs (Finite P.generators.I)⟩
       isFiniteType_relations := ⟨inferInstanceAs (Finite P.relations.I)⟩ }
-
-/-- **A sheaf with a finite global presentation is of finite presentation.**
-
-The finite analogue of `SheafOfModules.Presentation.isQuasicoherent`, and the trivial covering is
-the whole of it. It is stated because it is what relates the two shapes a theorem about finite
-presentations can take — a hypothesis of a global `SheafOfModules.Presentation` that is finite,
-and Mathlib's class `SheafOfModules.IsFinitePresentation` — and without it a theorem at the class
-cannot be checked against a sheaf that was *built* as a cokernel of finite free sheaves, which is
-the only kind this repository has on a `Spec`.
-
-**Not an instance.** A `SheafOfModules.Presentation` is data and is not found by search, so this
-would be a hypothesis-free instance that can never fire; it is applied at a presentation in
-hand. -/
-theorem Presentation.isFinitePresentation {M : SheafOfModules.{u} R} (P : M.Presentation)
-    [P.IsFinite] : M.IsFinitePresentation :=
-  ⟨⟨P.quasicoherentData, inferInstance⟩⟩
 
 end globalPresentation
 

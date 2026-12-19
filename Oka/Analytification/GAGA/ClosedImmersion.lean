@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Oka.Analytification.GAGA.SheafAnalytification
-import Oka.AnalyticSpace.ZeroLocus
-import Oka.AnalyticSpace.Factorisation
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Oka.Analytification.GAGA.SheafAnalytification
+public import Oka.AnalyticSpace.ZeroLocus
+public import Oka.AnalyticSpace.Factorisation
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The analytification of a closed immersion
@@ -39,6 +45,8 @@ points (`ComplexAnalytic.existsUnique_analytification_map_eq`,
 Finally, `ComplexAnalytic.analytificationPushforwardBaseChange` is the base change morphism
 `(i_* G)^an ⟶ (i^an)_* (G^an)` for sheaves of modules, defined for any morphism `i`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 

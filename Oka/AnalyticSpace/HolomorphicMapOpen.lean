@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.HomToComplex
-import Oka.AnalyticSpace.OpenSubspace
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.HomToComplex
+public import Oka.AnalyticSpace.OpenSubspace
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Holomorphic maps out of an open subset of `ℂ^n`
@@ -66,6 +72,8 @@ continuity.
 - `ComplexAnalytic.AnalyticSpace.exists_hom_complexLine_restrict`: every global section of
   `𝒪_{ℂ^n|V}` is the pullback of the coordinate along a morphism `ℂ^n|V ⟶ ℂ`.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
 

@@ -3,9 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveSpaceGAGA3
-import Oka.Analytification.GAGA.TwistTransition
-import Oka.AlgebraicGeometry.ProjectiveSpace.LinearSubst
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ProjectiveSpaceGAGA3
+public import Oka.Analytification.GAGA.TwistTransition
+public import Oka.AlgebraicGeometry.ProjectiveSpace.LinearSubst
 
 /-!
 # The translates of the hyperplane cover `ℙⁿ⁺¹_an`
@@ -25,6 +28,8 @@ off the hyperplane its germ would be a unit.
 Consequently, GAGA-3 on `ℙⁿ` holds given only finite-dimensionality of `H¹` of coherent sheaves
 (`ComplexAnalytic.gaga₃_projectiveSpace`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace MvPolynomial HomogeneousLocalization
 open AlgebraicGeometry.ProjectiveSpace
@@ -75,7 +80,7 @@ variable {n : ℕ}
 of `Xₙ₊₁ / Xₖ` is not a unit lies on the hyperplane `ℙⁿ_an`. -/
 theorem mem_range_hyperplaneLRS_of_not_isUnit (z : projectiveSpaceAn.{u} (n + 1))
     (k : Fin (n + 1 + 1)) (hz : (πLRS (n + 1)).base z ∈ U (n + 1) (ULift.{u} ℂ) k)
-    (h : ¬ IsUnit (ℙ(n + 1; ULift.{u} ℂ).presheaf.germ _ _ hz (xDiv k (Fin.last _)))) :
+    (h : ¬ IsUnit (ℙₒ(n + 1; ULift.{u} ℂ).presheaf.germ _ _ hz (xDiv k (Fin.last _)))) :
     z ∈ Set.range (hyperplaneLRS.{u} n).base := by
   by_contra hz'
   have htop := (hyperplaneLRS.{u} n).pushforwardStalkIdeal_eq_top
@@ -108,18 +113,18 @@ theorem mem_range_of_linearSubst
   refine mem_range_hyperplaneLRS_of_not_isUnit _ k (hnat ▸ hfp) ?_
   intro hu
   -- transport the unit along the stalk map of `f`
-  have key : ∀ (q : ℙ(n + 1; ULift.{u} ℂ)) (hq : q ∈ U (n + 1) (ULift.{u} ℂ) k),
+  have key : ∀ (q : ℙₒ(n + 1; ULift.{u} ℂ)) (hq : q ∈ U (n + 1) (ULift.{u} ℂ) k),
       q = f.base ((πLRS (n + 1)).base y) →
-      IsUnit (ℙ(n + 1; ULift.{u} ℂ).presheaf.germ _ q hq (xDiv k (Fin.last _))) →
-      IsUnit (ℙ(n + 1; ULift.{u} ℂ).presheaf.germ _ _ hfp (xDiv k (Fin.last _))) := by
+      IsUnit (ℙₒ(n + 1; ULift.{u} ℂ).presheaf.germ _ q hq (xDiv k (Fin.last _))) →
+      IsUnit (ℙₒ(n + 1; ULift.{u} ℂ).presheaf.germ _ _ hfp (xDiv k (Fin.last _))) := by
     rintro q hq rfl h
     exact h
   have hu' := key _ _ hnat hu
   have hu₂ := hu'.map (f.stalkMap ((πLRS (n + 1)).base y)).hom
   rw [Scheme.Hom.germ_stalkMap_apply] at hu₂
-  have hres : ℙ(n + 1; ULift.{u} ℂ).presheaf.germ (f ⁻¹ᵁ U (n + 1) (ULift.{u} ℂ) k)
+  have hres : ℙₒ(n + 1; ULift.{u} ℂ).presheaf.germ (f ⁻¹ᵁ U (n + 1) (ULift.{u} ℂ) k)
       ((πLRS (n + 1)).base y) hfp (f.app _ (xDiv k (Fin.last _))) =
-      ℙ(n + 1; ULift.{u} ℂ).presheaf.germ (U (n + 1) (ULift.{u} ℂ) j) _ hp
+      ℙₒ(n + 1; ULift.{u} ℂ).presheaf.germ (U (n + 1) (ULift.{u} ℂ) j) _ hp
         (f.appLE _ _ hpre.ge (xDiv k (Fin.last _))) :=
     (TopCat.Presheaf.germ_res_apply _ (homOfLE hpre.ge) _ hp _).symm
   rw [hres, linearSubstMap_appLE_xDiv ψ hψ hkj] at hu₂

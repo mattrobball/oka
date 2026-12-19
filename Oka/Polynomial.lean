@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Oka.StructureSheaf
+module
+
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Oka.StructureSheaf
 
 /-!
 # Polynomials are holomorphic
@@ -31,6 +33,8 @@ here is the plain one: a polynomial function is holomorphic.
 - `OkaRing.restrict_ofMvPolynomial`: `ofMvPolynomial` is compatible with restriction, i.e. it is
   a map of presheaves of `ℂ`-algebras from the constant presheaf `MvPolynomial ι ℂ`.
 -/
+
+@[expose] public section
 
 open TopologicalSpace
 

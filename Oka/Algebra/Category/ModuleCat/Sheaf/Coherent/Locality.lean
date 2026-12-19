@@ -117,7 +117,7 @@ lemma IsCoherent.of_coversTop (M : SheafOfModules.{u} R) {I : Type u}
     (X : I → C) (hX : J.CoversTop X)
     [∀ i, IsCoherent (R := R.over (X i)) (M.over (X i))] :
     M.IsCoherent where
-  isFiniteType := .of_coversTop M X hX
+  isFiniteType := .oka_of_coversTop M X hX
   hasFiniteTypeRelations W := by
     intro I' _ ψ
     haveI (t : (i : I) × (V : C) × (V ⟶ X i) × (V ⟶ W)) :
@@ -127,6 +127,6 @@ lemma IsCoherent.of_coversTop (M : SheafOfModules.{u} R) {I : Type u}
       refine isFiniteType_over_kernel_of_hasFiniteTypeRelations ψ w ?_
       exact HasFiniteTypeRelations.of_overOver (Y := Over.mk g)
         (IsCoherent.hasFiniteTypeRelations (M.over (X i)) (Over.mk g))
-    exact IsFiniteType.of_coversTop (kernel ψ) _ (hX.over' W)
+    exact IsFiniteType.oka_of_coversTop (kernel ψ) _ (hX.over' W)
 
 end SheafOfModules

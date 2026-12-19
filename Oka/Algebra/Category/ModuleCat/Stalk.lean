@@ -3,7 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Algebra.Category.ModuleCat.Stalk
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Stalk
 
 /-!
 # The stalk of a presheaf of modules, as a functor
@@ -40,6 +43,8 @@ rings. It is also the spelling `AlgebraicGeometry.LocallyRingedSpace.ringSheaf` 
 - `PresheafOfModules.stalkFunctor_map_germ`: it sends a germ to a germ.
 -/
 
+@[expose] public section
+
 open CategoryTheory TopologicalSpace Opposite Limits
 
 universe u
@@ -50,6 +55,7 @@ namespace PresheafOfModules
 
 variable {X : TopCat.{u}} {R : X.Presheaf CommRingCat.{u}} (x : X)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The stalk of a presheaf of modules at a point, as a functor. -/
 def stalkFunctor :
     PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}) ⥤

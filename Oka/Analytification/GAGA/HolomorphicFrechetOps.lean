@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.HolomorphicFrechet
+module
+
+public import Oka.Analytification.GAGA.HolomorphicFrechet
 
 /-!
 # Continuous operations on the Fréchet space of holomorphic functions
@@ -19,6 +21,8 @@ continuous linear maps:
 - `Matrix.toOkaCLM A : (n → OkaRing U) →L[ℂ] (m → OkaRing U)`, the map `f ↦ A *ᵥ f` given by a
   matrix of holomorphic functions, i.e. a morphism of free `𝒪`-modules on sections over `U`.
 -/
+
+@[expose] public section
 
 open Set Topology TopologicalSpace
 

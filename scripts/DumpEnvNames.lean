@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka
+module
+
+public import Oka
 
 /-!
 # Environment name dump, for `scripts/check_docstring_names.py`
@@ -38,6 +40,8 @@ under which any tail whatsoever passed unchecked. See taxis #1326 for the contro
 tag still parses; the checker says on stderr that it cannot tell modules from declarations in
 that case rather than silently reverting to the old behaviour.
 -/
+
+@[expose] public section
 
 open Lean Elab Command in
 run_cmd do

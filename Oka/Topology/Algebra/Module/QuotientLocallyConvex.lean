@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.Maps.OpenQuotient
+module
+
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.Maps.OpenQuotient
 
 /-!
 # Local convexity passes to open quotients
@@ -14,6 +16,8 @@ topological vector space) and `E` is locally convex, then so is `F`
 (`LocallyConvexSpace.of_isOpenQuotientMap`): neighbourhoods of `f x` are images of
 neighbourhoods of `x`, and images of convex sets under linear maps are convex.
 -/
+
+@[expose] public section
 
 open Topology Filter Set
 

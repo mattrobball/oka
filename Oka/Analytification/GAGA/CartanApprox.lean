@@ -3,8 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Oka.Analytification.GAGA.CartanNearOne
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Topology.Algebra.Group.Units
+public import Oka.Analytification.GAGA.CartanNearOne
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Approximation of invertible holomorphic functions by entire ones
@@ -32,6 +39,8 @@ holomorphic logarithm `Complex.exists_local_log` near `1`.
 - `Complex.exists_local_log`: a holomorphic logarithm near `1`.
 - `Complex.exists_approx_isUnit`: **approximation by entire invertible functions.**
 -/
+
+@[expose] public section
 
 open Set Filter Metric NormedSpace
 open scoped Topology Ring
@@ -305,9 +314,10 @@ theorem exists_approx_isUnit {p q : ℂ} (hre : p.re ≤ q.re) (him : p.im ≤ q
     hF.comp (by simp only [hdil_def]; fun_prop : Differentiable ℂ (dil t)).differentiableOn
       fun x hx ↦ hTU (hOT (hdilO t x hx))
   have hFt_unit : ∀ t, ∀ x ∈ T, IsUnit (Ft t x) := fun t x hx ↦ hFu _ (hTU (hdilT t x hx))
-  have hFt_contT : ∀ t, ContinuousOn (Ft t) T := fun t ↦
-    hFt_cont.comp (continuous_const.prodMk continuous_id).continuousOn
-      fun x hx ↦ ⟨mem_univ _, hx⟩
+  have hFt_contT : ∀ t, ContinuousOn (Ft t) T := fun t ↦ by
+    have h := hFt_cont.comp (f := fun x : ℂ × E ↦ ((t, x) : ℝ × (ℂ × E)))
+      (continuous_const.prodMk continuous_id).continuousOn fun x hx ↦ ⟨mem_univ _, hx⟩
+    exact h
   have hST : ∀ x : S, (x : ℂ × E) ∈ T := fun x ↦ hOT (hSO x.2)
   set φ : ℝ → C(S, 𝔸)ˣ := fun t ↦ unitOfIsUnit ⟨fun x ↦ Ft t x,
     (hFt_contT t).comp_continuous continuous_subtype_val hST⟩ fun x ↦ hFt_unit t x (hST x)
@@ -323,7 +333,8 @@ theorem exists_approx_isUnit {p q : ℂ} (hre : p.re ≤ q.re) (him : p.im ≤ q
       have h1 := NormedRing.inverse_continuousAt (hFt_unit t y.2 hy.2).unit
       rw [IsUnit.unit_spec] at h1
       exact ContinuousAt.comp_continuousWithinAt (f := fun y : ℝ × (ℂ × E) ↦ Ft t y.2) (x := y) h1
-        ((hFt_contT t).comp continuousOn_snd (fun y hy ↦ hy.2) y hy)
+        ((hFt_contT t).comp continuousOn_snd
+          (fun y (hy : y ∈ univ ×ˢ T) ↦ hy.2) y hy)
     have hΦc : ContinuousOn Φ (univ ×ˢ T) := hinv.mul hFt_cont
     have hnear : ∀ᶠ s in 𝓝 t, ∀ y ∈ T, y ∈ T → ‖Φ (s, y) - 1‖ < r := by
       refine hTc.eventually_forall_of_forall_eventually fun y hy ↦ ?_

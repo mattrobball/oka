@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.RingHom.FaithfullyFlat
-import Oka.RingTheory.Flat.Quotient
+module
+
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import Oka.RingTheory.Flat.Quotient
 
 /-!
 # Quotienting a faithfully flat ring map by an ideal of the source
@@ -37,6 +39,8 @@ belongs where `RingHom.FaithfullyFlat` is defined.
 
 - `RingHom.FaithfullyFlat.quotIdealMap`: `A ⧸ I → B ⧸ I B` is faithfully flat.
 -/
+
+@[expose] public section
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 

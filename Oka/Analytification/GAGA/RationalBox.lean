@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.TheoremBBox
-import Oka.AnalyticSpace.CoherentSectionModel
+module
+
+public import Oka.Analytification.GAGA.TheoremBBox
+public import Oka.AnalyticSpace.CoherentSectionModel
 
 /-!
 # Open boxes with rational corners
@@ -15,6 +17,8 @@ closure is compact and contained in a bigger rational box inside `O`
 (`Complex.exists_ratBox_subset`). The structure sheaf is acyclic on (chart images of) open boxes
 (`ComplexAnalytic.structureAcyclic_chartOpen_ratBox`), by Theorem B for boxes.
 -/
+
+@[expose] public section
 
 universe u
 

@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.Leray
-import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Topology.Sheaves.Cohomology.Leray
+public import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Cohomology classes vanish locally
@@ -31,6 +37,8 @@ a class is the image of a section of `I/F`, which lifts locally to `I`; in highe
 `Extᵠ⁺¹(ℤ[U], F)` is the image of `Extᵠ(ℤ[U], I/F)` under the connecting map, which commutes
 with restriction.
 -/
+
+@[expose] public section
 
 universe u
 

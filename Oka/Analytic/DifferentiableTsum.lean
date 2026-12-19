@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytic.ParametricCircleIntegral
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytic.ParametricCircleIntegral
 
 /-!
 # Series of holomorphic functions of several variables
@@ -23,6 +26,8 @@ formula is analytic (`analyticAt_of_cauchyRepr`).
   dominated by a summable sequence.
 - `differentiableOn_tsum_of_locally_summable`: the Weierstrass theorem for series.
 -/
+
+@[expose] public section
 
 open Complex Metric Set MeasureTheory
 open scoped Topology
@@ -109,7 +114,7 @@ theorem differentiableOn_tsum_of_locally_summable {ι : Type*} [Countable ι] {m
         ∏ i, (ρ - ‖y i‖)⁻¹ := by
       intro θ
       rw [norm_prod]
-      refine Finset.prod_le_prod (fun i _ ↦ norm_nonneg _) fun i _ ↦ ?_
+      refine Finset.prod_le_prod₀ (fun i _ ↦ norm_nonneg _) fun i _ ↦ ?_
       rw [norm_inv]
       have h2 := norm_sub_norm_le (torusMap (0 : Fin m → ℂ) (fun _ ↦ ρ) θ i) (y i)
       rw [hnorm] at h2

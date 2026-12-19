@@ -3,7 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.Basic
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.Basic
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Points of projective space with values in a field
@@ -11,7 +17,7 @@ import Oka.AlgebraicGeometry.ProjectiveSpace.Basic
 Let `φ : R →+* K` be a ring map to a field. A vector `z ∈ Kⁿ` gives the point `evalPoint φ z` of
 `𝔸ⁿ_R = Spec R[Y₀, …, Yₙ₋₁]`, the kernel of evaluation at `z`. For `v ∈ Kⁿ⁺¹` with `vᵢ ≠ 0`, the
 standard chart `i` sends the point of the dehomogenised vector `(v_{i.succAbove m} / vᵢ)ₘ` to a
-point of `ℙ(n; R)` which lies in `U j` exactly when `vⱼ ≠ 0`
+point of `ℙₒ(n; R)` which lies in `U j` exactly when `vⱼ ≠ 0`
 (`chart_base_evalPoint_mem_U_iff`), and which does not depend on the chart
 (`chart_base_evalPoint_eq`): these are the chart transition maps `z ↦ (zₖ / zⱼ)` in coordinates.
 
@@ -20,6 +26,8 @@ The proof of independence goes through the degree-zero localisation at `Xᵢ X�
 with `HomogeneousLocalization.awayMap`, so both charts factor through `Spec A_(Xᵢ Xⱼ)`
 (`Proj.SpecMap_awayMap_awayι`).
 -/
+
+@[expose] public section
 
 open CategoryTheory MvPolynomial HomogeneousLocalization
 
@@ -78,7 +86,7 @@ lemma dehomogenizeVec_insertNth (i : Fin (n + 1)) (z : Fin n → K) :
 
 /-- Evaluating the dehomogenisation of `Xⱼ` at the dehomogenised vector gives `vⱼ / vᵢ`. -/
 lemma eval₂_dehomogenize_X (i j : Fin (n + 1)) (v : Fin (n + 1) → K) (hi : v i ≠ 0) :
-    eval₂ φ (dehomogenizeVec i v) (dehomogenize R i (X j)) = v j / v i := by
+    eval₂ φ (dehomogenizeVec i v) (TauCeti.dehomogenize (R := R) i (X j)) = v j / v i := by
   obtain rfl | ⟨m, rfl⟩ := Fin.eq_self_or_eq_succAbove i j
   · simp [div_self hi]
   · simp [dehomogenizeVec]
@@ -88,7 +96,7 @@ lemma chart_base_evalPoint_mem_U_iff (i j : Fin (n + 1)) (v : Fin (n + 1) → K)
     (chart (R := R) i).base (evalPoint φ (dehomogenizeVec i v)) ∈ U n R j ↔ v j ≠ 0 := by
   change evalPoint φ (dehomogenizeVec i v) ∈ chart i ⁻¹ᵁ U n R j ↔ _
   rw [chart_preimage_U]
-  change dehomogenize R i (X j) ∉
+  change TauCeti.dehomogenize (R := R) i (X j) ∉
       (show PrimeSpectrum (MvPolynomial (Fin n) R) from
         evalPoint φ (dehomogenizeVec i v)).asIdeal ↔ _
   rw [mem_evalPoint_asIdeal_iff, eval₂_dehomogenize_X φ i j v hi]
@@ -179,7 +187,7 @@ lemma awayι_base_awayPoint_eq_mul (v : Fin (n + 1) → K) {f g x : MvPolynomial
 variable (φ)
 
 /-- **The chart transition maps in coordinates**: for `vᵢ ≠ 0` and `vⱼ ≠ 0`, the charts `i` and
-`j` send the dehomogenisations of `v` at `i` and at `j` to the same point of `ℙ(n; R)`. -/
+`j` send the dehomogenisations of `v` at `i` and at `j` to the same point of `ℙₒ(n; R)`. -/
 lemma chart_base_evalPoint_eq (i j : Fin (n + 1)) (v : Fin (n + 1) → K) (hi : v i ≠ 0)
     (hj : v j ≠ 0) :
     (chart (R := R) i).base (evalPoint φ (dehomogenizeVec i v)) =

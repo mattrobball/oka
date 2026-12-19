@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.Sheaf
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Presentation
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.Sheaf
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Presentation
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesComp
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Coherent sheaves on a scheme are locally cokernels of finite free sheaves
@@ -23,6 +29,8 @@ identified by `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoRestrictModule
 is expressed by a colimit cokernel cofork rather than by `CategoryTheory.Limits.cokernel`, so that
 no comparison of the colimit instances of the two spellings is needed.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace
 

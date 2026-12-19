@@ -3,12 +3,18 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CohomologyComparison
-import Oka.Analytification.GAGA.ProjectiveSpace
-import Oka.AlgebraicGeometry.ProjectiveSpace.TheoremA
-import Oka.AlgebraicGeometry.Modules.CocycleTwistPullbackModules
-import Oka.CategoryTheory.Functor.MapBijective
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.PullbackModulesUnitHom
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.CohomologyComparison
+public import Oka.Analytification.GAGA.ProjectiveSpace
+public import Oka.AlgebraicGeometry.ProjectiveSpace.TheoremA
+public import Oka.AlgebraicGeometry.Modules.CocycleTwistPullbackModules
+public import Oka.CategoryTheory.Functor.MapBijective
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.PullbackModulesUnitHom
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # GAGA for morphisms of coherent sheaves on `ℙⁿ`
@@ -30,6 +36,8 @@ The proof is Serre's:
    `K`; injectivity for all coherent `F` follows, and then surjectivity from injectivity for
    `K`, since analytification is right exact.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry Opposite
 
@@ -63,7 +71,7 @@ variable {n : ℕ}
 include h0
 
 /-- GAGA-2 for `F = O(k)` on `ℙⁿ`, assuming GAGA in degree `0`. -/
-lemma bijective_analytificationModules_map_twistingSheaf (k : ℤ) (G : ℙ(n; ULift.{u} ℂ).Modules)
+lemma bijective_analytificationModules_map_twistingSheaf (k : ℤ) (G : ℙₒ(n; ULift.{u} ℂ).Modules)
     [G.IsCoherent] :
     Function.Bijective ((analytificationModules (projectiveSpace.{u} n)).map :
       (ProjectiveSpace.twistingSheaf n (ULift.{u} ℂ) k ⟶ G) → _) := by
@@ -71,7 +79,7 @@ lemma bijective_analytificationModules_map_twistingSheaf (k : ℤ) (G : ℙ(n; U
   have hU := ProjectiveSpace.iSup_U n (ULift.{u} ℂ)
   let e := LocallyRingedSpace.pullbackModulesTwistIso
     (analytificationπLRS (projectiveSpace.{u} n)) c hU
-  refine Functor.bijective_map_of_natIso (C := ℙ(n; ULift.{u} ℂ).Modules)
+  refine Functor.bijective_map_of_natIso (C := ℙₒ(n; ULift.{u} ℂ).Modules)
     (hTfull := (Scheme.Modules.twistEquivalence c hU).full_functor)
     (hTfaith := (Scheme.Modules.twistEquivalence c hU).faithful_functor)
     (hT' := (LocallyRingedSpace.modTwistEquivalence
@@ -83,13 +91,13 @@ lemma bijective_analytificationModules_map_twistingSheaf (k : ℤ) (G : ℙ(n; U
     ProjectiveSpace.twistTwistIso _ k (-k) ≪≫
       (Scheme.Modules.twistFunctorCongr (congrArg (_ ^ ·) (add_neg_cancel k))).app _ ≪≫
       ProjectiveSpace.twistZeroIso _
-  exact Functor.bijective_map_of_iso_left (C := ℙ(n; ULift.{u} ℂ).Modules) _ iso.symm _
+  exact Functor.bijective_map_of_iso_left (C := ℙₒ(n; ULift.{u} ℂ).Modules) _ iso.symm _
     (bijective_analytificationModules_map_unit _ _
       (h0 _ (ProjectiveSpace.isCoherent_twist G (-k))))
 
 /-- GAGA-2 for `F = 𝒪^I(m)` on `ℙⁿ`, assuming GAGA in degree `0`. -/
 lemma bijective_analytificationModules_map_twist_free (I : Type u) (m : ℤ)
-    (G : ℙ(n; ULift.{u} ℂ).Modules) [G.IsCoherent] :
+    (G : ℙₒ(n; ULift.{u} ℂ).Modules) [G.IsCoherent] :
     Function.Bijective ((analytificationModules (projectiveSpace.{u} n)).map :
       (ProjectiveSpace.twist (SheafOfModules.free I) m ⟶ G) → _) := by
   have hs := Functor.bijective_map_sigma
@@ -97,29 +105,29 @@ lemma bijective_analytificationModules_map_twist_free (I : Type u) (m : ℤ)
     (analytificationModules (projectiveSpace.{u} n))
     (fun _ : I ↦ ProjectiveSpace.twistingSheaf n (ULift.{u} ℂ) m) G
     fun _ ↦ bijective_analytificationModules_map_twistingSheaf h0 m G
-  exact Functor.bijective_map_of_iso_left (C := ℙ(n; ULift.{u} ℂ).Modules) _
+  exact Functor.bijective_map_of_iso_left (C := ℙₒ(n; ULift.{u} ℂ).Modules) _
     (ProjectiveSpace.twistFreeIso I m).symm G hs
 
 /-- Injectivity of GAGA-2 on `ℙⁿ`, assuming GAGA in degree `0`. -/
-lemma injective_analytificationModules_map_projectiveSpace' (F G : ℙ(n; ULift.{u} ℂ).Modules)
+lemma injective_analytificationModules_map_projectiveSpace' (F G : ℙₒ(n; ULift.{u} ℂ).Modules)
     [F.IsCoherent] [G.IsCoherent] :
     Function.Injective ((analytificationModules (projectiveSpace.{u} n)).map : (F ⟶ G) → _) := by
   haveI : IsNoetherianRing (ULift.{u} ℂ) := isNoetherianRing_of_ringEquiv ℂ ULift.ringEquiv.symm
   obtain ⟨m₀, h⟩ := ProjectiveSpace.exists_epi_twist_free_isCoherent_kernel F
   obtain ⟨I, _, p, hp, -, -⟩ := h m₀ le_rfl
-  exact Functor.injective_map_of_epi (C := ℙ(n; ULift.{u} ℂ).Modules) _ p G
+  exact Functor.injective_map_of_epi (C := ℙₒ(n; ULift.{u} ℂ).Modules) _ p G
     (bijective_analytificationModules_map_twist_free h0 I _ G).1
 
 /-- **GAGA-2 on `ℙⁿ`**: for coherent sheaves `F`, `G` on `ℙⁿ`, analytification
 `Hom(F, G) → Hom(F^an, G^an)` is bijective, assuming GAGA in degree `0` (`h0`). -/
-theorem bijective_analytificationModules_map_projectiveSpace' (F G : ℙ(n; ULift.{u} ℂ).Modules)
+theorem bijective_analytificationModules_map_projectiveSpace' (F G : ℙₒ(n; ULift.{u} ℂ).Modules)
     [F.IsCoherent] [G.IsCoherent] :
     Function.Bijective ((analytificationModules (projectiveSpace.{u} n)).map : (F ⟶ G) → _) := by
   refine ⟨injective_analytificationModules_map_projectiveSpace' h0 F G, ?_⟩
   haveI : IsNoetherianRing (ULift.{u} ℂ) := isNoetherianRing_of_ringEquiv ℂ ULift.ringEquiv.symm
   obtain ⟨m₀, h⟩ := ProjectiveSpace.exists_epi_twist_free_isCoherent_kernel F
   obtain ⟨I, _, p, hp, -, hK⟩ := h m₀ le_rfl
-  exact Functor.surjective_map_of_epi (C := ℙ(n; ULift.{u} ℂ).Modules) _ p G
+  exact Functor.surjective_map_of_epi (C := ℙₒ(n; ULift.{u} ℂ).Modules) _ p G
     (hA := (inferInstance :
       (analytificationModules (projectiveSpace.{u} n)).PreservesZeroMorphisms))
     (hAp := by

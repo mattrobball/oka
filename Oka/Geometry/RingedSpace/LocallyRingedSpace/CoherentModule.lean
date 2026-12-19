@@ -3,7 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Coherence of a sheaf of modules from local generators and local relations
@@ -25,6 +31,8 @@ implies that `M` is of finite type
 generalises `AlgebraicGeometry.LocallyRingedSpace.isCoherentStructureSheaf_of_hasLocalRelations`
 from `𝒪_Y` to arbitrary sheaves of modules.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite SheafOfModules AlgebraicGeometry
 
@@ -181,7 +189,6 @@ theorem isCoherent_of_hasLocalModuleRelations (hfin : IsLocallyFinitelyGenerated
       val_app_eq_sum]
     refine Finset.sum_congr rfl (fun i _ ↦ ?_)
     rw [hbc i, ← hsec i]
-    rfl
   have key_ψ : ∀ (W : (Over Ya)ᵒᵖ) (c : (free L).val.obj W)
       (cc : L → Y.presheaf.obj (op W.unop.left.left)) (_ : ∀ l, cc l = freeEval W c l) (i : I)
       (v : Y.presheaf.obj (op W.unop.left.left))
@@ -217,7 +224,6 @@ theorem isCoherent_of_hasLocalModuleRelations (hfin : IsLocallyFinitelyGenerated
         exact Finset.sum_congr rfl (fun l _ ↦ map_smul _ _ _)
       rw [val_app_eq_sum, hrhs]
       simp only [hsec, hcc', hcc]
-      rfl
     rw [hv, h1]
     exact congrFun (freeEval_freeEvalSymm _ _) i
   have hgker : ∀ (W' : Opens Y) (hh : W' ≤ V a) (l : Fin (k a)),

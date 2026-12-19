@@ -3,10 +3,12 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocallyFree
-import Oka.RingTheory.Regular.ChangeOfRings
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Free
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Coherent
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocallyFree
+public import Oka.RingTheory.Regular.ChangeOfRings
 
 /-!
 # Local finite free resolutions of coherent sheaves
@@ -30,6 +32,8 @@ choose an epimorphism `𝒪^I ⟶ M|_U` near `y`; its kernel `K` is coherent (Ok
 enters through the coherence of `𝒪^I`), and `K_y` has projective dimension `≤ k` by dimension
 shifting (`AlgebraicGeometry.LocallyRingedSpace.hasProjectiveDimensionLE_stalk_of_shortExact`).
 -/
+
+@[expose] public section
 
 universe u
 

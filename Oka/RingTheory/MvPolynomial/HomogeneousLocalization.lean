@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import TauCeti.RingTheory.MvPolynomial.Dehomogenization
+public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+
+import all TauCeti.RingTheory.MvPolynomial.Dehomogenization
 
 /-!
 # Degree-zero localisations of a polynomial ring at the variables
@@ -24,7 +30,7 @@ finite intersections.
 
 ## Main definitions
 
-- `MvPolynomial.dehomogenize i`: the `R`-algebra map `R[X₀, …, Xₙ] → R[Y₀, …, Yₙ₋₁]` setting
+- `TauCeti.dehomogenize i`: the `R`-algebra map `R[X₀, …, Xₙ] → R[Y₀, …, Yₙ₋₁]` setting
   `Xᵢ = 1`.
 - `MvPolynomial.awayXDiv i k`: the fraction `Xₖ / Xᵢ` in `A_(Xᵢ)`.
 - `MvPolynomial.awayXEquiv i : R[Y₀, …, Yₙ₋₁] ≃+* A_(Xᵢ)`.
@@ -37,6 +43,8 @@ finite intersections.
   `R[Y]` (via `awayXEquiv i` and `HomogeneousLocalization.awayMap`) away from
   `dehomogenize i (∏_{j ∈ I} Xⱼ)`.
 -/
+
+@[expose] public section
 
 open HomogeneousLocalization
 
@@ -70,29 +78,13 @@ lemma adjoin_range_X_gradeZero_eq_top (σ : Type*) :
   | add p q hp hq => exact add_mem hp hq
   | mul_X p k hp => exact mul_mem hp (Algebra.subset_adjoin ⟨k, rfl⟩)
 
-variable (R) in
-/-- **Dehomogenisation** at the `i`-th variable: the `R`-algebra map
-`R[X₀, …, Xₙ] → R[Y₀, …, Yₙ₋₁]` sending `Xᵢ ↦ 1` and `X_{i.succAbove j} ↦ Yⱼ`. -/
-noncomputable def dehomogenize (i : Fin (n + 1)) :
-    MvPolynomial (Fin (n + 1)) R →ₐ[R] MvPolynomial (Fin n) R :=
-  aeval (Fin.insertNth (α := fun _ ↦ MvPolynomial (Fin n) R) i 1 X)
-
-@[simp]
-lemma dehomogenize_X_self (i : Fin (n + 1)) : dehomogenize R i (X i) = 1 := by
-  simp [dehomogenize]
-
-@[simp]
-lemma dehomogenize_X_succAbove (i : Fin (n + 1)) (j : Fin n) :
-    dehomogenize R i (X (i.succAbove j)) = X j := by
-  simp [dehomogenize]
-
-lemma dehomogenize_C (i : Fin (n + 1)) (r : R) : dehomogenize R i (C r) = C r := by
-  simp [dehomogenize]
+lemma dehomogenize_C (i : Fin (n + 1)) (r : R) : TauCeti.dehomogenize (R := R) i (C r) = C r := by
+  simp [TauCeti.dehomogenize]
 
 lemma dehomogenize_prod_X_erase (i : Fin (n + 1)) (I : Finset (Fin (n + 1))) :
-    dehomogenize R i (∏ j ∈ I.erase i, X j) = dehomogenize R i (∏ j ∈ I, X j) := by
+    TauCeti.dehomogenize (R := R) i (∏ j ∈ I.erase i, X j) = TauCeti.dehomogenize (R := R) i (∏ j ∈ I, X j) := by
   by_cases hi : i ∈ I
-  · rw [← Finset.mul_prod_erase I _ hi, map_mul, dehomogenize_X_self, one_mul]
+  · rw [← Finset.mul_prod_erase I _ hi, map_mul, TauCeti.dehomogenize_X, Fin.insertNth_apply_same, one_mul]
   · rw [Finset.erase_eq_of_notMem hi]
 
 variable (R) in
@@ -137,14 +129,14 @@ variable (R) in
 /-- The ring map `A_(Xᵢ) → R[Y₀, …, Yₙ₋₁]` induced by dehomogenisation: `a / Xᵢᵐ ↦
 dehomogenize i a`. -/
 noncomputable def fromAwayX (i : Fin (n + 1)) : Away 𝒜 (X i) →+* MvPolynomial (Fin n) R :=
-  (Localization.awayLift (dehomogenize R i).toRingHom (X i)
+  (Localization.awayLift (TauCeti.dehomogenize (R := R) i).toRingHom (X i)
     (isUnit_iff_exists_inv.mpr ⟨1, by simp⟩)).comp
       (algebraMap (Away 𝒜 (X i)) (Localization.Away (X i)))
 
 lemma fromAwayX_mk (i : Fin (n + 1)) (m : ℕ) (a : MvPolynomial (Fin (n + 1)) R)
     (ha : a ∈ 𝒜 (m • 1)) :
     fromAwayX R i (Away.mk 𝒜 (X_mem_homogeneousSubmodule_one i) m a ha) =
-      dehomogenize R i a := by
+      TauCeti.dehomogenize (R := R) i a := by
   simp only [fromAwayX, RingHom.coe_comp, Function.comp_apply,
     HomogeneousLocalization.algebraMap_apply, Away.val_mk]
   rw [Localization.awayLift_mk (v := 1) (hv := by simp)]
@@ -228,7 +220,7 @@ lemma toAwayX_fromAwayX (i : Fin (n + 1)) (z : Away 𝒜 (X i)) :
   rw [← awayXEquiv_symm_apply, ← awayXEquiv_apply, RingEquiv.apply_symm_apply]
 
 lemma toAwayX_dehomogenize_prod_X (i : Fin (n + 1)) (s : Finset (Fin (n + 1))) :
-    toAwayX R i (dehomogenize R i (∏ j ∈ s, X j)) =
+    toAwayX R i (TauCeti.dehomogenize (R := R) i (∏ j ∈ s, X j)) =
       Away.mk 𝒜 (X_mem_homogeneousSubmodule_one i) s.card (∏ j ∈ s, X j)
         (by rw [smul_eq_mul, mul_one]; exact prod_X_mem_homogeneousSubmodule s) := by
   rw [← fromAwayX_mk, toAwayX_fromAwayX]
@@ -250,7 +242,7 @@ chart ring `R[Y₀, …, Yₙ₋₁]` of `Xᵢ` away from the dehomogenisation o
 from `∏_{j ∈ I, j ≠ i} Y_j`. -/
 theorem isLocalization_awayProdX :
     letI := (toAwayProdX R i I hi).toAlgebra
-    IsLocalization.Away (dehomogenize R i (∏ j ∈ I, X j)) (Away 𝒜 (∏ j ∈ I, X j)) := by
+    IsLocalization.Away (TauCeti.dehomogenize (R := R) i (∏ j ∈ I, X j)) (Away 𝒜 (∏ j ∈ I, X j)) := by
   have hg := prod_X_mem_homogeneousSubmodule (R := R) (I.erase i)
   have hx := (Finset.mul_prod_erase I (fun j ↦ (X j : MvPolynomial (Fin (n + 1)) R)) hi).symm
   letI := (awayMap 𝒜 hg hx).toAlgebra
@@ -268,17 +260,17 @@ variable (R) in
 /-- **The chart description of `A_(∏_{j ∈ I} Xⱼ)`** as a ring isomorphism: for `i ∈ I`,
 `R[Y₀, …, Yₙ₋₁][1 / dehomogenize i (∏_{j ∈ I} Xⱼ)] ≃ A_(∏_{j ∈ I} Xⱼ)`. -/
 noncomputable def awayProdXEquiv :
-    Localization.Away (dehomogenize R i (∏ j ∈ I, X j)) ≃+* Away 𝒜 (∏ j ∈ I, X j) :=
+    Localization.Away (TauCeti.dehomogenize (R := R) i (∏ j ∈ I, X j)) ≃+* Away 𝒜 (∏ j ∈ I, X j) :=
   letI := (toAwayProdX R i I hi).toAlgebra
   haveI := isLocalization_awayProdX (R := R) i I hi
-  (IsLocalization.algEquiv (Submonoid.powers (dehomogenize R i (∏ j ∈ I, X j))) _ _).toRingEquiv
+  (IsLocalization.algEquiv (Submonoid.powers (TauCeti.dehomogenize (R := R) i (∏ j ∈ I, X j))) _ _).toRingEquiv
 
 lemma awayProdXEquiv_algebraMap (p : MvPolynomial (Fin n) R) :
     awayProdXEquiv R i I hi (algebraMap _ _ p) = toAwayProdX R i I hi p := by
   letI := (toAwayProdX R i I hi).toAlgebra
   haveI := isLocalization_awayProdX (R := R) i I hi
   exact (IsLocalization.algEquiv
-    (Submonoid.powers (dehomogenize R i (∏ j ∈ I, X j))) _ _).commutes p
+    (Submonoid.powers (TauCeti.dehomogenize (R := R) i (∏ j ∈ I, X j))) _ _).commutes p
 
 end intersections
 

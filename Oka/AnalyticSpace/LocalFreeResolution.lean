@@ -3,12 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.Coherent
-import Oka.AnalyticSpace.GermGlobalDimension
-import Oka.AnalyticSpace.Relations
-import Oka.Analytification.GAGA.ProjectiveSpaceAn
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocalFreeResolution
-import Oka.StalkEquiv
+module
+
+public import Oka.AnalyticSpace.Coherent
+public import Oka.AnalyticSpace.GermGlobalDimension
+public import Oka.AnalyticSpace.Relations
+public import Oka.Analytification.GAGA.ProjectiveSpaceAn
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocalFreeResolution
+public import Oka.StalkEquiv
 
 /-!
 # Local finite free resolutions of coherent analytic sheaves
@@ -32,6 +34,8 @@ of finitely generated modules over the stalks, which for the germ ring of `ℂ�
   stalks have finitely generated global dimension `≤ n`.
 - `ComplexAnalytic.exists_hasFreeResolutionLE_projectiveSpaceAn`: on `ℙⁿ_an`.
 -/
+
+@[expose] public section
 
 universe u
 

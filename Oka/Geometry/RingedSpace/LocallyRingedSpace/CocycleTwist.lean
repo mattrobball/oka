@@ -3,7 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.CocycleTwistPullback
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.CocycleTwistPullback
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Twisting sheaves of modules on a locally ringed space by a cocycle
@@ -30,6 +36,8 @@ sheaves of `𝒪_Y`-modules, with inverse the twist by `c⁻¹`.
 - `LocallyRingedSpace.modTwistEquivalence c hV`: twisting by `c` is an autoequivalence.
 - Auxiliary: `LocallyRingedSpace.modIsoMk`, `LocallyRingedSpace.modIsoOfBijective`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Modules

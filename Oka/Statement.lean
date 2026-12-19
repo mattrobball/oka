@@ -3,7 +3,9 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.OkaLemma
+module
+
+public import Oka.OkaLemma
 
 /-!
 # Oka's coherence lemma
@@ -27,6 +29,8 @@ This is the analytic input to the whole development. Everything else is deduced 
 `Oka.AnalyticSpace.Relations` for the structure sheaf of `ℂ^ι` and `Oka.AnalyticSpace.Coherent`
 for arbitrary complex analytic spaces.
 -/
+
+@[expose] public section
 
 open TopologicalSpace
 
@@ -404,8 +408,9 @@ theorem exists_isWeierstrassPolynomial_row (U : Opens (Fin (n + 1) → ℂ)) (h0
     intro i hpe
     have hax := (OkaRing.germ_represents h0U' (g i)).eventually_axis_eq_zero (Fin.last n) hpe
     have hopen : ∀ᶠ t : ℂ in nhds 0,
-        t • Pi.single (Fin.last n) (1 : ℂ) ∈ φ.opensCongr U := by
-      have hcont : Continuous fun t : ℂ ↦ t • Pi.single (Fin.last n) (1 : ℂ) :=
+        t • (Pi.single (Fin.last n) (1 : ℂ) : Fin (n + 1) → ℂ) ∈ φ.opensCongr U := by
+      have hcont : Continuous fun t : ℂ ↦
+          t • (Pi.single (Fin.last n) 1 : Fin (n + 1) → ℂ) :=
         continuous_id.smul continuous_const
       have htend := hcont.tendsto 0
       rw [zero_smul] at htend
@@ -414,15 +419,18 @@ theorem exists_isWeierstrassPolynomial_row (U : Opens (Fin (n + 1) → ℂ)) (h0
     have hline : ∀ᶠ t : ℂ in nhds 0,
         (fun z ↦ (f i).toGlobalFun _ (z + 0)) (t • v) = 0 := by
       filter_upwards [hax, hopen] with t ht hmem
-      have h2 : (g i).toGlobalFun _ (t • Pi.single (Fin.last n) (1 : ℂ) + 0) = 0 := ht
+      have h2 : (g i).toGlobalFun _
+          (t • (Pi.single (Fin.last n) 1 : Fin (n + 1) → ℂ) + 0) = 0 := ht
       rw [add_zero, (g i).toGlobalFun_apply hmem] at h2
-      have hmemU : φ.symm (t • Pi.single (Fin.last n) (1 : ℂ)) ∈ U := hmem
-      have h3 : (g i).toFun _ ⟨t • Pi.single (Fin.last n) (1 : ℂ), hmem⟩ =
-          (f i).toGlobalFun _ (φ.symm (t • Pi.single (Fin.last n) (1 : ℂ))) := by
+      have hmemU : φ.symm (t • (Pi.single (Fin.last n) 1 : Fin (n + 1) → ℂ)) ∈ U :=
+        hmem
+      have h3 : (g i).toFun _ ⟨t • (Pi.single (Fin.last n) 1 : Fin (n + 1) → ℂ), hmem⟩ =
+          (f i).toGlobalFun _
+            (φ.symm (t • (Pi.single (Fin.last n) 1 : Fin (n + 1) → ℂ))) := by
         rw [(f i).toGlobalFun_apply hmemU]
         rfl
       rw [h3] at h2
-      have h4 : φ.symm (t • Pi.single (Fin.last n) (1 : ℂ)) = t • v :=
+      have h4 : φ.symm (t • (Pi.single (Fin.last n) 1 : Fin (n + 1) → ℂ)) = t • v :=
         lineEquiv_symm_smul_single v hvlast t
       rw [h4] at h2
       change (f i).toGlobalFun _ (t • v + 0) = 0

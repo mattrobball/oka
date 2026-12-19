@@ -110,7 +110,7 @@ lemma isFiniteType_kernel_of_isCoherent {N M : SheafOfModules.{u} R} (φ : N ⟶
   haveI (i : σ.I) : IsFiniteType (R := R.over (σ.X i)) ((kernel φ).over (σ.X i)) :=
     haveI := LocalGeneratorsData.IsFiniteType.isFiniteType (p := σ) i
     isFiniteType_over_kernel_of_isCoherent φ (σ.generators i)
-  exact IsFiniteType.of_coversTop (kernel φ) σ.X σ.coversTop
+  exact IsFiniteType.oka_of_coversTop (kernel φ) σ.X σ.coversTop
 
 /-- The kernel of a morphism of coherent sheaves of modules is coherent. -/
 lemma IsCoherent.kernel {M N : SheafOfModules.{u} R} (φ : M ⟶ N)

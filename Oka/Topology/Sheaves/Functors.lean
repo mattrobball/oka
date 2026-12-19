@@ -3,7 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Topology.Sheaves.Functors
+module
+
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Topology.Sheaves.Functors
 
 /-!
 # Pushforward along an embedding is fully faithful
@@ -60,6 +63,8 @@ statement is read off from it.
 - `TopCat.Presheaf.pushforward_faithful` and `TopCat.Presheaf.pushforward_full`.
 -/
 
+@[expose] public section
+
 open CategoryTheory Limits TopologicalSpace Opposite Topology
 open scoped AlgebraicGeometry
 
@@ -87,7 +92,7 @@ lemma exists_opens_map_obj_eq (hi : IsInducing i) (V : Opens X) :
 
 /-- The unit of the adjunction `Opens.map i ⊣ coimageOpens i`. -/
 lemma le_coimageOpens (U : Opens Y) : U ≤ coimageOpens i ((Opens.map i).obj U) :=
-  le_sSup (Set.mem_setOf.2 (le_refl _))
+  le_sSup (Set.mem_ofPred.2 (le_refl _))
 
 /-- The counit of the adjunction `Opens.map i ⊣ coimageOpens i`. -/
 lemma opens_map_coimageOpens_le (V : Opens X) : (Opens.map i).obj (coimageOpens i V) ≤ V := by
@@ -96,7 +101,7 @@ lemma opens_map_coimageOpens_le (V : Opens X) : (Opens.map i).obj (coimageOpens 
   exact hU hxU
 
 lemma coimageOpens_mono : Monotone (coimageOpens i) := fun _ _ h ↦
-  sSup_le_sSup fun _ (hU : _ ≤ _) ↦ Set.mem_setOf.2 (hU.trans h)
+  sSup_le_sSup fun _ (hU : _ ≤ _) ↦ Set.mem_ofPred.2 (hU.trans h)
 
 /-- **For an inducing map the counit is an isomorphism**, i.e. `i⁻¹ (coimageOpens i V) = V`; only
 this inequality is used, the other being `opens_map_coimageOpens_le`. -/
@@ -105,7 +110,7 @@ lemma le_opens_map_coimageOpens (hi : IsInducing i) (V : Opens X) :
   obtain ⟨U, hU⟩ := exists_opens_map_obj_eq hi V
   calc V = (Opens.map i).obj U := hU.symm
     _ ≤ (Opens.map i).obj (coimageOpens i V) :=
-        (Opens.map i).monotone (le_sSup (Set.mem_setOf.2 (le_of_eq hU)))
+        (Opens.map i).monotone (le_sSup (Set.mem_ofPred.2 (le_of_eq hU)))
 
 end CoimageOpens
 
@@ -157,7 +162,7 @@ def pushforwardPreimage (hi : IsInducing i) (τ : i _* F ⟶ i _* G) : F ⟶ G w
 /-- `pushforwardPreimage` is a section of the pushforward: pushing it forward returns `τ`. -/
 lemma pushforward_map_pushforwardPreimage (hi : IsInducing i) (τ : i _* F ⟶ i _* G) :
     (pushforward C i).map (pushforwardPreimage hi τ) = τ := by
-  ext U
+  ext ⟨U⟩
   have hτ := τ.naturality (homOfLE (le_coimageOpens (i := i) U)).op
   have hGeq : G.map (homOfLE (le_opens_map_coimageOpens hi ((Opens.map i).obj U))).op =
       ((pushforward C i).obj G).map (homOfLE (le_coimageOpens (i := i) U)).op :=
@@ -179,7 +184,7 @@ variable (i) in
 source is the preimage of one of the target, so no component is forgotten. -/
 lemma pushforward_faithful (hi : IsInducing i) : (pushforward C i).Faithful where
   map_injective {F G _ _} h := by
-    ext W
+    ext ⟨W⟩
     obtain ⟨U, rfl⟩ := exists_opens_map_obj_eq hi W
     exact congrArg (fun (t : i _* F ⟶ i _* G) ↦ t.app (op U)) h
 

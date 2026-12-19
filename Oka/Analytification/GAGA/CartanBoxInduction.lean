@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CartanBundle
+module
+
+public import Oka.Analytification.GAGA.CartanBundle
 
 /-!
 # Induction over closed boxes
@@ -19,6 +21,8 @@ subdivision argument is `Complex.HoledRect.mem_of_merge`.
 
 - `Complex.closedBox_induction`: the induction principle.
 -/
+
+@[expose] public section
 
 open Set Topology
 

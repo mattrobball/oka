@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicTopology.SimplexCochain
-import Mathlib.Data.Finsupp.Weight
-import Mathlib.LinearAlgebra.Finsupp.Supported
-import Mathlib.Algebra.Exact.Basic
+module
+
+public import Oka.AlgebraicTopology.SimplexCochain
+public import Mathlib.Data.Finsupp.Weight
+public import Mathlib.LinearAlgebra.Finsupp.Supported
+public import Mathlib.Algebra.Exact.Basic
 
 /-!
 # The Čech complex of `O(d)` on projective space: Laurent coefficients
@@ -38,6 +40,8 @@ Here `card ι = n + 1`; the hypothesis in the transfer theorems is phrased unifo
   in `I`.
 - `MvPolynomial.laurentGrading`: the grading of `(ι →₀ ℤ) →₀ R` by negative supports.
 -/
+
+@[expose] public section
 
 open SimplexCochain
 

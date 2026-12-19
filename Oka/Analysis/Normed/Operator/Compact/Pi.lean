@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
+module
+
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 /-!
 # Finite products of compact operators
@@ -11,6 +13,8 @@ import Mathlib.Analysis.Normed.Operator.Compact.Basic
 A finite family of compact operators `f i : M₁ i → M₂ i` gives a compact operator
 `(x i)ᵢ ↦ (f i (x i))ᵢ` on the products (`IsCompactOperator.piMap`).
 -/
+
+@[expose] public section
 
 open Filter Set Topology
 

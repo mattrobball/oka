@@ -3,10 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytic.Laurent.Basic
-import Oka.Analytic.DifferentiableTsum
-import Mathlib.Algebra.MvPolynomial.Basic
-import Oka.Analytic.OkaRingDifferentiable
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytic.Laurent.Basic
+public import Oka.Analytic.DifferentiableTsum
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Oka.Analytic.OkaRingDifferentiable
 
 /-!
 # Laurent expansions in several variables
@@ -47,6 +50,8 @@ and do not depend on the torus.
   coefficients is a polynomial.
 -/
 
+@[expose] public section
+
 open Complex Metric Filter Set
 open scoped Real Topology ENNReal
 
@@ -59,7 +64,7 @@ def polyAnnulus (r : Fin n → ℝ) (R : Fin n → ℝ≥0∞) : Set (Fin n → 
   Set.univ.pi fun i ↦ annulus (r i) (R i)
 
 /-- The torus `∏ i, {‖z i‖ = ρ i}`, the distinguished boundary of a polydisc. -/
-def torus (ρ : Fin n → ℝ) : Set (Fin n → ℂ) := Set.univ.pi fun i ↦ sphere (0 : ℂ) (ρ i)
+noncomputable def torus (ρ : Fin n → ℝ) : Set (Fin n → ℂ) := Set.univ.pi fun i ↦ sphere (0 : ℂ) (ρ i)
 
 /-- The Laurent monomial `z ^ k = ∏ i, z i ^ k i` for an exponent `k : Fin n → ℤ`. -/
 noncomputable def monomial (k : Fin n → ℤ) (z : Fin n → ℂ) : ℂ := ∏ i, z i ^ k i
@@ -340,7 +345,7 @@ theorem exists_summable_bound_mcoeff {f : (Fin n → ℂ) → ℂ}
           (norm_nonneg _) _)
     _ = M * ∏ i, (σ i ^ (-k i) * ‖z i‖ ^ k i) := by rw [Finset.prod_mul_distrib, mul_assoc]
     _ ≤ M * ∏ i, β i (k i) := by
-      refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod (fun i _ ↦ ?_) fun i _ ↦ ?_) hM0
+      refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod₀ (fun i _ ↦ ?_) fun i _ ↦ ?_) hM0
       · exact mul_nonneg (zpow_nonneg (hσ i).pos.le _) (zpow_nonneg (norm_nonneg _) _)
       · obtain ⟨hz2, hz1⟩ := hz i
         rcases le_or_gt 0 (k i) with hk | hk
@@ -561,7 +566,7 @@ theorem differentiableOn_tsum_monomial {b : (Fin n → ℤ) → ℂ}
       refine le_trans ?_ (Finset.single_le_sum (f := fun s ↦ ‖b k‖ * ∏ i, τ s i ^ k i)
         (fun s _ ↦ mul_nonneg (norm_nonneg _)
           (Finset.prod_nonneg fun i _ ↦ zpow_nonneg (hτ s i).pos.le _)) (Finset.mem_univ s₀))
-      refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod
+      refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod₀
         (fun i _ ↦ zpow_nonneg (norm_nonneg _) _) fun i _ ↦ ?_) (norm_nonneg _)
       obtain ⟨hz2, hz1⟩ := hz i
       rcases le_or_gt 0 (k i) with hki | hki
@@ -604,7 +609,7 @@ theorem differentiableOn_tsum_indicator_mcoeff {f : (Fin n → ℂ) → ℂ}
       (Finset.prod_nonneg fun i _ ↦ zpow_nonneg (norm_nonneg _) _)) fun k ↦ ?_
     by_cases hkS : k ∈ S
     · rw [Set.indicator_of_mem hkS, norm_mul, norm_monomial]
-      refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod
+      refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod₀
         (fun i _ ↦ zpow_nonneg (norm_nonneg _) _) fun i _ ↦ ?_) (norm_nonneg _)
       by_cases h : r' i = r i
       · rw [hw'eq i h]

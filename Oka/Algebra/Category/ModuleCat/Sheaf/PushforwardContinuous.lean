@@ -3,11 +3,13 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
+public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Biprod
 
 /-!
 # Restricting a sheaf of modules to a slice: free sheaves, biproducts, kernels, iterated slices
@@ -114,14 +116,6 @@ variable {C : Type u'} [Category.{v'} C] [HasBinaryProducts C] {J : Grothendieck
   [∀ (X : C), HasSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ (X : C), (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- **Restriction to `Over X` commutes with binary biproducts.**
-
-Restriction is a left adjoint (`SheafOfModules.overFunctor`), so it preserves the coproduct;
-in an additive category the coproduct is the biproduct. -/
-noncomputable def overBiprodIso (M N : SheafOfModules.{u} R) (X : C) :
-    (M ⊞ N).over X ≅ (M.over X) ⊞ (N.over X) :=
-  (overFunctor R X).mapIso (biprod.isoCoprod M N) ≪≫
-    (PreservesColimitPair.iso (overFunctor R X) M N).symm ≪≫ (biprod.isoCoprod _ _).symm
 
 end
 
@@ -167,6 +161,7 @@ section
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
+set_option backward.isDefEq.respectTransparency false in
 instance (X : C) : (overFunctor.{u} R X).IsRightAdjoint :=
   inferInstanceAs (pushforward.{u} (𝟙 (R.over X))).IsRightAdjoint
 

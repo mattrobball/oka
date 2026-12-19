@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.DescendingInduction
+module
+
+public import Oka.Analytification.GAGA.DescendingInduction
 
 /-!
 # The five lemma for the GAGA comparison map
@@ -25,6 +27,8 @@ The degreewise four lemmas are `ComplexAnalytic.gagaMap_surjective_X₁_of_short
 `ComplexAnalytic.gagaMap_surjective_of_shortExact` and
 `ComplexAnalytic.gagaMap_injective_of_shortExact`).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry
 

@@ -3,7 +3,13 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Topology.Sheaves.Cohomology.MayerVietoris
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The Mayer–Vietoris sequence of two opens and its naturality
@@ -31,6 +37,8 @@ in elementwise form, with maps `x ↦ (x|_A, x|_B)` and `(a, b) ↦ a|_{A⊓B} -
   `δ(a|_{A⊓B} - b|_{A⊓B}) = 0` for sections `a ∈ F(A)`, `b ∈ F(B)`, with the converse
   `exists_sub_of_δ_zeroAddEquiv_symm_eq_zero`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -98,7 +106,7 @@ lemma freeYonedaHomEquiv_incl_comp (h : V ≤ U) {B : AbSheaf X} (s : freeYoneda
       B.obj.map (homOfLE h).op (freeYonedaHomEquiv U B s) := by
   simp only [freeYonedaHomEquiv, incl, Equiv.trans_apply]
   erw [Adjunction.homEquiv_naturality_left]
-  erw [Equiv.trans_apply, Equiv.trans_apply, Adjunction.homEquiv_naturality_left]
+  erw [Adjunction.homEquiv_naturality_left]
   exact (yonedaEquiv_naturality _ _).symm
 
 /-- `(ℤ[U] ⟶ B) ≃ B(U)` is evaluation at the canonical section of `ℤ[U]` over `U`. -/

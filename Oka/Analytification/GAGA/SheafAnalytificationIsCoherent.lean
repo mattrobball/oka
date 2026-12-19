@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.GAGA.SheafAnalytificationCoherent
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
+module
+
+public import Oka.Analytification.GAGA.SheafAnalytificationCoherent
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.RestrictModulesOver
 
 /-!
 # The analytification of a coherent sheaf is coherent
@@ -16,6 +18,8 @@ neighbourhood on which `F^an` is coherent
 for covers by open subspaces
 (`AlgebraicGeometry.LocallyRingedSpace.isCoherent_of_isCoherent_restrictModules`).
 -/
+
+@[expose] public section
 
 universe u
 

@@ -3,14 +3,19 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.CocycleTwistPullback
-import Oka.Analytification.GAGA.TwistTransition
-import Oka.Analytification.GAGA.CechProjectiveAn
-import Oka.Analytification.GAGA.SheafAnalytification
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
-import Oka.Topology.Sheaves.Cohomology.Leray
-import Oka.Analytification.GAGA.TheoremB
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
 
+public import Oka.AlgebraicGeometry.Modules.CocycleTwistPullback
+public import Oka.Analytification.GAGA.TwistTransition
+public import Oka.Analytification.GAGA.CechProjectiveAn
+public import Oka.Analytification.GAGA.SheafAnalytification
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Cohomology
+public import Oka.Topology.Sheaves.Cohomology.Leray
+public import Oka.Analytification.GAGA.TheoremB
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The Čech complex of `𝒪(k)^an` on `ℙⁿ_an` and its cohomology
@@ -44,6 +49,8 @@ exactness of `holD` and Leray's theorem:
   complex in degree `q = p + 1` if `q > n`, `q < n` or `k > -n - 1`.
 -/
 
+@[expose] public section
+
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 open AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.LocallyRingedSpace
 
@@ -57,7 +64,7 @@ variable {n : ℕ}
 
 /-- The comparison morphism `ℙⁿ_an ⟶ ℙⁿ`, as a morphism of locally ringed spaces. -/
 noncomputable abbrev πL : (projectiveSpaceAn.{u} n).toLocallyRingedSpace ⟶
-    ℙ(n; ULift.{u} ℂ).toLocallyRingedSpace :=
+    ℙₒ(n; ULift.{u} ℂ).toLocallyRingedSpace :=
   analytificationπLRS (projectiveSpace.{u} n)
 
 /-- **`𝒪(k)^an` in explicit form**: sections over `W` are families `tᵢ ∈ Γ(W ∩ π⁻¹ Uᵢ, 𝒪)` with
@@ -288,7 +295,7 @@ noncomputable def stdCoverAn : ULift.{u} (Fin (n + 1)) →
 
 lemma iSup_stdCoverAn : ⨆ i, stdCoverAn.{u} (n := n) i = ⊤ := by
   refine eq_top_iff.2 fun y _ ↦ ?_
-  have : πL.{u}.base y ∈ (⨆ i, U n (ULift.{u} ℂ) i : ℙ(n; ULift.{u} ℂ).Opens) := by
+  have : πL.{u}.base y ∈ (⨆ i, U n (ULift.{u} ℂ) i : ℙₒ(n; ULift.{u} ℂ).Opens) := by
     rw [iSup_U]; trivial
   obtain ⟨i, hi⟩ := Opens.mem_iSup.1 this
   exact Opens.mem_iSup.2 ⟨⟨i⟩, hi⟩

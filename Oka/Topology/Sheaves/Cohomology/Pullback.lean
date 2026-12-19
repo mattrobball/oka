@@ -3,10 +3,12 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
-import Mathlib.CategoryTheory.Sites.Pullback
-import Mathlib.Topology.Sheaves.Functors
-import Oka.Topology.Sheaves.Cohomology.Basic
+module
+
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import Mathlib.CategoryTheory.Sites.Pullback
+public import Mathlib.Topology.Sheaves.Functors
+public import Oka.Topology.Sheaves.Cohomology.Basic
 
 /-!
 # Functoriality of sheaf cohomology in the space
@@ -20,6 +22,8 @@ continuous map `f : Y ⟶ X`: it is exact (`Opens.map f` is representably flat) 
 constant sheaf (`TopCat.Sheaf.pullbackConstZIso`), which gives the pullback map
 `TopCat.Sheaf.H.pullback f : Hⁿ(X, F) →+ Hⁿ(Y, f⁻¹ F)`.
 -/
+
+@[expose] public section
 
 universe u
 

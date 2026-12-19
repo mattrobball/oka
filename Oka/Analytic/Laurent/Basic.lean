@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!
 # Laurent expansions in one variable
@@ -39,6 +41,8 @@ Laurent series `∑_{k : ℤ} a_k z ^ k`, where
   `f = f₊ + f₋` with `f₊` holomorphic on `{‖z‖ < R}` and `f₋` holomorphic on `{r < ‖z‖}`,
   tending to `0` at infinity.
 -/
+
+@[expose] public section
 
 open Complex Metric Filter Set Bornology
 open scoped Real Topology ENNReal

@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytic.ParametricCircleIntegral
+module
+
+public import Oka.Analytic.ParametricCircleIntegral
 
 /-!
 # Holomorphy of parametric interval integrals
@@ -24,6 +26,8 @@ is holomorphic on `U`. The proof is the one of `analyticAt_circleIntegral`: on a
 - `differentiableOn_intervalIntegral`: holomorphy of parametric interval integrals with
   parameters in a finite-dimensional complex normed space.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory
 open scoped Topology Interval

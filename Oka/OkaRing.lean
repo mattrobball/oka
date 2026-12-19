@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Complex.Basic
-import Oka.Data.Fin.Tuple.Basic
+module
+
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Complex.Basic
+public import Oka.Data.Fin.Tuple.Basic
 
 /-!
 # The ring of holomorphic functions on an open subset of `ℂ^ι`
@@ -21,6 +23,8 @@ import Oka.Data.Fin.Tuple.Basic
 The interpretation `Polynomial.toOkaRing` of a polynomial over `OkaRing U` as a holomorphic
 function on the cylinder over `U` is defined in `Oka.Weierstrass`.
 -/
+
+@[expose] public section
 
 /-- The `R`-linear form `x ↦ ∑ i, x i • f i` attached to a family `f` of elements of `R`. -/
 noncomputable
@@ -70,7 +74,7 @@ private lemma extend_add_extend {U : Opens (ι → ℂ)} (f g : U → ℂ) :
   · simp [Function.extend_apply' _ _ _ hx]
 
 omit [Fintype ι] [DecidableEq ι] in
-private lemma extend_const_eqOn {U : Opens (ι → ℂ)} (c : ℂ) :
+lemma extend_const_eqOn {U : Opens (ι → ℂ)} (c : ℂ) :
     Set.EqOn (Function.extend Subtype.val (Function.const U c) 0)
       (Function.const (ι → ℂ) c) (U : Set (ι → ℂ)) := fun x hx ↦
   Subtype.val_injective.extend_apply (f := (Subtype.val : U → ι → ℂ)) _ _ ⟨x, hx⟩

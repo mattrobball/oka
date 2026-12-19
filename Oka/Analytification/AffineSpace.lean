@@ -3,10 +3,16 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.AffineSpace
-import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
-import Oka.Polynomial.Germ
-import Oka.StalkEquiv
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
+public import Oka.Polynomial.Germ
+public import Oka.StalkEquiv
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Comparing `ℂ^ι` with affine space over `ℂ`
@@ -123,6 +129,8 @@ source as a localisation cannot, and that identification is the whole of the cro
 ill-typed; `ComplexAnalytic.primeCompl_complexSpaceToSpec_base` gives the equality of submonoids
 instead.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 

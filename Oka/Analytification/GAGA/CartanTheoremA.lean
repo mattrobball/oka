@@ -3,13 +3,19 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AnalyticSpace.LocalFreeResolution
-import Oka.Analytification.GAGA.CartanBoxInduction
-import Oka.Analytification.GAGA.CartanGluing
-import Oka.Analytification.GAGA.CartanSectionSplit
-import Oka.Analytification.GAGA.TheoremBBox
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocalFreeResolution
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.OpenImmersionCohomology
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AnalyticSpace.LocalFreeResolution
+public import Oka.Analytification.GAGA.CartanBoxInduction
+public import Oka.Analytification.GAGA.CartanGluing
+public import Oka.Analytification.GAGA.CartanSectionSplit
+public import Oka.Analytification.GAGA.TheoremBBox
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.LocalFreeResolution
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.OpenImmersionCohomology
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Cartan's Theorem A for closed boxes
@@ -39,6 +45,8 @@ locally free and the bases `s`, `t` are related directly by an invertible matrix
   boxes.
 - `ComplexAnalytic.exists_epi_free_closedBox`: **Cartan's Theorem A** for closed boxes.
 -/
+
+@[expose] public section
 
 universe u
 

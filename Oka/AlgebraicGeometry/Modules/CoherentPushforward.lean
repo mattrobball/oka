@@ -3,11 +3,17 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentModule
-import Oka.AlgebraicGeometry.Modules.QuasicoherentSections
-import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.AlgebraicGeometry.Noetherian
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CoherentModule
+public import Oka.AlgebraicGeometry.Modules.QuasicoherentSections
+public import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Noetherian
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Pushforward of coherent sheaves along closed immersions
@@ -26,6 +32,8 @@ quasi-coherent.
 * Relations: the relations `a ∈ Aᵐ` with `∑ ρ(aⱼ) fⱼ = 0` form a finitely generated submodule
   of `Aᵐ` (`A` is noetherian), and its generators generate the relations locally.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite
 

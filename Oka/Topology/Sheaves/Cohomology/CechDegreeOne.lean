@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.Leray
-import Oka.Topology.Sheaves.Cohomology.PullbackZero
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Topology.Sheaves.Cohomology.Leray
+public import Oka.Topology.Sheaves.Cohomology.PullbackZero
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Čech cohomology in degree one
@@ -38,6 +44,8 @@ characterisation gives additivity, naturality in `F`, and compatibility with ref
 * `TopCat.Sheaf.cechH1Equiv hU hH : (cechComplex U F.obj).homology 1 ≃+ H F 1` if
   `H¹(U i, F|_{U i}) = 0` for all `i`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -313,7 +321,6 @@ theorem cechToH_add (F : AbSheaf X) {z z' : CechCochain U F.obj 1}
       by rw [map_add, h.2, h'.2]; exact (map_add _ _ _).symm⟩
   rw [cechToH_eq_of_injSES hU F _ h'', cechToH_eq_of_injSES hU F hz h,
     cechToH_eq_of_injSES hU F hz' h', map_add]
-  rfl
 
 /-- **The class of a Čech cocycle vanishes exactly on coboundaries.** -/
 theorem cechToH_eq_zero_iff (F : AbSheaf X) {z : CechCochain U F.obj 1}

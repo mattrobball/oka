@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.Localization.Submodule
-import Oka.RingTheory.LocalProperties.ProjectiveDimension
+module
+
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.RingTheory.Localization.Submodule
+public import Oka.RingTheory.LocalProperties.ProjectiveDimension
+
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # Finite resolutions of finitely generated modules of finite projective dimension
@@ -21,6 +27,8 @@ Combined with Hilbert's syzygy theorem this applies to every finitely generated 
 `k[X₁, …, Xₙ]` and over its localisations, with `n` steps
 (`ModuleCat.induction_of_isLocalization_mvPolynomial`).
 -/
+
+@[expose] public section
 
 universe u
 

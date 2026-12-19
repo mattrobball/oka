@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Oka.AlgebraicGeometry.GammaSpecAdjunction
+module
+
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Oka.AlgebraicGeometry.GammaSpecAdjunction
 
 /-!
 # Morphisms of locally ringed spaces into a closed subscheme of an affine scheme
@@ -29,6 +31,8 @@ We also describe the image of `i` as the common vanishing locus of generators of
 - `AlgebraicGeometry.IsClosedImmersion.range_eq_of_isAffine`: the image of `i` is the set of
   points at which the germs of given generators of the kernel are non-units.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite
 

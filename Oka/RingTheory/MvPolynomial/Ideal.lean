@@ -3,8 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Oka.Algebra.MvPolynomial.Taylor
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Oka.Algebra.MvPolynomial.Taylor
 
 /-!
 # The maximal ideal of a point of affine space
@@ -32,6 +35,8 @@ corresponding statement at the origin.
   ideal at `z` with the one at the origin, and their complements. The second is the form
   `IsLocalization.algEquivOfAlgEquiv` consumes.
 -/
+
+@[expose] public section
 
 namespace MvPolynomial
 
@@ -63,13 +68,13 @@ instance ker_eval.isMaximal (z : σ → K) : (RingHom.ker (eval z)).IsMaximal :=
 
 /-- **Shifting the variables by `z` turns vanishing at `z` into vanishing at the origin.** -/
 theorem taylorAlgHom_mem_idealOfVars_iff (z : σ → K) (p : MvPolynomial σ K) :
-    taylorAlgHom z p ∈ idealOfVars σ K ↔ p ∈ RingHom.ker (eval z) := by
+    taylor z p ∈ idealOfVars σ K ↔ p ∈ RingHom.ker (eval z) := by
   have hz : ((fun _ ↦ (0 : K)) + z) = z := by funext i; simp
-  rw [idealOfVars_eq_ker_eval_zero, RingHom.mem_ker, RingHom.mem_ker, eval_taylorAlgHom, hz]
+  rw [idealOfVars_eq_ker_eval_zero, RingHom.mem_ker, RingHom.mem_ker, eval_taylor, hz]
 
 /-- `MvPolynomial.taylorAlgHom_mem_idealOfVars_iff` as an equality of ideals. -/
 theorem comap_taylorAlgHom_idealOfVars (z : σ → K) :
-    Ideal.comap (taylorAlgHom z) (idealOfVars σ K) = RingHom.ker (eval z) :=
+    Ideal.comap (taylor z) (idealOfVars σ K) = RingHom.ker (eval z) :=
   Ideal.ext (taylorAlgHom_mem_idealOfVars_iff z)
 
 /-- Shifting the variables by `z` carries the polynomials **not** vanishing at `z` onto those not
@@ -81,11 +86,12 @@ theorem map_taylorEquiv_primeCompl (z : σ → K) :
   ext q
   refine ⟨?_, fun hq ↦ ⟨(taylorEquiv z).symm q, ?_, (taylorEquiv z).apply_symm_apply q⟩⟩
   · rintro ⟨p, hp, rfl⟩
-    exact fun hcon ↦ hp ((taylorAlgHom_mem_idealOfVars_iff z p).mp hcon)
+    exact fun hcon ↦ hp ((taylorAlgHom_mem_idealOfVars_iff z p).mp
+      (by rwa [taylorEquiv_apply] at hcon))
   · intro hcon
     refine hq ?_
     have := (taylorAlgHom_mem_idealOfVars_iff z ((taylorEquiv z).symm q)).mpr hcon
-    rwa [show taylorAlgHom z ((taylorEquiv z).symm q) = q from
-      (taylorEquiv z).apply_symm_apply q] at this
+    rwa [show taylor z ((taylorEquiv z).symm q) = q by
+      rw [← taylorEquiv_apply]; exact (taylorEquiv z).apply_symm_apply q] at this
 
 end MvPolynomial

@@ -3,14 +3,20 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.Free
-import Oka.Algebra.Category.ModuleCat.Sheaf.FreeResolution
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyRestrict
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalk
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.OpenImmersionCohomology
-import Oka.Topology.Sheaves.Cohomology.Cech
-import Oka.Topology.Sheaves.Cohomology.Leray
-import Oka.Topology.Sheaves.Cohomology.Vanishing
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Free
+public import Oka.Algebra.Category.ModuleCat.Sheaf.FreeResolution
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyRestrict
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesStalk
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.OpenImmersionCohomology
+public import Oka.Topology.Sheaves.Cohomology.Cech
+public import Oka.Topology.Sheaves.Cohomology.Leray
+public import Oka.Topology.Sheaves.Cohomology.Vanishing
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Acyclicity of sheaves with a finite free resolution
@@ -29,6 +35,8 @@ and the first two steps `𝒪^{I'} ⟶ 𝒪^I ⟶ M ⟶ 0` of the resolution sta
   gives a presentation `𝒪^{I'} ⟶ 𝒪^I ⟶ M` which is exact on sections over every `W` on which
   `𝒪_Y` is acyclic, and `M` is acyclic on such `W`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -234,6 +242,8 @@ noncomputable def restrictGenerator
 
 variable {N M}
 
+-- The definitional equality for restriction exceeds the default heartbeat limit on this pin.
+set_option maxHeartbeats 400000 in
 /-- The underlying abelian sheaf of `M|_N` is the restriction of that of `M`. -/
 lemma restrictOverEquiv_toAb :
     ((restrictOverEquiv X N).functor.obj (M.over N)).toAb =
@@ -273,7 +283,6 @@ lemma map_val_app_free_eq_sum [Fintype I] [DecidableEq I]
   rw [eval_freeHomEquiv_eq_map]
   erw [restrictSectionsEquiv_map le_top r₃]
   rw [sheafOfModules_map_map, restrictGenerator, sheafOfModules_map_map]
-  rfl
 
 /-- Restriction of sections of a sheaf of modules along an equality of opens is injective. -/
 lemma sheafOfModules_map_injective {X : LocallyRingedSpace.{u}}
@@ -331,7 +340,6 @@ lemma val_app_freeEvalSymm_eq_zero [Fintype I]
   simp_rw [SheafOfModules.freeEval_freeEvalSymm, ringSheaf_map_map, ringSheaf_map_self] at h1
   rw [hf] at h1
   rw [h1, map_zero, map_zero]
-  rfl
 
 /-- A relation `∑ᵢ fᵢ • gᵢ|_W = 0` between the restricted generators of `p`, on an open `W` on
 whose preimage `W'` the kernel of `p` is the image of `a`, is a combination of the rows of the

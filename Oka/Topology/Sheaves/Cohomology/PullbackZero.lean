@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Topology.Sheaves.Cohomology.Pullback
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Topology.Sheaves.Cohomology.Pullback
 
 /-!
 # Connecting homomorphisms and the pullback map in degree zero
@@ -18,7 +21,12 @@ Two complements to `Oka/Topology/Sheaves/Cohomology/Basic.lean` and
   unit `F(X) → (f⁻¹ F)(f⁻¹ X) = (f⁻¹ F)(Y)` of the adjunction `f⁻¹ ⊣ f_*`.
 -/
 
+@[expose] public section
+
 universe u
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory Limits TopologicalSpace Opposite Abelian
 

@@ -3,8 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.ProjectiveSpaceAnTheoremA
-import Oka.AnalyticSpace.PullbackCoherent
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.ProjectiveSpaceAnTheoremA
+public import Oka.AnalyticSpace.PullbackCoherent
 
 /-!
 # GAGA-3 on `ℙⁿ`: every coherent analytic sheaf is algebraic
@@ -26,6 +29,8 @@ The two inputs are explicit hypotheses of
 hyperplane; the latter is proved in
 `Oka/Analytification/GAGA/ProjectiveSpaceAnHyperplaneCover.lean`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace Opposite AlgebraicGeometry
 open AlgebraicGeometry.LocallyRingedSpace
@@ -55,11 +60,11 @@ theorem coherentIsAlgebraic_zero : CoherentIsAlgebraic.{u} 0 := by
   haveI : Subsingleton (projectiveSpaceAn.{u} 0).toLocallyRingedSpace :=
     subsingleton_projectiveSpaceAn_zero
   obtain ⟨J, hJ, σ, hσ⟩ := exists_surjective_stalk_of_subsingleton M y
-  haveI : IsLocallyNoetherian ℙ(0; ULift.{u} ℂ) :=
+  haveI : IsLocallyNoetherian ℙₒ(0; ULift.{u} ℂ) :=
     haveI : IsNoetherianRing (ULift.{u} ℂ) :=
       isNoetherianRing_of_ringEquiv ℂ ULift.ringEquiv.symm
     LocallyOfFiniteType.isLocallyNoetherian (ProjectiveSpace.toSpec 0 (ULift.{u} ℂ))
-  refine ⟨SheafOfModules.free J, Scheme.isCoherent_free (X := ℙ(0; ULift.{u} ℂ)) J,
+  refine ⟨SheafOfModules.free J, Scheme.isCoherent_free (X := ℙₒ(0; ULift.{u} ℂ)) J,
     ((πLRS 0).pullbackModulesFreeIso J).hom ≫ σ, ?_⟩
   exact (surjective_stalk_iso_comp_iff ((πLRS 0).pullbackModulesFreeIso J) σ y).2 hσ
 

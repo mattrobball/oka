@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Oka.Analytification.GAGA.ParametricIntervalIntegral
+module
+
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Oka.Analytification.GAGA.ParametricIntervalIntegral
 
 /-!
 # The Riemann extension theorem in several complex variables
@@ -41,6 +43,8 @@ Fix `a ∈ U`. There is a direction `v` such that `t ↦ g (a + t • v)` is not
 `(2πi)⁻¹ ∮_{‖t‖ = r} t⁻¹ • f (z + t • v)` is holomorphic in `z`, and by the one-variable
 removable singularity theorem and Cauchy's formula it equals `f z` whenever `g z ≠ 0`.
 -/
+
+@[expose] public section
 
 open Set Filter Metric Complex
 open scoped Topology

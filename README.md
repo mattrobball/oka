@@ -1,3 +1,26 @@
+This is a port of **oka** by **Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten** (as listed upstream): https://github.com/lana-agents/oka, upstream commit `7f2a6241f6db0693605838b5513b5fbafec14783`. All credit for the mathematics and the Lean code belongs to them.
+
+# oka-slim-port: a slim projective-GAGA port of lana-agents/oka
+
+> **THIS REPOSITORY IS A PORT OF [lana-agents/oka](https://github.com/lana-agents/oka). IT IS NOT ORIGINAL WORK.**
+>
+> - **Upstream:** https://github.com/lana-agents/oka
+> - **Upstream commit:** `7f2a6241f6db0693605838b5513b5fbafec14783` (Oct 18 2026). The full upstream git history is preserved in this repository; our changes are the commits after that one.
+> - **Upstream authors:** Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten (README and file headers; some files are credited to "LANA Project"). Upstream maintainer and committer: Christian Merten.
+> - **License:** Apache License 2.0, unchanged (see `LICENSE`). Attribution and the statement of changes required by section 4 are in `NOTICE`.
+> - **Every mathematical result here is upstream's.** Copyright and author headers of every file are kept as upstream wrote them.
+>
+> **What we changed** (details in `NOTICE` and in the git log after `7f2a624`):
+> 1. Kept only the import closure of projective GAGA (`ComplexAnalytic.gagaFull`, `Oka/Analytification/GAGA/ProjectiveGAGA3.lean`) and the rest of `Oka/Analytification/GAGA/` except the proper case (`GAGA/Proper/*`, Chow's lemma, relative Serre) and the `ProjectiveLineCoherent*` files that need it: 296 of upstream's modules. The Riemann existence theorem, the π₁ comparison, uniformisation and the `heights`/`pi1` dependencies are removed.
+> 2. Retargeted to Lean `v4.36.0-rc1` and Mathlib `2cabef97b63d3275776b8b060d802de6a6fa1055` (upstream: Lean `v4.32.0`, Mathlib `81a5d25`), to sit beside TauCeti, HodgeConjecture and hironaka in the Hodge-atoms project.
+> 3. Reused graded localization and other results from TauCeti, pinned to its published GitHub revision `9ad0cbfea6e595faeacd425e9e0ba029db35bffc`.
+> 4. Removed the upstream CI workflow during the port.
+> 5. Files we edit carry the line `Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port` under their upstream header.
+>
+> Status: the projective GAGA scope (296 modules) builds with zero errors on Lean v4.36.0-rc1 / Mathlib 2cabef9 (strict build, Oct 27 2026); the build is reproducible from public sources using the pinned dependencies. The upstream README follows unchanged; it describes the full upstream library, parts of which are not in this port.
+
+---
+
 # oka
 
 A formalization in Lean 4 / Mathlib of **Oka's coherence theorem** and of **Serre's GAGA**, with

@@ -3,13 +3,16 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.ProjectiveSpace.TwistCohomology
-import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.ProjectiveSpace.TwistCohomology
+public import Oka.AlgebraicGeometry.Modules.QuasicoherentCover
 
 /-!
 # Vanishing theorems for quasi-coherent sheaves on projective space
 
-Let `ℙⁿ = ℙ(n; R)` with its standard cover `Uᵢ = D₊(Xᵢ)`, whose nonempty finite intersections
+Let `ℙⁿ = ℙₒ(n; R)` with its standard cover `Uᵢ = D₊(Xᵢ)`, whose nonempty finite intersections
 `UI I = D₊(X_I)` are affine.
 
 * The twist `F(m)` of a quasi-coherent `F` is quasi-coherent, since `F(m)|_{Uᵢ} ≅ F|_{Uᵢ}`
@@ -23,13 +26,15 @@ Let `ℙⁿ = ℙ(n; R)` with its standard cover `Uᵢ = D₊(Xᵢ)`, whose none
   (`AlgebraicGeometry.Scheme.Modules.H_eq_zero_of_isAffineOpen_cover`).
 
 Each result is also stated for the cohomology `LocallyRingedSpace.H` of sheaves of modules over
-`ℙ(n; R).toLocallyRingedSpace.ringSheaf`, the spelling used by the GAGA comparison map; the
-category `ℙ(n; R).Modules` *is* `SheafOfModules ℙ(n; R).toLocallyRingedSpace.ringSheaf` up to
+`ℙₒ(n; R).toLocallyRingedSpace.ringSheaf`, the spelling used by the GAGA comparison map; the
+category `ℙₒ(n; R).Modules` *is* `SheafOfModules ℙₒ(n; R).toLocallyRingedSpace.ringSheaf` up to
 `rfl` (see `Oka/AlgebraicGeometry/Modules/QuasicoherentCover.lean`), and the specialisations to
 `R = ULift ℂ` are given. For `F` typed over `(ComplexAnalytic.projectiveSpace n).obj.left`
-(equal to `ℙ(n; ULift ℂ)` by `rfl`), instance search does not unfold that spelling, so the
+(equal to `ℙₒ(n; ULift ℂ)` by `rfl`), instance search does not unfold that spelling, so the
 (quasi-)coherence instance is passed as `(hF := ‹_›)`.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry.Scheme.Modules
@@ -43,7 +48,7 @@ variable {n : ℕ} {R : Type u} [CommRing R]
 
 /-- **Twists of quasi-coherent sheaves are quasi-coherent**: `F(m)` is locally isomorphic to
 `F`. -/
-instance isQuasicoherent_twist (F : ℙ(n; R).Modules) [F.IsQuasicoherent] (m : ℤ) :
+instance isQuasicoherent_twist (F : ℙₒ(n; R).Modules) [F.IsQuasicoherent] (m : ℤ) :
     (twist F m).IsQuasicoherent :=
   isQuasicoherent_of_restrictIso (stdCover n R) (iSup_stdCover n R) _ (fun _ ↦ F)
     fun i ↦ twistRestrictIso F m i.down
@@ -73,9 +78,9 @@ lemma isAffineOpen_iInf_stdCover (I : Finset (ULift.{u} (Fin (n + 1)))) (hI : I.
 
 /-- **Cohomological dimension of `ℙⁿ`**: `Hᵠ(ℙⁿ, F) = 0` for every quasi-coherent `F` and
 `q ≥ n + 1`. -/
-theorem H_eq_zero_of_le_of_isQuasicoherent (F : ℙ(n; R).Modules) [F.IsQuasicoherent] (q : ℕ)
+theorem H_eq_zero_of_le_of_isQuasicoherent (F : ℙₒ(n; R).Modules) [F.IsQuasicoherent] (q : ℕ)
     (hq : n + 1 ≤ q)
-    (x : TopCat.Sheaf.H ((SheafOfModules.toSheaf ℙ(n; R).ringCatSheaf).obj F) q) : x = 0 :=
+    (x : TopCat.Sheaf.H ((SheafOfModules.toSheaf ℙₒ(n; R).ringCatSheaf).obj F) q) : x = 0 :=
   H_eq_zero_of_isAffineOpen_cover (stdCover n R) (iSup_stdCover n R)
     isAffineOpen_iInf_stdCover F q (by simpa using hq) x
 
@@ -91,23 +96,23 @@ section LocallyRingedSpace
 /-! ### The `LocallyRingedSpace.H` spelling -/
 
 /-- **`Hᵠ(ℙⁿ, O(k)) = 0` for `q ≥ 1` and `k ≥ -n`**, for `O(k)` as a sheaf of modules over
-`ℙ(n; R).toLocallyRingedSpace.ringSheaf`. -/
+`ℙₒ(n; R).toLocallyRingedSpace.ringSheaf`. -/
 theorem locallyRingedSpaceH_twistingSheaf_eq_zero (k : ℤ) (hk : -(n : ℤ) ≤ k) (q : ℕ)
-    (x : LocallyRingedSpace.H (Y := ℙ(n; R).toLocallyRingedSpace) (twistingSheaf n R k)
+    (x : LocallyRingedSpace.H (Y := ℙₒ(n; R).toLocallyRingedSpace) (twistingSheaf n R k)
       (q + 1)) : x = 0 :=
   H_succ_twistingSheafAb_eq_zero k hk q x
 
 /-- **Cohomological dimension of `ℙⁿ`**, for a quasi-coherent sheaf of modules over
-`ℙ(n; R).toLocallyRingedSpace.ringSheaf`: `Hᵠ(ℙⁿ, F) = 0` for `q ≥ n + 1`. -/
+`ℙₒ(n; R).toLocallyRingedSpace.ringSheaf`: `Hᵠ(ℙⁿ, F) = 0` for `q ≥ n + 1`. -/
 theorem locallyRingedSpaceH_eq_zero_of_le_of_isQuasicoherent
-    (F : SheafOfModules.{u} ℙ(n; R).toLocallyRingedSpace.ringSheaf) [hF : F.IsQuasicoherent]
+    (F : SheafOfModules.{u} ℙₒ(n; R).toLocallyRingedSpace.ringSheaf) [hF : F.IsQuasicoherent]
     (q : ℕ) (hq : n + 1 ≤ q) (x : LocallyRingedSpace.H F q) : x = 0 :=
   @H_eq_zero_of_le_of_isQuasicoherent n R _ F hF q hq x
 
 /-- **Cohomological dimension of `ℙⁿ`**, for a coherent sheaf of modules over
-`ℙ(n; R).toLocallyRingedSpace.ringSheaf`: `Hᵠ(ℙⁿ, F) = 0` for `q ≥ n + 1`. -/
+`ℙₒ(n; R).toLocallyRingedSpace.ringSheaf`: `Hᵠ(ℙⁿ, F) = 0` for `q ≥ n + 1`. -/
 theorem locallyRingedSpaceH_eq_zero_of_le_of_isCoherent
-    (F : SheafOfModules.{u} ℙ(n; R).toLocallyRingedSpace.ringSheaf) [hF : F.IsCoherent]
+    (F : SheafOfModules.{u} ℙₒ(n; R).toLocallyRingedSpace.ringSheaf) [hF : F.IsCoherent]
     (q : ℕ) (hq : n + 1 ≤ q) (x : LocallyRingedSpace.H F q) : x = 0 :=
   @H_eq_zero_of_le_of_isQuasicoherent n R _ F (isQuasicoherent_of_isCoherent F) q hq x
 
@@ -122,21 +127,21 @@ theorem H_succ_twistingSheafAb_complex_eq_zero (k : ℤ) (hk : -(n : ℤ) ≤ k)
 
 /-- `Hᵠ(ℙⁿ_ℂ, O(k)) = 0` for `q ≥ 1` and `k ≥ -n`, in the `LocallyRingedSpace.H` spelling. -/
 theorem locallyRingedSpaceH_twistingSheaf_complex_eq_zero (k : ℤ) (hk : -(n : ℤ) ≤ k) (q : ℕ)
-    (x : LocallyRingedSpace.H (Y := ℙ(n; ULift.{u} ℂ).toLocallyRingedSpace)
+    (x : LocallyRingedSpace.H (Y := ℙₒ(n; ULift.{u} ℂ).toLocallyRingedSpace)
       (twistingSheaf n (ULift.{u} ℂ) k) (q + 1)) : x = 0 :=
   locallyRingedSpaceH_twistingSheaf_eq_zero k hk q x
 
 /-- `Hᵠ(ℙⁿ_ℂ, F) = 0` for `q ≥ n + 1` and quasi-coherent `F`, in the `LocallyRingedSpace.H`
 spelling. -/
 theorem locallyRingedSpaceH_complex_eq_zero_of_le_of_isQuasicoherent
-    (F : SheafOfModules.{u} ℙ(n; ULift.{u} ℂ).toLocallyRingedSpace.ringSheaf)
+    (F : SheafOfModules.{u} ℙₒ(n; ULift.{u} ℂ).toLocallyRingedSpace.ringSheaf)
     [hF : F.IsQuasicoherent] (q : ℕ) (hq : n + 1 ≤ q) (x : LocallyRingedSpace.H F q) : x = 0 :=
   locallyRingedSpaceH_eq_zero_of_le_of_isQuasicoherent F q hq x
 
 /-- `Hᵠ(ℙⁿ_ℂ, F) = 0` for `q ≥ n + 1` and coherent `F`, in the `LocallyRingedSpace.H`
 spelling. -/
 theorem locallyRingedSpaceH_complex_eq_zero_of_le_of_isCoherent
-    (F : SheafOfModules.{u} ℙ(n; ULift.{u} ℂ).toLocallyRingedSpace.ringSheaf)
+    (F : SheafOfModules.{u} ℙₒ(n; ULift.{u} ℂ).toLocallyRingedSpace.ringSheaf)
     [hF : F.IsCoherent] (q : ℕ) (hq : n + 1 ≤ q) (x : LocallyRingedSpace.H F q) : x = 0 :=
   locallyRingedSpaceH_eq_zero_of_le_of_isCoherent F q hq x
 

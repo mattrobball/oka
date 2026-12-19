@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytic.ParametricCircleIntegral
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
-import Mathlib.RingTheory.AdicCompletion.Completeness
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytic.ParametricCircleIntegral
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The Weierstrass preparation theorem
@@ -47,6 +53,8 @@ the dictionary between functions and germs used to reduce Oka's coherence lemma 
   `lineEquiv`: choice of a linear change of coordinates making finitely many nonzero germs
   general in the last variable.
 -/
+
+@[expose] public section
 
 open Finsupp in
 theorem MvPowerSeries.mem_span_X_of_constantCoeff_eq_zero
@@ -626,6 +634,7 @@ lemma fromPolynomial_X :
     fromPolynomial (Polynomial.X : (LocalOkaRing (Fin n))[X]) = lastVar :=
   Polynomial.aevalTower_X _ _
 
+set_option backward.isDefEq.respectTransparency true in
 /-- The underlying power series of `LocalOkaRing.fromPolynomial Q` is
 `MvPowerSeries.fromPolynomial'` applied to the underlying polynomial of power series. -/
 lemma coe_fromPolynomial (Q : (LocalOkaRing (Fin n))[X]) :
@@ -1087,7 +1096,7 @@ lemma localweierstrass_division_lemma_four
       (localweierstrass_integrand_eqOn q hq f δ ε hq0 w hwδ hwc t ht),
     circleIntegral.integral_add hint1 (CircleIntegrable.fun_sum _ hint2),
     circleIntegral.integral_fun_sum hint2, smul_eq_mul, mul_add]
-  congr 1
+  refine congrArg₂ (· + ·) ?_ ?_
   · rw [circleIntegral.integral_const_mul]
     ring
   · rw [Finset.mul_sum]
@@ -1775,11 +1784,11 @@ theorem exists_analyticAt_implicit {n d : ℕ} (Φ : (Fin (n + d) → ℂ) → (
     have hdet2 : A'.det = (Matrix.of fun k j : Fin d ↦
         fderiv ℂ (fun w ↦ Φ w k) 0 (Pi.single (Fin.natAdd n j) 1)).det := by
       rw [Matrix.twoBlockTriangular_det' A' (fun i ↦ (i : ℕ) < n) hzero]
-      have hyblock : A'.toSquareBlockProp (fun i ↦ (i : ℕ) < n) = 1 := by
+      have hyblock : A'.toBlock (fun i ↦ (i : ℕ) < n) (fun i ↦ (i : ℕ) < n) = 1 := by
         ext i j
         have hieq : Fin.castAdd d ⟨((i : Fin (n + d)) : ℕ), i.2⟩ = (i : Fin (n + d)) :=
           Fin.ext rfl
-        rw [Matrix.toSquareBlockProp_def, Matrix.of_apply]
+        rw [Matrix.toBlock_apply]
         rw [hA'app, hLapp, Pi.add_apply, ← hieq, heYc, heLc, hπyc, hieq, add_zero]
         rw [Matrix.one_apply, Pi.single_apply]
         by_cases h : (i : Fin (n + d)) = (j : Fin (n + d))
@@ -3358,7 +3367,7 @@ theorem MvPowerSeries.exists_direction {p : ℕ}
     ∑ e ∈ degFinset (Fin (n + 1)) (k i), MvPolynomial.monomial e (coeff e (P i)) with hhp
   have hh : ∀ i, hpol i ≠ 0 := by
     intro i hzero
-    have h3 := congrArg (MvPolynomial.coeff (D i)) hzero
+    have h3 := congrArg (fun p : MvPolynomial (Fin (n + 1)) ℂ ↦ p.coeff (D i)) hzero
     rw [hhp] at h3
     simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
       MvPolynomial.coeff_zero] at h3

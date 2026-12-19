@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Analytification.PresentationStalk
-import Oka.Analytification.FlatnessAtAPoint
-import Oka.RingTheory.RingHom.FaithfullyFlat
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.PresentationStalk
+public import Oka.Analytification.FlatnessAtAPoint
+public import Oka.RingTheory.RingHom.FaithfullyFlat
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The stalk map of `X^an ⟶ X` is faithfully flat, for every presented affine `ℂ`-algebra
@@ -105,6 +111,8 @@ their agreement on `ℂ[x] ⧸ I`, and `Ideal.Quotient.mk_surjective` reduces th
 
 - [Hans Grauert and Reinhold Remmert, *Coherent analytic sheaves*][grauert-remmert1984], §A
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 

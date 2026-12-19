@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
-import Oka.Geometry.RingedSpace.LocallyRingedSpace
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Missing general lemmas on the `Γ`-`Spec` adjunction
@@ -49,6 +55,8 @@ sections one constant at a time and checking the ring axioms of the result by ha
   `AlgebraicGeometry.LocallyRingedSpace.exists_toSpecOfAlgMap_eq`: the correspondence is a
   bijection.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite
 

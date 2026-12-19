@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.CutOutCancel
-import Oka.AnalyticSpace.LocalModel
+module
+
+public import Oka.AnalyticSpace.CutOutCancel
+public import Oka.AnalyticSpace.LocalModel
 
 /-!
 # Composing cut-out data: cutting a subspace down further, inside the same ambient space
@@ -213,6 +215,8 @@ is not evidence that either closure was computed correctly.
 - `ComplexAnalytic.isLocalModel_zeroLocusSubspace_of_isCutOutBy`: the same conclusion as the
   property rather than as an object.
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology
 

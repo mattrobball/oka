@@ -3,7 +3,9 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CartanSplit
+module
+
+public import Oka.Analytification.GAGA.CartanSplit
 
 /-!
 # Cartan's lemma near the identity
@@ -31,6 +33,8 @@ compensated by the quadratic convergence.
 
 - `Complex.exists_mul_split_of_norm_sub_one_le`: **Cartan's lemma near the identity.**
 -/
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology Ring

@@ -3,9 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Algebra.Category.ModuleCat.Sheaf.Colimits
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
-import Oka.Topology.Sheaves.Cohomology.PullbackZero
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.Modules
+public import Oka.Topology.Sheaves.Cohomology.PullbackZero
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Cohomology of sheaves of modules on locally ringed spaces
@@ -34,6 +40,8 @@ it gives the comparison map `Hᵠ(Y, M) → Hᵠ(X, f^* M)`.
   `f^*` preserves the short exact sequence (`Hom.cohomologyMap_δ`), and given in degree zero by
   the unit `M(Y) → (f^* M)(X)` (`Hom.equiv₀_cohomologyMap`).
 -/
+
+@[expose] public section
 
 universe u
 

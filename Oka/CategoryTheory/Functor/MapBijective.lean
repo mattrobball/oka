@@ -3,8 +3,10 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.CategoryTheory.Abelian.Basic
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
+module
+
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 
 /-!
 # Bijectivity of a functor on individual hom sets
@@ -20,6 +22,8 @@ For a functor `A : C ⥤ D` and objects `P Q : C`, we study when the map
 - `CategoryTheory.Functor.bijective_map_of_natIso`: if `T ⋙ A ≅ A ⋙ T'` with `T` fully faithful
   and `T'` faithful, bijectivity on `(T P, T Q)` implies bijectivity on `(P, Q)`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits
 

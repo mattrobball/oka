@@ -3,8 +3,10 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Oka.StructureSheaf
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Oka.StructureSheaf
 
 /-!
 # Holomorphic functions on open subsets of `ℂⁿ` are complex differentiable
@@ -13,6 +15,8 @@ import Oka.StructureSheaf
 complex differentiable on `U`. This is the bridge from `OkaRing` to the `DifferentiableOn`
 vocabulary of Mathlib's complex analysis.
 -/
+
+@[expose] public section
 
 open TopologicalSpace
 

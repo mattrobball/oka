@@ -3,12 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # The iteration behind Schwartz's finiteness theorem
@@ -29,6 +31,8 @@ finite dimensional when `G` is.
 This is the common core of Schwartz's theorem for Banach spaces
 (`Oka/Analysis/Normed/Operator/Compact/Schwartz.lean`) and for Fréchet spaces.
 -/
+
+@[expose] public section
 
 open Filter Topology Bornology
 

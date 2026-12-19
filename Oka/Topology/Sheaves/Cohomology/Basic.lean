@@ -3,10 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
-import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
-import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
-import Mathlib.Topology.Sheaves.Abelian
+module
+
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.CategoryTheory.Sites.LeftExact
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Topology.Sheaves.Abelian
 
 /-!
 # Cohomology of abelian sheaves on a topological space
@@ -31,6 +36,8 @@ and morphisms of `X.Sheaf AddCommGrpCat` can be used directly.
   `TopCat.Sheaf.H.sequence_exact`.
 * `TopCat.Sheaf.H.eq_zero_of_injective`: `Hⁿ⁺¹(X, I) = 0` for an injective sheaf `I`.
 -/
+
+@[expose] public section
 
 universe u
 

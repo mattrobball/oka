@@ -3,9 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.AlgebraicGeometry.Modules.QuasicoherentSections
-import Oka.Analytification.GAGA.SheafAnalytification
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbedding
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.AlgebraicGeometry.Modules.QuasicoherentSections
+public import Oka.Analytification.GAGA.SheafAnalytification
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbedding
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Stalks of analytified sheaves in terms of sections over affine opens
@@ -27,6 +33,8 @@ description `(F^an)_x ≅ 𝒪_{X^an,x} ⊗[𝒪_{X,π x}] F_{π x}` of the stal
 - `ComplexAnalytic.analytificationGermLinearMap F x`: the map `Γ(F, U) → (F^an)_x`,
   `m ↦ (m^an)_x`.
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 
@@ -191,7 +199,6 @@ def analytificationGermLinearMap :
   map_add' m m' := by
     simp only [analytificationSection]
     erw [map_add, map_add]
-    rfl
   map_smul' r m := by
     simp only [analytificationSection]
     erw [(((analytificationModulesAdj X).unit.app F).val.app (op U)).hom.map_smul r m]

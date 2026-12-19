@@ -3,9 +3,15 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbedding
-import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyModule
-import Oka.Topology.Sheaves.Cohomology.BaseChange
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.ModulesClosedEmbedding
+public import Oka.Geometry.RingedSpace.LocallyRingedSpace.CohomologyModule
+public import Oka.Topology.Sheaves.Cohomology.BaseChange
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Sheaves of modules killed by the ideal of a closed embedding
@@ -34,6 +40,8 @@ sections of `A` near `y` kills `A_y`) and
 `AlgebraicGeometry.LocallyRingedSpace.Γgerm_smul_eq_zero_of_modulesSMul_eq_zero` (the same for a
 global section `r` with `modulesSMul A r = 0`).
 -/
+
+@[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite Limits Topology
 

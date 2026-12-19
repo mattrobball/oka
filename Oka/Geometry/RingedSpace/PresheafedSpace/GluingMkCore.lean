@@ -3,8 +3,14 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.Geometry.RingedSpace.PresheafedSpace.Gluing
-import Oka.Geometry.RingedSpace.OpenImmersion
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Geometry.RingedSpace.PresheafedSpace.Gluing
+public import Oka.Geometry.RingedSpace.OpenImmersion
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Glue data of locally ringed spaces from open subspaces
@@ -16,6 +22,8 @@ the triple overlaps are the open subspaces `(U i)|(V i j ⊓ V i k)` rather than
 `AlgebraicGeometry.LocallyRingedSpace.GlueData` whose `V`, `f` and `t` are the given ones on the
 nose.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace
 

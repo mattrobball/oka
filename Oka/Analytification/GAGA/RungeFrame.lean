@@ -3,8 +3,14 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.FrameCauchy
-import Oka.Analytification.GAGA.Runge
+-- Modified for Lean v4.36.0-rc1 / Mathlib 2cabef9 by the Hodge-atoms port.
+module
+
+public import Oka.Analytification.GAGA.FrameCauchy
+public import Oka.Analytification.GAGA.Runge
+
+-- Restore elaboration through category and functor definitions.
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Runge approximation on frames, with holomorphic parameters
@@ -23,6 +29,8 @@ inner boundary integral, whose kernel `(ζ - z)⁻¹` is expanded in powers of `
   `q < 1`.
 - `Complex.exists_approx_punctured_of_frame`: **Runge approximation on a frame.**
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Filter
 open scoped Interval Real Topology
@@ -96,8 +104,9 @@ theorem exists_approx_cauchyEdge_inner {V : Set ℂ} {P : Set E} (hP : IsOpen P)
       · exact hf.comp ((differentiableOn_const _).prodMk differentiableOn_snd)
           fun p hp ↦ ⟨hγV t ht, hp.2⟩
     · refine ContinuousOn.mul ?_ ?_
-      · refine (continuousOn_finsetSum _ fun m _ ↦ ContinuousOn.div (by fun_prop)
-          (by fun_prop) fun q hq ↦ pow_ne_zero _ (sub_ne_zero.2 hq.1.1)).neg
+      · refine (continuousOn_finsetSum _ fun m _ ↦ ContinuousOn.div₀ (by fun_prop)
+          (by fun_prop) fun q (hq : q ∈ ({c₀}ᶜ ×ˢ P) ×ˢ [[t₀, t₁]]) ↦
+            pow_ne_zero _ (sub_ne_zero.2 hq.1.1)).neg
       · exact hf.continuousOn.comp (by fun_prop) fun q hq ↦ ⟨hγV q.2 hq.2, hq.1.2⟩
   · intro z hz w hw
     have hint : ∀ h : ℝ → ℂ, ContinuousOn h [[t₀, t₁]] → IntervalIntegrable h volume t₀ t₁ :=
@@ -111,7 +120,7 @@ theorem exists_approx_cauchyEdge_inner {V : Set ℂ} {P : Set E} (hP : IsOpen P)
         ((by fun_prop : Continuous fun t ↦ γ t - z).continuousOn.inv₀
           fun t ht ↦ sub_ne_zero.2 (hKγ z hz t ht)) hcf))
       (hint _ (ContinuousOn.mul (continuousOn_finsetSum _ fun m _ ↦
-        ContinuousOn.div (by fun_prop) (by fun_prop)
+        ContinuousOn.div₀ (by fun_prop) continuousOn_const
           fun t _ ↦ pow_ne_zero _ (sub_ne_zero.2 (hKc z hz))).neg hcf))
     change ‖(∫ t in t₀..t₁, (γ t - z)⁻¹ * f (γ t, w)) -
       ∫ t in t₀..t₁, (-∑ m ∈ Finset.range N, (γ t - c₀) ^ m / (z - c₀) ^ (m + 1)) *
@@ -155,10 +164,10 @@ theorem exists_approx_punctured_of_frame {X₀ X₁ Y₀ Y₁ ρ : ℝ} (hρ : 0
   set b : ℂ := ⟨X₁, Y₁⟩
   set a' : ℂ := ⟨-ρ, -ρ⟩
   set b' : ℂ := ⟨ρ, ρ⟩
-  have hbdO : rectBoundary a b ⊆ V := fun u hu ↦ hV ⟨hu.1, fun h ↦ hu.2
+  have hbdO : rectBoundarySet a b ⊆ V := fun u hu ↦ hV ⟨hu.1, fun h ↦ hu.2
     ⟨⟨by simp [a]; linarith [h.1.1], by simp [b]; linarith [h.1.2]⟩,
       ⟨by simp [a]; linarith [h.2.1], by simp [b]; linarith [h.2.2]⟩⟩⟩
-  have hbdI : rectBoundary a' b' ⊆ V := fun u hu ↦ hV ⟨⟨⟨by linarith [hu.1.1.1],
+  have hbdI : rectBoundarySet a' b' ⊆ V := fun u hu ↦ hV ⟨⟨⟨by linarith [hu.1.1.1],
     by linarith [hu.1.1.2]⟩, ⟨by linarith [hu.1.2.1], by linarith [hu.1.2.2]⟩⟩, hu.2⟩
   have hKrect : K ⊆ Ioo a.re b.re ×ℂ Ioo a.im b.im := fun z hz ↦ (hKO hz).1
   -- the outer boundary integral, approximated by entire functions
@@ -204,7 +213,7 @@ theorem exists_approx_punctured_of_frame {X₀ X₁ Y₀ Y₁ ρ : ℝ} (hρ : 0
     nlinarith
   have hε8 : 0 < ε / 8 := by positivity
   have hedge : ∀ γ : ℝ → ℂ, Continuous γ → ∀ t₀ t₁ : ℝ,
-      (∀ t ∈ [[t₀, t₁]], γ t ∈ rectBoundary a' b') →
+      (∀ t ∈ [[t₀, t₁]], γ t ∈ rectBoundarySet a' b') →
       ∃ g : ℂ × E → ℂ, DifferentiableOn ℂ g ({0}ᶜ ×ˢ P) ∧ ∀ z ∈ K, ∀ w ∈ L,
         ‖(∫ t in t₀..t₁, (γ t - z)⁻¹ * f (γ t, w)) - g (z, w)‖ ≤ ε / 8 := by
     intro γ hγ t₀ t₁ hγb

@@ -3,9 +3,11 @@ Copyright (c) 2026 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Oka.Analytification.GAGA.CousinShrink
-import Oka.Analytification.GAGA.MittagLeffler
-import Oka.Analytification.GAGA.RungeFrame
+module
+
+public import Oka.Analytification.GAGA.CousinShrink
+public import Oka.Analytification.GAGA.MittagLeffler
+public import Oka.Analytification.GAGA.RungeFrame
 
 /-!
 # Runge approximation in several variables and `lim¹ = 0` on `(ℂ^×)^P × ℂ^{ι \ P}`
@@ -28,6 +30,8 @@ function holomorphic on `U (n + 1)` is a uniform limit on `U n` of functions hol
   functions on `D`.
 - `Complex.exists_mittagLeffler_exhaustion`: `lim¹_n 𝒪(U n) = 0`.
 -/
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

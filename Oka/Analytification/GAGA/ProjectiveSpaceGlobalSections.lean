@@ -3,9 +3,11 @@ Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All righ
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
 -/
-import Oka.AnalyticSpace.Continuity
-import Oka.Analytification.GAGA.Liouville
-import Oka.Analytification.GAGA.ProjectiveSpaceAn
+module
+
+public import Oka.AnalyticSpace.Continuity
+public import Oka.Analytification.GAGA.Liouville
+public import Oka.Analytification.GAGA.ProjectiveSpaceAn
 
 /-!
 # Global sections of `𝒪` on `ℙⁿ_an`
@@ -19,6 +21,8 @@ theorem. All charts contain the point `[1 : ⋯ : 1]`, so the constants agree, a
 pullbacks to all charts vanish is zero, because the charts are open immersions covering
 `ℙⁿ_an` (so its germs vanish).
 -/
+
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Topology
 
